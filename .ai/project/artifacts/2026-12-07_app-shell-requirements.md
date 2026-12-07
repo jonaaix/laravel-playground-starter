@@ -1,7 +1,7 @@
 # App Shell on Inertia — Requirements
 
 Replaces the Filament panel with a self-built Vue app shell served through Inertia.
-Status: draft for review, 2026-12-07. Priorities: **M** must (parity or foundation),
+Status: built 2026-12-07, except S-13 and S-26 (open) and the C-items other than C-99a. Priorities: **M** must (parity or foundation),
 **S** should (modern baseline), **C** could (optional, needs a decision).
 
 ## 1. What Filament does for us today
@@ -129,7 +129,7 @@ Filament notifications, database notifications, tenancy, SPA mode.
 
 - **M-100** Tokens for colour, radius, spacing, type and motion as CSS variables; light and dark.
 - **M-101** Accents derived from one primary; neutral chrome in true gray; status colours fixed.
-- **M-102** Heroicons as Vue components, one per icon; the registry names icons by string.
+- **M-102** Heroicons only: shell-owned icons as Vue components, one per icon; the registry names icons by string.
 - **M-103** Primitives come from the islands UI helpers (button, menu, modal, tooltip, tabs,
   badge, skeleton, …). The shell adds only what they lack: toolbar, sidebar, drawer, avatar,
   breadcrumb, alert, empty state, keyboard hint.

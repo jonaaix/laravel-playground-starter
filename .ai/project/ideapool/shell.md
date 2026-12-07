@@ -1,0 +1,6 @@
+- 2026-12-07 [agent]: first real notifications for the centre — new registration, failed backup, new sign-in to the account
+- 2026-12-07 [agent]: live bell — unread count updates without a page change, over the existing Reverb connection
+- 2026-12-07 [agent]: panel switcher in the user menu once a second panel exists
+- 2026-12-07 [agent]: sign out a single session from the account page, not only all others
+- 2026-12-07 [user]: move the shell components into the islands helper packages once their rebuild has landed
+- 2026-12-07 [user]: pinned and recent pages, shortcut sheet, passkeys, e-mail verification, density setting, language switch

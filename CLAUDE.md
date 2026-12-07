@@ -14,7 +14,7 @@ TALL Architect guidelines below — this file only adds what is specific to this
 ## Workspace model
 
 **The Laravel app IS the playground.** It is meant to grow continuously — new routes,
-models, migrations, islands and services are the default, not the exception. Do not invent
+models, migrations, pages and services are the default, not the exception. Do not invent
 reasons to keep new work out of it.
 
 Three places code can live:
@@ -39,8 +39,8 @@ A module owns the backend half of a feature: its tables, models, services and jo
 - **Folder:** `Models/`, `Services/`, `Jobs/`, `routes.php`, `resources/views/`.
 - **Routes:** the module's own `routes.php`, mounted by the provider under the kebab-cased
   module name with a matching route-name prefix and the `web` middleware — `Gads` serves
-  `/gads/…` as `gads.…`. Only for routes outside the panel — the pages that host the
-  module's islands are Filament pages (see Frontend).
+  `/gads/…` as `gads.…`. Only for routes outside the panel — the module's panel pages are
+  shell pages (see Frontend).
 - **Migrations:** stay in `database/migrations/`; filename and table carry the module prefix.
 - **Translations:** `lang/<locale>/<module>.php` → `__('gads.dashboard.title')`. The root
   lang directory is loaded by Laravel itself; nothing to wire.
@@ -49,9 +49,9 @@ A module owns the backend half of a feature: its tables, models, services and jo
 - **No per-module `composer.json` or ServiceProvider.** `App\Providers\ModulesServiceProvider`
   scans `app/Modules/*` and wires routes and views. Both files are optional — a module with
   neither is still a valid module.
-- **The module's UI lives in `app/Islands/`, not inside the module folder.** Islands are
-  discovered from that one configured root. Name them after the module so the pair is
-  obvious, and keep the island thin: it reads and writes through the module's services.
+- **Panel pages live in the module's `Pages/` folder**, one sub-folder per page, exactly
+  like `app/Pages/` — the shell discovers both. Keep the page thin: it reads and writes
+  through the module's services.
 
 ## Live environment
 
@@ -66,55 +66,64 @@ about extending the app — it is a reason to protect the user's data.
 
 ## Frontend
 
-**Islands are the primary frontend.** A feature view is an island — `aaix/laravel-islands`
-for the view itself, `aaix/laravel-islands-datagrid` for anything list-shaped. Both ship a
-full set of helper components, composables and hosts; read the `archipelago-development`
-skill (it names the skill of each islands package to read) and `ui-patterns` before
-writing markup. A
-hand-rolled modal, tooltip, toolbar or sort menu that already exists behind a one-line
-import is the most common avoidable diff here.
+**The app shell is ours, served through Inertia.** `App\Shell` (PHP) and
+`resources/js/shell` (Vue) draw the frame — toolbar with search, notifications and user
+menu, sidebar, breadcrumbs, error pages — and know nothing about a feature. Sign-in,
+registration, password reset and two-factor run on Laravel Fortify; their screens are
+Inertia pages in `app/Pages/Auth`.
 
+- **Every app view is a shell page.** One folder per page under `app/Pages/<Name>/` (or a
+  module's `Pages/<Name>/`): `<Name>Page.php` extends `App\Shell\Page` and declares title,
+  icon, and its props; `<Name>.page.vue` is the Inertia page; `routes.php` holds the page's
+  own endpoints, mounted under the page's address and route name. Queries, writers,
+  presenters and components sit beside them. CRUD too.
+- **The page class is the registry entry.** Address, route name, sidebar, breadcrumbs,
+  module catalog, quick access and search all read it. `group()` lists the page in the
+  `Modules` catalog, `parent()` builds its breadcrumb, `ability()` guards it,
+  `navigationSort()` pins it to the sidebar. The sidebar carries only Dashboard and Modules;
+  pin anything else only when the user asks. A tool outside the panel (Log Viewer, Horizon)
+  is listed through `App\Navigation\ModuleLinks`, with the gate ability that guards it.
+- **A panel is a description, not a second shell.** `config/shell.php` names each panel's
+  address, access ability, primary colour and search sources; a page says which panel it
+  belongs to. Add a panel there before building a second frame.
+- **UI helpers come from the islands packages** — `aaix/laravel-islands` for buttons,
+  fields, menus and modals, `aaix/laravel-islands-datagrid` for anything list-shaped. Read
+  the `archipelago-development` skill (it names the skill of each islands package to read)
+  and `ui-patterns` before writing markup. A hand-rolled modal, tooltip, toolbar or sort
+  menu that already exists behind a one-line import is the most common avoidable diff here.
+  Islands themselves — `<x-island>`, island routes, island controllers — are no longer used.
+- **Start a page with `PageHeader` from `@shell`**: it draws the breadcrumb and the title
+  row, so every page lines up. Navigate with Inertia's `Link` and `router`, never a plain
+  anchor inside the panel.
+- **The shell takes its wording from the app.** Labels live in
+  `resources/js/shell-labels.js`; nothing inside `resources/js/shell` or `App\Shell` names
+  a feature or carries a string.
 - **Blade + Alpine** for public, indexable pages — see below. Never as the cheaper way out
   of an app view.
-- **Filament is the shell.** The `admin` panel at `/admin` owns layout, navigation, sign-in,
-  registration, password reset, profile and two-factor. Its shipped pages are used as is.
-- **Every app view is a Filament page hosting an island.** Extend
-  `App\Filament\Pages\IslandPage` in `app/Filament/Pages/`, name the island and build its
-  props — the page draws nothing itself. CRUD too: no Filament resources, tables or forms.
-- **Every page is registered in the module catalog.** It implements
-  `App\Filament\Navigation\ListedInModules`, names its `ModuleGroupEnum` group and sets
-  `$shouldRegisterNavigation = false` — the `Modules` page lists it from there. The sidebar
-  carries only Dashboard and Modules; pin anything else only when the user asks.
-  A tool outside the panel (Log Viewer, Horizon) is listed through
-  `App\Filament\Navigation\ModuleLinks`, with the gate ability that guards it.
-- **No Livewire components of our own.** Livewire is present because Filament runs on it.
-- **React and Inertia** are not used in this project.
+- **Filament, Livewire and React** are not used in this project.
 
 ### Public pages are server-rendered
 
-**An island renders nothing on the server.** `<x-island>` emits an empty `<div>` carrying a
-JSON payload in a data attribute; the markup only exists once Vue has mounted. A crawler,
-a link preview or anything else that does not run JavaScript sees an empty page.
+**An Inertia page renders nothing on the server.** The response carries the page's data;
+the markup only exists once Vue has mounted. A crawler, a link preview or anything else
+that does not run JavaScript sees an empty page.
 
 So the boundary is indexability, not complexity:
 
 - **Anything that must be found or previewed is Blade** — a blog post, a landing page,
   documentation, a public product page. Body copy, headings, links, `<head>` metadata,
   canonical and structured data are rendered server-side, always.
-- **Anything not indexable is an island. Island-first, no judgement call** — app views,
-  dashboards, data tables, settings, onboarding, checkout, a page that does nothing but
-  list states. Nobody needs to find those in a search engine, so there is nothing left to
-  weigh: build the island. "It only renders server-known state", "it is just a few cards",
-  "every action is a redirect anyway" are not reasons to skip it — a page grows past that
-  premise and the decision never gets revisited.
-- **A public page may host an island** for its interactive part, as long as the content that
-  matters for indexing lives in the Blade around it. A blog post is Blade; its comment box
-  can be an island.
+- **Anything not indexable is a shell page. No judgement call** — app views, dashboards,
+  data tables, settings, onboarding, checkout, a page that does nothing but list states.
+  Nobody needs to find those in a search engine, so there is nothing left to weigh. "It
+  only renders server-known state", "it is just a few cards", "every action is a redirect
+  anyway" are not reasons to skip it — a page grows past that premise and the decision
+  never gets revisited.
 
 When a feature is public-facing, say which half is which before building it.
 
-Need a widget that neither the island helpers nor Alpine cover? Build it in the island's
-own `Components/` folder in the project's design language, or propose a package when the
+Need a widget that neither the helpers nor Alpine cover? Build it in the page's own
+`Components/` folder in the project's design language, or propose a package when the
 component is a beast on its own (calendars, WYSIWYG editors, charts, file uploaders). Do
 not install general-purpose UI libraries.
 
@@ -144,8 +153,9 @@ Files that belong to a record live in a directory of their own on the storage di
 
 Everything below is installed and ready — no setup required.
 
-- **UI:** Laravel Islands (+ Datagrid), Tailwind CSS 4, Alpine, Chart.js, Echo + Pusher.js.
-  Filament 5 carries the shell — see Frontend above.
+- **UI:** Inertia 3 + Vue 3, the Laravel Islands helpers (+ Datagrid), Tailwind CSS 4, Alpine,
+  Chart.js, Echo + Pusher.js. Our own shell carries the panel — see Frontend above.
+- **Auth:** Laravel Fortify — sign-in, registration, password reset, two-factor.
 - **Infrastructure:** Horizon, Reverb, Scout + Meilisearch, Laravel scheduler via
   supercronic.
 - **AI:** `laravel/ai` — text and image generation, agents, embeddings, structured output.
@@ -187,104 +197,6 @@ buys before installing.
   restart the watcher: `kill $(pgrep -f '^node .*vite build --watch')` — the hook's loop starts it again
   within 5 s. Never `pkill -f 'vite build --watch'` from a shell whose own command line contains that string.
 
-=== foundation rules ===
-
-# Laravel Boost Guidelines
-
-## Foundational Context
-
-This application is a Laravel application running on PHP 8.5. Always use the APIs that match the installed major version of each package — do not assume a version.
-
-Before relying on a package's API, confirm its installed version:
-- PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
-- JS packages: check `package.json` for the installed versions.
-
-## Skills Activation
-
-This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain—don't wait until you're stuck.
-
-## Conventions
-
-- You must follow all existing code conventions used in this application. When creating or editing a file, check sibling files for the correct structure, approach, and naming.
-- Use descriptive names for variables and methods. For example, `isRegisteredForDiscounts`, not `discount()`.
-- Check for existing components to reuse before writing a new one.
-
-## Verification Scripts
-
-- Do not create verification scripts or tinker when tests cover that functionality and prove they work. Unit and feature tests are more important.
-
-## Application Structure & Architecture
-
-- Stick to existing directory structure; don't create new base folders without approval.
-- Do not change the application's dependencies without approval.
-
-## Frontend Bundling
-
-- If a frontend change doesn't show in the UI or you get a "Unable to locate file in Vite manifest" error, run `npm run build` or ask the user to run `npm run dev` or `composer run dev`.
-
-## Documentation Files
-
-- You must only create documentation files if explicitly requested by the user.
-
-=== boost rules ===
-
-# Laravel Boost
-
-## Tools
-
-- Laravel Boost is an MCP server with tools designed specifically for this application. Prefer Boost tools over manual alternatives like shell commands or file reads.
-- Use `database-query` to run read-only queries against the database instead of writing raw SQL in tinker.
-- Use `database-schema` to inspect table structure before writing migrations or models.
-- Use `get-absolute-url` to resolve the correct scheme, domain, and port for project URLs. Always use this before sharing a URL with the user.
-- Use `browser-logs` to read browser logs, errors, and exceptions. Only recent logs are useful, ignore old entries.
-
-## Searching Documentation (IMPORTANT)
-
-- Use `search-docs` before changes that depend on Laravel ecosystem APIs, behavior, configuration, or version-specific syntax. Skip it for copy-only edits and other changes where package documentation is irrelevant. Reuse sufficient results already in context instead of searching again.
-- Pass a `packages` array to scope results when you know which packages are relevant.
-- Use multiple broad, topic-based queries: `['rate limiting', 'routing rate limiting', 'routing']`. Expect the most relevant results first.
-- Do not add package names to queries because package info is already shared. Use `test resource table`, not `filament 4 test resource table`.
-
-### Search Syntax
-
-1. Use words for auto-stemmed AND logic: `rate limit` matches both "rate" AND "limit".
-2. Use `"quoted phrases"` for exact position matching: `"infinite scroll"` requires adjacent words in order.
-3. Combine words and phrases for mixed queries: `middleware "rate limit"`.
-4. Use multiple queries for OR logic: `queries=["authentication", "middleware"]`.
-
-## Project Rules
-
-- This project contains committed, area-grouped rules in `.ai/rules` when that directory exists, including path-scoped framework guidelines under `.ai/rules/boost`. Before you enter plan mode or create/edit any file, you MUST first: open @.ai/rules/index.md (it maps file globs to rule files), read every rule file whose globs cover the path(s) in scope, and run `grep -rin 'keyword' .ai/rules` to catch what a path match alone misses. Do not write code until you have read and are following every matching rule. If `.ai/rules` does not exist, continue without it.
-
-## Artisan
-
-- Run Artisan commands directly via the command line (e.g., `php artisan route:list`). Use `php artisan list` to discover available commands and `php artisan [command] --help` to check parameters.
-- Inspect routes with `php artisan route:list`. Filter with: `--method=GET`, `--name=users`, `--path=api`, `--except-vendor`, `--only-vendor`.
-- Read configuration values using dot notation: `php artisan config:show app.name`, `php artisan config:show database.default`. Or read config files directly from the `config/` directory.
-
-## Tinker
-
-- Execute PHP in app context for debugging and testing code. Do not create models without user approval, prefer tests with factories instead. Prefer existing Artisan commands over custom tinker code.
-- Always use single quotes to prevent shell expansion: `php artisan tinker --execute 'Your::code();'`
-  - Double quotes for PHP strings inside: `php artisan tinker --execute 'User::where("active", true)->count();'`
-
-=== php rules ===
-
-# PHP
-
-- Always use curly braces for control structures, even for single-line bodies.
-- Use PHP 8 constructor property promotion: `public function __construct(public GitHub $github) { }`. Do not leave empty zero-parameter `__construct()` methods unless the constructor is private.
-- Use explicit return type declarations and type hints for all method parameters: `function isAccessible(User $user, ?string $path = null): bool`
-- Use TitleCase for Enum keys: `FavoritePerson`, `BestLake`, `Monthly`.
-- Prefer PHPDoc blocks over inline comments. Only add inline comments for exceptionally complex logic.
-- Use array shape type definitions in PHPDoc blocks.
-
-=== deployments rules ===
-
-# Deployment
-
-- Laravel can be deployed using [Laravel Cloud](https://cloud.laravel.com/), which is the fastest way to deploy and scale production Laravel applications.
-
 === tests rules ===
 
 # Test Enforcement
@@ -294,6 +206,29 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - When test coverage applies, run the affected tests and ensure they pass.
 - Test the changed behavior and its important failure modes, but do not add tests beyond them.
 - Read the `testing-best-practices` skill before writing tests.
+
+=== inertia-laravel/core rules ===
+
+# Inertia
+
+- Inertia creates fully client-side rendered SPAs without modern SPA complexity, leveraging existing server-side patterns.
+- Components live in `resources/js/Pages` (unless specified in `vite.config.js`). Use `Inertia::render()` for server-side routing instead of Blade views.
+- ALWAYS use `search-docs` tool for version-specific Inertia documentation and updated code examples.
+- IMPORTANT: Activate `inertia-vue-development` when working with Inertia Vue client-side patterns.
+
+# Inertia v3
+
+- Use all Inertia features from v1, v2, and v3. Check the documentation before making changes to ensure the correct approach.
+- New v3 features: standalone HTTP requests (`useHttp` hook), optimistic updates with automatic rollback, layout props (`useLayoutProps` hook), instant visits, simplified SSR via `@inertiajs/vite` plugin, custom exception handling for error pages.
+- Carried over from v2: deferred props, infinite scroll, merging props, polling, prefetching, once props, flash data.
+- When using deferred props, add an empty state with a pulsing or animated skeleton.
+- Axios has been removed. Use the built-in XHR client with interceptors, or install Axios separately if needed.
+- `Inertia::lazy()` / `LazyProp` has been removed. Use `Inertia::optional()` instead.
+- Prop types (`Inertia::optional()`, `Inertia::defer()`, `Inertia::merge()`) work inside nested arrays with dot-notation paths.
+- SSR works automatically in Vite dev mode with `@inertiajs/vite` - no separate Node.js server needed during development.
+- Event renames: `invalid` is now `httpException`, `exception` is now `networkError`.
+- `router.cancel()` replaced by `router.cancelAll()`.
+- The `future` configuration namespace has been removed - all v2 future options are now always enabled.
 
 === laravel/core rules ===
 
@@ -321,21 +256,6 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Faker: Use methods such as `$this->faker->word()` or `fake()->randomDigit()`. Follow existing conventions whether to use `$this->faker` or `fake()`.
 - When creating tests, make use of `php artisan make:test [options] {name}` to create a feature test, and pass `--unit` to create a unit test. Most tests should be feature tests.
 
-=== livewire/core rules ===
-
-# Livewire
-
-- Livewire allows you to build dynamic, reactive interfaces in PHP without writing JavaScript.
-- You can use Alpine.js for client-side interactions instead of JavaScript frameworks.
-- Keep state server-side so the UI reflects it. Validate and authorize in actions as you would in HTTP requests.
-
-=== pint/core rules ===
-
-# Laravel Pint Code Formatter
-
-- If you have modified any PHP files, you must run `vendor/bin/pint --dirty --format agent` before finalizing changes to ensure your code matches the project's expected style.
-- Do not run `vendor/bin/pint --test --format agent`, simply run `vendor/bin/pint --format agent` to fix any formatting issues.
-
 === pest/core rules ===
 
 # Pest
@@ -350,6 +270,13 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run the narrowest set of tests that covers the change. Pass a file path or `--filter=testName` to `php artisan test --compact`.
 - Rerun a test after each change to it.
 - Run `vendor/bin/pest` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
+
+=== inertia-vue/core rules ===
+
+# Inertia + Vue
+
+Vue components must have a single root element.
+- IMPORTANT: Activate `inertia-vue-development` when working with Inertia Vue client-side patterns.
 
 === aaix/laravel-tall-architect/tall-architect rules ===
 

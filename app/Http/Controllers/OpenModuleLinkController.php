@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Data\ModuleLinkData;
-use App\Filament\Navigation\ModuleLinks;
+use App\Navigation\ModuleLinks;
 use App\Services\ModuleVisitRecorder;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Inertia\Inertia;
+use Symfony\Component\HttpFoundation\Response;
 
 class OpenModuleLinkController extends Controller
 {
@@ -18,7 +19,7 @@ class OpenModuleLinkController extends Controller
         private readonly ModuleVisitRecorder $recorder,
     ) {}
 
-    public function __invoke(Request $request, string $moduleRef): RedirectResponse
+    public function __invoke(Request $request, string $moduleRef): Response
     {
         $link = collect($this->links->all())->first(fn (ModuleLinkData $link): bool => $link->routeName === $moduleRef);
 
@@ -28,6 +29,6 @@ class OpenModuleLinkController extends Controller
 
         $this->recorder->record($request->user(), $link->routeName);
 
-        return redirect()->to(route($link->routeName));
+        return Inertia::location(route($link->routeName));
     }
 }

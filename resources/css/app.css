@@ -1,7 +1,11 @@
 @import 'tailwindcss';
+@import '../../vendor/aaix/laravel-islands/resources/css/theme.css';
 
 @source '../views';
-@source '../../app/Islands/**/*';
+@source '../js/shell/**/*';
+@source '../../app/Pages/**/*';
+@source '../../app/Modules/**/*';
+@source '../../vendor/aaix/laravel-islands-search/resources/**/*';
 @source '../../vendor/aaix/laravel-islands/resources/js/**/*';
 @source '../../vendor/aaix/laravel-islands-datagrid/resources/js/**/*';
 @source '../../vendor/aaix/laravel-islands-gallery/resources/js/**/*';

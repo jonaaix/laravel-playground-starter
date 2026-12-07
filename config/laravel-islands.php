@@ -24,7 +24,7 @@ return [
     |
     */
     'translations' => [
-        'enabled' => true,
+        'enabled' => false,
     ],
 
     /*
@@ -37,9 +37,9 @@ return [
     | read by route discovery and by `make:island`.
     |
     */
-    'path' => 'app/Islands',
+    'path' => 'app/Pages',
 
-    'namespace' => 'App\\Islands',
+    'namespace' => 'App\\Pages',
 
     /*
     |--------------------------------------------------------------------------
@@ -58,7 +58,7 @@ return [
     |
     */
     'routes' => [
-        'enabled' => true,
+        'enabled' => false,
 
         // The file inside an island directory that declares its routes.
         'file' => 'Routes.php',
