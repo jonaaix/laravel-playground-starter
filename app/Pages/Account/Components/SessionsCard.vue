@@ -24,7 +24,7 @@ const PREVIEW = 5;
 const open = ref(false);
 const expanded = ref(false);
 
-const visible = computed(() => (expanded.value ? props.sessions : props.sessions.slice(0, PREVIEW)));
+const visible = computed(() => (expanded.value ? props.sessions : (props.sessions ?? []).slice(0, PREVIEW)));
 const form = useForm({ password: '' });
 
 function start() {
