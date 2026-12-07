@@ -4,14 +4,8 @@ declare(strict_types=1);
 
 namespace App\Notifications;
 
-use Illuminate\Support\Str;
-
 class BackupFailedNotification extends PanelNotification
 {
-    private const int REASON_LENGTH = 140;
-
-    public function __construct(private readonly string $reason) {}
-
     protected function title(): string
     {
         return __('Backup failed');
@@ -19,7 +13,7 @@ class BackupFailedNotification extends PanelNotification
 
     protected function body(): string
     {
-        return Str::limit($this->reason, self::REASON_LENGTH);
+        return __('Details are in the log.');
     }
 
     protected function icon(): string

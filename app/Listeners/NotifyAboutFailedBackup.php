@@ -15,7 +15,7 @@ class NotifyAboutFailedBackup
     {
         Notification::send(
             User::query()->where('is_disabled', false)->get(),
-            new BackupFailedNotification($event->exception->getMessage()),
+            new BackupFailedNotification,
         );
     }
 }

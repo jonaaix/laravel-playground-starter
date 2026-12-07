@@ -29,7 +29,8 @@ the app; a link that leads elsewhere is dropped. An unknown icon falls back to t
 
 - **New user registered** — to every active account except the new person, with a link to
   that person in the user list.
-- **Backup failed** — to every active account, with the reason and a link to the log viewer.
+- **Backup failed** — to every active account, with a link to the log viewer. The error
+  text itself stays in the log, because it can contain credentials.
 - **New sign-in to your account** — to the person themselves, when the sign-in comes from a
   device that has not signed in to that account before, naming browser, system and address.
   The first sign-in right after registering does not count.
