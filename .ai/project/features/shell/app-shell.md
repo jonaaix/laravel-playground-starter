@@ -67,6 +67,12 @@ content, never as a toast. Pages that do not exist, are forbidden, or fail are s
 the frame with a way back. When a session has run out, the person lands on the sign-in page
 and returns to where they were after signing in.
 
+### Unsaved changes
+
+Leaving a page whose form has been changed but not saved asks first: keep editing or
+discard. This covers moving to another page inside the app as well as closing or reloading
+the tab. Saving never asks.
+
 ### Wording
 
 The shell itself carries no text. Every label it shows comes from the app, so it can be

@@ -23,5 +23,9 @@ export function shellLabels(t) {
         appearanceDark: t('Dark'),
         signOut: t('Sign out'),
         dismiss: t('Dismiss'),
+        unsavedTitle: t('Discard changes?'),
+        unsavedMessage: t('Your changes have not been saved.'),
+        unsavedDiscard: t('Discard'),
+        unsavedKeep: t('Keep editing'),
     };
 }

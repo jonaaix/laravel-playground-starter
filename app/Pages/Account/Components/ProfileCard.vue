@@ -3,7 +3,7 @@ import { useForm } from '@inertiajs/vue3';
 import { useTranslations } from '@aaix/laravel-islands/vue';
 import { Button } from '@aaix/laravel-islands/vue/helpers';
 import FormField from '@shared/Components/FormField.vue';
-import { Alert } from '@shell';
+import { Alert, useUnsavedChanges } from '@shell';
 import SectionCard from './SectionCard.vue';
 
 const props = defineProps({
@@ -15,6 +15,8 @@ const props = defineProps({
 const { t } = useTranslations();
 
 const form = useForm({ name: props.profile.name, email: props.profile.email });
+
+useUnsavedChanges(() => form.isDirty);
 
 function submit() {
     form.put(props.url, { errorBag: 'updateProfileInformation', preserveScroll: true });

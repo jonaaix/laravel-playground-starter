@@ -3,7 +3,7 @@ import { useForm } from '@inertiajs/vue3';
 import { useTranslations } from '@aaix/laravel-islands/vue';
 import { Button } from '@aaix/laravel-islands/vue/helpers';
 import FormField from '@shared/Components/FormField.vue';
-import { Alert } from '@shell';
+import { Alert, useUnsavedChanges } from '@shell';
 import SectionCard from './SectionCard.vue';
 
 const props = defineProps({
@@ -14,6 +14,8 @@ const props = defineProps({
 const { t } = useTranslations();
 
 const form = useForm({ current_password: '', password: '', password_confirmation: '' });
+
+useUnsavedChanges(() => form.isDirty);
 
 function submit() {
     form.put(props.url, {

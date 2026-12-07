@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Notifications\Channels\FailSafeBroadcastChannel;
 use App\Pages\Dashboard\DashboardPage;
 use Inertia\Testing\AssertableInertia;
 use Tests\Fixtures\Notifications\TestNotification;
@@ -92,7 +93,7 @@ it('pushes a notification to the open toolbar only when a broadcaster is configu
 
     expect(new TestPanelNotification()->via(User::factory()->make()))->toBe($channels);
 })->with([
-    'configured' => ['app-key', ['database', 'broadcast']],
+    'configured' => ['app-key', ['database', FailSafeBroadcastChannel::class]],
     'not configured' => [null, ['database']],
 ]);
 
@@ -102,4 +103,21 @@ it('names the channel the toolbar listens on', function () {
     $this->actingAs($user)
         ->get(DashboardPage::url())
         ->assertInertia(fn (AssertableInertia $page) => $page->where('shell.notifications.channel', 'App.Models.User.'.$user->id));
+});
+
+it('still delivers the notification when the live connection is down', function () {
+    config([
+        'broadcasting.default' => 'reverb',
+        'broadcasting.connections.reverb.key' => 'app-key',
+        'broadcasting.connections.reverb.secret' => 'app-secret',
+        'broadcasting.connections.reverb.app_id' => 'app-id',
+        'broadcasting.connections.reverb.options.host' => '127.0.0.1',
+        'broadcasting.connections.reverb.options.port' => 1,
+        'broadcasting.connections.reverb.options.scheme' => 'http',
+    ]);
+    $user = User::factory()->create();
+
+    $user->notify(new TestPanelNotification);
+
+    expect($user->notifications()->sole()->data['title'])->toBe('Test');
 });

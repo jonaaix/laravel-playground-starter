@@ -1,6 +1,7 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
-import { computed, ref, watch, watchEffect } from 'vue';
+import { ConfirmHost, provideConfirm } from '@aaix/laravel-islands/vue/helpers';
+import { computed, onBeforeUnmount, ref, watch, watchEffect } from 'vue';
 import Alert from '../components/Alert.vue';
 import NotificationBell from '../components/NotificationBell.vue';
 import SearchBox from '../components/SearchBox.vue';
@@ -8,6 +9,7 @@ import Sidebar from '../components/Sidebar.vue';
 import UserMenu from '../components/UserMenu.vue';
 import { useAppearance } from '../composables/useAppearance.js';
 import { useShell } from '../composables/useShell.js';
+import { installUnsavedChangesGuard } from '../composables/useUnsavedChanges.js';
 import IconBars3 from '../icons/IconBars3.vue';
 import IconXMark from '../icons/IconXMark.vue';
 import { requestJson } from '../support/http.js';
@@ -18,6 +20,16 @@ const DESKTOP = '(min-width: 1024px)';
 const { shell, user, app, flash, meta, url, locale, labels } = useShell();
 
 const { appearance, set: setAppearance } = useAppearance(shell.value.preferences.appearance, () => shell.value.preferencesUrl);
+
+const confirm = provideConfirm().ask;
+
+onBeforeUnmount(installUnsavedChangesGuard(() => confirm({
+    title: labels.unsavedTitle,
+    message: labels.unsavedMessage,
+    confirmLabel: labels.unsavedDiscard,
+    cancelLabel: labels.unsavedKeep,
+    tone: 'danger',
+})));
 
 const collapsed = ref(shell.value.preferences.sidebar === 'collapsed');
 const drawerOpen = ref(false);
@@ -164,5 +176,7 @@ function toggleSidebar() {
                 <Sidebar :items="shell.navigation" :active-urls="activeUrls" :label="labels.navigation" @navigate="drawerOpen = false" />
             </aside>
         </Transition>
+
+        <ConfirmHost />
     </div>
 </template>

@@ -36,6 +36,7 @@ export { createTranslator } from './support/translator.js';
 export { requestJson } from './support/http.js';
 export { useShell, useShellLabels } from './composables/useShell.js';
 export { useAppearance } from './composables/useAppearance.js';
+export { useUnsavedChanges } from './composables/useUnsavedChanges.js';
 export { default as AppShell } from './layouts/AppShell.vue';
 export { default as AuthShell } from './layouts/AuthShell.vue';
 export { default as PageHeader } from './components/PageHeader.vue';

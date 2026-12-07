@@ -21,7 +21,8 @@ Requirements: `.ai/project/artifacts/2026-12-07_app-shell-requirements.md`.
 - [x] Filament and Livewire removed, tests replaced, project rules rewritten
 - [ ] Deployed: migrations run and compiled views cleared on the online instance
 - [ ] Dark mode, mobile and remaining auth screens added to the design file
-- [ ] Unsaved-changes guard (S-13), resizable sidebar (S-26)
+- [x] Unsaved-changes guard (S-13)
+- [ ] Resizable sidebar (S-26)
 - [ ] Shell moved into the islands helper packages after their rebuild
 
 ## State
@@ -50,7 +51,10 @@ not been migrated by this work.
 - Not built, by the user's choice: pinned and recent pages, shortcut sheet, passkeys, e-mail
   verification, density, language switch.
 - Panel notifications are queued and also broadcast on the user's private channel, but only
-  when the broadcaster has a key — so a missing Reverb never breaks the action that notifies.
+  when the broadcaster has a key, and through a channel that reports a failed push instead
+  of throwing — a Reverb that is down never breaks the action that notifies.
+- Leaving a page with a changed form asks first (`useUnsavedChanges` from `@shell`); the
+  shell owns the one confirm dialog for it.
 - A device counts as known through a long-lived cookie per account — no device table.
 - The whole app uses the system font; the Instrument Sans webfont is gone, on the welcome page too.
 - `aaix/laravel-tall-architect` still describes Filament as the shell; `.ai/guidelines/CLAUDE.playground.md` overrides it for this project.

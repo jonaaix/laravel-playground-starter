@@ -1,7 +1,7 @@
 # App Shell on Inertia — Requirements
 
 Replaces the Filament panel with a self-built Vue app shell served through Inertia.
-Status: built 2026-12-07, except S-13 and S-26 (open) and the C-items other than C-99a. Priorities: **M** must (parity or foundation),
+Status: built 2026-12-07, except S-26 (open) and the C-items other than C-99a. Priorities: **M** must (parity or foundation),
 **S** should (modern baseline), **C** could (optional, needs a decision).
 
 ## 1. What Filament does for us today

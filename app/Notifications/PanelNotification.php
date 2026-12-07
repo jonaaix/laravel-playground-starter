@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Notifications;
 
+use App\Notifications\Channels\FailSafeBroadcastChannel;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
@@ -36,7 +37,7 @@ abstract class PanelNotification extends Notification implements ShouldQueue
      */
     public function via(object $notifiable): array
     {
-        return self::canBroadcast() ? ['database', 'broadcast'] : ['database'];
+        return self::canBroadcast() ? ['database', FailSafeBroadcastChannel::class] : ['database'];
     }
 
     /**

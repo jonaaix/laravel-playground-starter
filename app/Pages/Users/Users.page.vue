@@ -40,7 +40,7 @@ const { t } = useTranslations();
 const { root, rootStyle } = useViewWidth();
 
 provideDatagrid({ t, locale: usePage().props.locale });
-const confirm = provideConfirm();
+const confirm = provideConfirm().ask;
 const toast = provideToasts();
 
 const COLUMN_REGISTRY = userColumns(t);
