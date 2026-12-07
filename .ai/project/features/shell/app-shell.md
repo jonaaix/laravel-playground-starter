@@ -24,7 +24,9 @@ stays in view.
 
 The sidebar carries only Dashboard and Modules. Anything else is pinned only on request.
 It can be collapsed to an icon rail, and the choice is remembered per user, across devices.
-On a phone the sidebar becomes a drawer opened from the toolbar.
+Its width follows the window, never the user: narrow with tighter padding on a regular
+screen, wide from a 1920 px window on. Below 1024 px it becomes a drawer opened from the
+toolbar.
 
 Moving between pages keeps the frame in place — only the content changes.
 

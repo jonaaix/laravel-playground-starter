@@ -1,7 +1,7 @@
 # App Shell on Inertia — Requirements
 
 Replaces the Filament panel with a self-built Vue app shell served through Inertia.
-Status: built 2026-12-07, except S-26 (open) and the C-items other than C-99a. Priorities: **M** must (parity or foundation),
+Status: built 2026-12-07, except the C-items other than C-99a. Priorities: **M** must (parity or foundation),
 **S** should (modern baseline), **C** could (optional, needs a decision).
 
 ## 1. What Filament does for us today
@@ -62,7 +62,8 @@ Filament notifications, database notifications, tenancy, SPA mode.
   actions in a menu, optional tabs.
 - **M-24** Mobile: sidebar becomes a drawer, topbar stays, touch targets at control height.
 - **M-25** Full-bleed and narrow content widths selectable per page (data tables versus settings).
-- **S-26** Sidebar resizable by drag, width remembered per user.
+- **M-26** Sidebar width follows the window: drawer (20rem) below 1024 px, 11rem with tighter
+  padding up to 1919 px, 20rem from 1920 px, 4.5rem collapsed. Not adjustable by the user.
 - **C-27** Secondary panel beside content (detail, filters) as a shell slot.
 
 ### Navigation
