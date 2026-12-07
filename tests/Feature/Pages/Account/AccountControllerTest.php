@@ -5,7 +5,7 @@ use App\Pages\Account\AccountPage;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia;
 
-function storeSession(User $user, string $id, string $userAgent): void
+function storeSession(User $user, string $id, string $userAgent, ?int $lastActivity = null): void
 {
     DB::table('sessions')->insert([
         'id' => $id,
@@ -13,7 +13,7 @@ function storeSession(User $user, string $id, string $userAgent): void
         'ip_address' => '203.0.113.7',
         'user_agent' => $userAgent,
         'payload' => '',
-        'last_activity' => now()->subHour()->getTimestamp(),
+        'last_activity' => $lastActivity ?? now()->subHour()->getTimestamp(),
     ]);
 }
 
@@ -34,6 +34,19 @@ it('lists the sessions of the signed-in user with device and browser', function 
                 && $session['browser'] === 'Safari'
                 && $session['platform'] === 'iPhone'
                 && $session['ip'] === '203.0.113.7'))
+            ->where('sessions', fn ($sessions) => collect($sessions)->doesntContain('browser', 'Firefox')));
+});
+
+it('leaves out sessions that have expired', function () {
+    config(['session.lifetime' => 120]);
+    $user = User::factory()->create();
+    storeSession($user, 'recent', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1');
+    storeSession($user, 'expired', 'Mozilla/5.0 (Windows NT 10.0) Firefox/130.0', now()->subMinutes(121)->getTimestamp());
+
+    $this->actingAs($user)
+        ->get(AccountPage::url())
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->where('sessions', fn ($sessions) => collect($sessions)->contains('browser', 'Safari'))
             ->where('sessions', fn ($sessions) => collect($sessions)->doesntContain('browser', 'Firefox')));
 });
 

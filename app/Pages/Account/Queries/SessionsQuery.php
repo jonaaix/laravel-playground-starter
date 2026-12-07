@@ -28,6 +28,7 @@ class SessionsQuery
         return DB::connection(config('session.connection'))
             ->table((string) config('session.table', 'sessions'))
             ->where('user_id', $request->user()->getAuthIdentifier())
+            ->where('last_activity', '>=', now()->subMinutes((int) config('session.lifetime'))->getTimestamp())
             ->orderByDesc('last_activity')
             ->get()
             ->map(function (object $session) use ($request): array {

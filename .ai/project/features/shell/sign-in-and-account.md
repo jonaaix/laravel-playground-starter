@@ -51,7 +51,8 @@ needs the current password, the two-factor section, and the active sessions.
 ### Active sessions
 
 The account page lists where the person is signed in: browser, system, address and last
-activity, with the current device marked. "Sign out other sessions" asks for the password
+activity, with the current device marked. Sessions that have expired are left out. The list opens with the five most recent; "Show all"
+reveals the rest. "Sign out other sessions" asks for the password
 and then ends every session except the current one. Other people's sessions are never
 touched.
 

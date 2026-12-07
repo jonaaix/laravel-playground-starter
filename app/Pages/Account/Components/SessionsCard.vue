@@ -7,7 +7,7 @@ import { formatRelative } from '@shared/format.js';
 import IconComputerDesktop from '@shared/Icons/IconComputerDesktop.vue';
 import IconDevicePhoneMobile from '@shared/Icons/IconDevicePhoneMobile.vue';
 import { Alert } from '@shell';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import SectionCard from './SectionCard.vue';
 
 const props = defineProps({
@@ -19,7 +19,12 @@ const props = defineProps({
 const { t } = useTranslations();
 const locale = usePage().props.locale;
 
+const PREVIEW = 5;
+
 const open = ref(false);
+const expanded = ref(false);
+
+const visible = computed(() => (expanded.value ? props.sessions : props.sessions.slice(0, PREVIEW)));
 const form = useForm({ password: '' });
 
 function start() {
@@ -51,7 +56,7 @@ function name(session) {
             <Alert v-if="signedOut" tone="success">{{ t('Other sessions signed out.') }}</Alert>
 
             <ul v-if="sessions" class="divide-y divide-gray-100 dark:divide-white/5">
-                <li v-for="(session, index) in sessions" :key="index" class="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+                <li v-for="(session, index) in visible" :key="index" class="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
                     <component
                         :is="session.device === 'mobile' ? IconDevicePhoneMobile : IconComputerDesktop"
                         class="h-5 w-5 shrink-0 text-gray-400 dark:text-gray-500"
@@ -64,6 +69,12 @@ function name(session) {
                     <span v-else class="text-xs text-gray-500 dark:text-gray-400">{{ formatRelative(session.lastActiveAt, { locale }) }}</span>
                 </li>
             </ul>
+
+            <div v-if="sessions && sessions.length > PREVIEW">
+                <Button tone="ghost" size="sm" :aria-expanded="expanded" @click="expanded = !expanded">
+                    {{ expanded ? t('Show fewer') : t('Show all :count', { count: sessions.length }) }}
+                </Button>
+            </div>
         </div>
 
         <FormModal
