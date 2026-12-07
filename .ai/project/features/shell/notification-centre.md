@@ -25,9 +25,18 @@ A notification is anything the app sends to a person through the database channe
 carries a title, and may carry a second line, an icon and a link. A link must point into
 the app; a link that leads elsewhere is dropped. An unknown icon falls back to the bell.
 
-Nothing in the app sends notifications yet — the centre is the place they will arrive.
+### What the app sends
+
+- **New user registered** — to every active account except the new person, with a link to
+  that person in the user list.
+- **Backup failed** — to every active account, with the reason and a link to the log viewer.
+- **New sign-in to your account** — to the person themselves, when the sign-in comes from a
+  device that has not signed in to that account before, naming browser, system and address.
+  The first sign-in right after registering does not count.
 
 ## Examples
 
 - Three notifications arrive, one is opened. The bell shows 2.
 - A notification carries a link to another website. It is listed without a link.
+- Someone signs in on their usual laptop every morning: no notification. They sign in once
+  from a hotel computer: one notification.

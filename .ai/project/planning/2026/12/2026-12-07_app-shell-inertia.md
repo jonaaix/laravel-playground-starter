@@ -17,7 +17,7 @@ Requirements: `.ai/project/artifacts/2026-12-07_app-shell-requirements.md`.
 - [x] Auth on Fortify, enrolled two-factor secrets carried over
 - [x] Account: profile, password, two-factor, active sessions
 - [x] Dashboard, Modules, Users, App Settings as shell pages
-- [x] Notification centre
+- [x] Notification centre, with its first three notifications (registration, failed backup, new device)
 - [x] Filament and Livewire removed, tests replaced, project rules rewritten
 - [ ] Deployed: migrations run and compiled views cleared on the online instance
 - [ ] Dark mode, mobile and remaining auth screens added to the design file
@@ -48,7 +48,9 @@ not been migrated by this work.
 - Registry icons are Heroicon names rendered to markup on the server; shell-owned icons are
   Vue components generated from the same set.
 - Not built, by the user's choice: pinned and recent pages, shortcut sheet, passkeys, e-mail
-  verification, density, language switch. No notification is sent yet — only the centre exists.
+  verification, density, language switch.
+- A device counts as known through a long-lived cookie per account — no device table.
+- The whole app uses the system font; the Instrument Sans webfont is gone, on the welcome page too.
 - `aaix/laravel-tall-architect` still describes Filament as the shell; `.ai/guidelines/CLAUDE.playground.md` overrides it for this project.
 
 ## Open
