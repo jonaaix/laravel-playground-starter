@@ -14,9 +14,17 @@ Requirements: `.ai/project/artifacts/2026-12-07_app-shell-requirements.md`.
 - [x] Inventory of Filament features in use
 - [x] Requirements list drafted
 - [x] User confirms scope and open decisions
-- [ ] Design variants for the shell shown (`.ai/project/artifacts/2026-12-07_app-shell-variants/`), one chosen
-- [ ] Sub-plans in build order, confirmed by the user
-- [ ] Build, one sub-plan at a time
+- [x] Design variant chosen: a) integrated frame; screens in `.ai/project/designs/2026-12-07_chat-ffa47c7e.fig`
+- [ ] User confirms build order
+- [ ] 1 Foundation: Inertia, root template, shell folder, tokens, page registry — under a temporary path beside Filament
+- [ ] 2 Shell: toolbar, sidebar, page header, breadcrumbs, search, user menu, appearance, error pages, mobile drawer
+- [ ] 3 Auth on Fortify: sign-in, registration, password reset, two-factor challenge, carry over enrolled two-factor secrets
+- [ ] 4 Account: profile, password, two-factor, active sessions
+- [ ] 5 Views as Inertia pages: Dashboard, Modules, Users, App Settings
+- [ ] 6 Notification centre
+- [ ] 7 Cutover: new shell takes `/admin`, Filament and Livewire removed, tests replaced, project rules rewritten
+
+Each numbered milestone gets its own planning file when it starts.
 
 ## State
 
@@ -43,5 +51,5 @@ gallery and filemanager have no Filament reference.
 
 ## Open
 
-- Which shell design variant.
+- Build order.
 - Whether the registry is prepared for more than one panel (C-99a).
