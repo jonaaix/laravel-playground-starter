@@ -17,6 +17,10 @@ The bell in the toolbar shows how many notifications are unread. Opening it list
 newest notifications of the signed-in person, unread ones tinted, each with an icon, a
 title, an optional second line and how long ago it arrived.
 
+While the app is open, a new notification raises the count at once, without a page
+change, and appears in the list if it is open. Where no live connection is available the
+count is current after the next page change.
+
 Clicking a notification marks it as read and, if it carries a link, opens that page.
 "Mark all as read" clears the count at once. People only ever see and change their own
 notifications.

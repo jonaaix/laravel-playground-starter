@@ -4,6 +4,7 @@ use App\Models\User;
 use App\Pages\Dashboard\DashboardPage;
 use Inertia\Testing\AssertableInertia;
 use Tests\Fixtures\Notifications\TestNotification;
+use Tests\Fixtures\Notifications\TestPanelNotification;
 
 it('counts unread notifications in the toolbar', function () {
     $user = User::factory()->create();
@@ -84,4 +85,21 @@ it('marks all notifications as read', function () {
         ->postJson(route('admin.shell.notifications.read-all'))
         ->assertOk()
         ->assertJsonPath('data.unread', 0);
+});
+
+it('pushes a notification to the open toolbar only when a broadcaster is configured', function (?string $key, array $channels) {
+    config(['broadcasting.default' => 'reverb', 'broadcasting.connections.reverb.key' => $key]);
+
+    expect(new TestPanelNotification()->via(User::factory()->make()))->toBe($channels);
+})->with([
+    'configured' => ['app-key', ['database', 'broadcast']],
+    'not configured' => [null, ['database']],
+]);
+
+it('names the channel the toolbar listens on', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(DashboardPage::url())
+        ->assertInertia(fn (AssertableInertia $page) => $page->where('shell.notifications.channel', 'App.Models.User.'.$user->id));
 });

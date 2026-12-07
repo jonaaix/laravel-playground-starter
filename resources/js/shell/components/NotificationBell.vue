@@ -1,7 +1,7 @@
 <script setup>
 import { router } from '@inertiajs/vue3';
 import { Popover } from '@aaix/laravel-islands/vue/helpers';
-import { ref, watch } from 'vue';
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import IconBell from '../icons/IconBell.vue';
 import { requestJson } from '../support/http.js';
 import { relativeTime } from '../support/time.js';
@@ -23,6 +23,17 @@ const items = ref([]);
 const unread = ref(props.notifications.unread);
 
 watch(() => props.notifications.unread, (count) => (unread.value = count));
+
+function onArrival() {
+    unread.value += 1;
+
+    if (open.value) {
+        load();
+    }
+}
+
+onMounted(() => window.Echo?.private(props.notifications.channel).notification(onArrival));
+onBeforeUnmount(() => window.Echo?.leave(props.notifications.channel));
 
 async function load() {
     loading.value = true;

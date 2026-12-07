@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace App\Notifications;
 
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 
-abstract class PanelNotification extends Notification
+abstract class PanelNotification extends Notification implements ShouldQueue
 {
+    use Queueable;
+
     abstract protected function title(): string;
 
     abstract protected function icon(): string;
@@ -22,12 +26,17 @@ abstract class PanelNotification extends Notification
         return null;
     }
 
+    public static function canBroadcast(): bool
+    {
+        return filled(config('broadcasting.connections.'.config('broadcasting.default').'.key'));
+    }
+
     /**
      * @return list<string>
      */
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return self::canBroadcast() ? ['database', 'broadcast'] : ['database'];
     }
 
     /**

@@ -80,6 +80,7 @@ class HandleShellRequests extends Middleware
             'searchUrl' => $hasAccess ? $panel->route('shell.search') : null,
             'notifications' => $hasAccess ? [
                 'unread' => $user->unreadNotifications()->count(),
+                'channel' => $this->notificationChannel($user),
                 'indexUrl' => $panel->route('shell.notifications.index'),
                 'readUrl' => $panel->route('shell.notifications.read', ['notification' => '__ID__']),
                 'readAllUrl' => $panel->route('shell.notifications.read-all'),
@@ -89,6 +90,13 @@ class HandleShellRequests extends Middleware
             'accountUrl' => $hasAccess ? route($panel->accountRoute) : null,
             'logoutUrl' => route($panel->logoutRoute),
         ];
+    }
+
+    private function notificationChannel(Authenticatable $user): string
+    {
+        return method_exists($user, 'receivesBroadcastNotificationsOn')
+            ? (string) $user->receivesBroadcastNotificationsOn()
+            : str_replace('\\', '.', $user::class).'.'.$user->getAuthIdentifier();
     }
 
     /**

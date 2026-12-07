@@ -49,6 +49,8 @@ not been migrated by this work.
   Vue components generated from the same set.
 - Not built, by the user's choice: pinned and recent pages, shortcut sheet, passkeys, e-mail
   verification, density, language switch.
+- Panel notifications are queued and also broadcast on the user's private channel, but only
+  when the broadcaster has a key — so a missing Reverb never breaks the action that notifies.
 - A device counts as known through a long-lived cookie per account — no device table.
 - The whole app uses the system font; the Instrument Sans webfont is gone, on the welcome page too.
 - `aaix/laravel-tall-architect` still describes Filament as the shell; `.ai/guidelines/CLAUDE.playground.md` overrides it for this project.
