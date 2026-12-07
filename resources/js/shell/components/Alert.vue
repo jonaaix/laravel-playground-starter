@@ -1,4 +1,5 @@
 <script setup>
+import { IconButton } from '@aaix/laravel-islands/vue/helpers';
 import { computed } from 'vue';
 import IconCheckCircle from '../icons/IconCheckCircle.vue';
 import IconExclamationTriangle from '../icons/IconExclamationTriangle.vue';
@@ -46,14 +47,8 @@ const look = computed(() => TONES[props.tone] ?? TONES.info);
             <p v-if="title" class="font-semibold">{{ title }}</p>
             <div :class="title ? 'opacity-90' : ''"><slot /></div>
         </div>
-        <button
-            v-if="dismissLabel"
-            type="button"
-            class="-m-1 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-            :aria-label="dismissLabel"
-            @click="$emit('dismiss')"
-        >
-            <IconXMark class="h-4 w-4" />
-        </button>
+        <IconButton v-if="dismissLabel" :label="dismissLabel" size="xs" tone="plain" class="-m-1 opacity-70 hover:opacity-100" @click="$emit('dismiss')">
+            <IconXMark />
+        </IconButton>
     </div>
 </template>

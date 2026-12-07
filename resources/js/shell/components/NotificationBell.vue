@@ -1,8 +1,9 @@
 <script setup>
 import { router } from '@inertiajs/vue3';
-import { Popover, vRipple } from '@aaix/laravel-islands/vue/helpers';
+import { IconButton, Popover } from '@aaix/laravel-islands/vue/helpers';
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import IconBell from '../icons/IconBell.vue';
+import { CHROME_BUTTON, CHROME_BUTTON_ACTIVE } from '../support/chrome.js';
 import { requestJson } from '../support/http.js';
 import { relativeTime } from '../support/time.js';
 import MarkupIcon from './MarkupIcon.vue';
@@ -91,20 +92,19 @@ async function markAllAsRead() {
 </script>
 
 <template>
-    <div class="relative">
-        <button
-            ref="trigger"
-            v-ripple
-            type="button"
-            class="grid h-9 w-9 place-items-center rounded-lg text-gray-600 transition-colors hover:bg-gray-200/70 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
-            :class="open ? 'bg-gray-200/70 text-gray-900 dark:bg-white/10 dark:text-white' : ''"
-            :aria-label="unread > 0 ? `${labels.notifications} – ${labels.notificationsUnread.replace(':count', unread)}` : labels.notifications"
+    <div ref="trigger" class="relative">
+        <IconButton
+            :label="unread > 0 ? `${labels.notifications} – ${labels.notificationsUnread.replace(':count', unread)}` : labels.notifications"
+            size="lg"
+            tone="plain"
+            :class="[CHROME_BUTTON, open ? CHROME_BUTTON_ACTIVE : '']"
+            :tooltip="!open"
             aria-haspopup="dialog"
             :aria-expanded="open"
             @click="toggle"
         >
-            <IconBell class="h-5 w-5" />
-        </button>
+            <IconBell />
+        </IconButton>
         <span
             v-if="unread > 0"
             class="pointer-events-none absolute left-[1.375rem] top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-red-500 px-1 text-[10px] font-semibold tabular-nums leading-none text-white ring-2 ring-gray-100 dark:ring-gray-950"

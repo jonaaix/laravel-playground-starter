@@ -1,12 +1,13 @@
 <script setup>
 import { router } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import { Menu, MenuGroup, MenuItem, MenuSeparator, vRipple } from '@aaix/laravel-islands/vue/helpers';
+import { Button, Menu, MenuGroup, MenuItem, MenuSeparator } from '@aaix/laravel-islands/vue/helpers';
 import IconArrowRightOnRectangle from '../icons/IconArrowRightOnRectangle.vue';
 import IconComputerDesktop from '../icons/IconComputerDesktop.vue';
 import IconMoon from '../icons/IconMoon.vue';
 import IconSun from '../icons/IconSun.vue';
 import IconUserCircle from '../icons/IconUserCircle.vue';
+import { CHROME_BUTTON_ACTIVE } from '../support/chrome.js';
 import Avatar from './Avatar.vue';
 
 const props = defineProps({
@@ -41,19 +42,12 @@ function signOut(close) {
 <template>
     <Menu :width="240" align="end" :offset="8" :label="labels.userMenu">
         <template #trigger="{ toggle, open }">
-            <button
-                v-ripple
-                type="button"
-                class="flex h-9 items-center gap-2 rounded-lg px-1 text-gray-700 transition-colors hover:bg-gray-200/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:text-gray-200 dark:hover:bg-white/10"
-                :class="open ? 'bg-gray-200/70 dark:bg-white/10' : ''"
-                :aria-label="labels.userMenu"
-                aria-haspopup="menu"
-                :aria-expanded="open"
-                @click="toggle"
-            >
-                <Avatar :initials="user.initials" />
-                <span class="hidden max-w-32 truncate pr-1.5 text-sm font-medium sm:block">{{ firstName }}</span>
-            </button>
+            <Button tone="ghost" shape="rounded" class="hover:!bg-gray-200/70 dark:hover:!bg-white/10" :class="open ? CHROME_BUTTON_ACTIVE : ''" :aria-label="labels.userMenu" aria-haspopup="menu" :aria-expanded="open" @click="toggle">
+                <span class="-mx-2 flex items-center gap-2">
+                    <Avatar :initials="user.initials" />
+                    <span class="hidden max-w-32 truncate sm:block">{{ firstName }}</span>
+                </span>
+            </Button>
         </template>
 
         <template #default="{ close }">
