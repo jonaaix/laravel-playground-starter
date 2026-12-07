@@ -97,7 +97,7 @@ function toggleSidebar() {
                 <SearchBox v-if="shell.searchUrl" :url="shell.searchUrl" :labels="labels" />
             </div>
 
-            <div class="flex shrink-0 items-center gap-1.5">
+            <div class="flex shrink-0 items-center gap-4">
                 <NotificationBell v-if="shell.notifications" :notifications="shell.notifications" :labels="labels" :locale="locale" />
                 <UserMenu
                     :user="user"

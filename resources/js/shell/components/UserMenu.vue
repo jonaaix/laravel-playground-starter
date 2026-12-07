@@ -1,8 +1,8 @@
 <script setup>
 import { router } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import { Menu, MenuGroup, MenuItem, MenuSeparator } from '@aaix/laravel-islands/vue/helpers';
 import IconArrowRightOnRectangle from '../icons/IconArrowRightOnRectangle.vue';
-import IconChevronDown from '../icons/IconChevronDown.vue';
 import IconComputerDesktop from '../icons/IconComputerDesktop.vue';
 import IconMoon from '../icons/IconMoon.vue';
 import IconSun from '../icons/IconSun.vue';
@@ -18,6 +18,8 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['appearance']);
+
+const firstName = computed(() => props.user.name.trim().split(/\s+/)[0]);
 
 const APPEARANCES = [
     { value: 'system', label: 'appearanceSystem', icon: IconComputerDesktop },
@@ -41,7 +43,7 @@ function signOut(close) {
         <template #trigger="{ toggle, open }">
             <button
                 type="button"
-                class="flex h-9 items-center gap-1.5 rounded-lg pl-1 pr-2 text-gray-500 transition-colors hover:bg-gray-200/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:text-gray-400 dark:hover:bg-white/10"
+                class="flex h-9 items-center gap-2 rounded-lg px-1 text-gray-700 transition-colors hover:bg-gray-200/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:text-gray-200 dark:hover:bg-white/10"
                 :class="open ? 'bg-gray-200/70 dark:bg-white/10' : ''"
                 :aria-label="labels.userMenu"
                 aria-haspopup="menu"
@@ -49,7 +51,7 @@ function signOut(close) {
                 @click="toggle"
             >
                 <Avatar :initials="user.initials" />
-                <IconChevronDown class="h-3.5 w-3.5" />
+                <span class="hidden max-w-32 truncate pr-1.5 text-sm font-medium sm:block">{{ firstName }}</span>
             </button>
         </template>
 

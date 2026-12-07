@@ -104,7 +104,7 @@ async function markAllAsRead() {
         <IconBell class="h-5 w-5" />
         <span
             v-if="unread > 0"
-            class="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-red-500 px-1 text-[10px] font-semibold tabular-nums leading-none text-white"
+            class="absolute left-[1.375rem] top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-red-500 px-1 text-[10px] font-semibold tabular-nums leading-none text-white ring-2 ring-gray-100 dark:ring-gray-950"
             aria-hidden="true"
         >
             {{ unread > 99 ? '99+' : unread }}
