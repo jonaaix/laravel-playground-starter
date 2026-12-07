@@ -50,7 +50,7 @@ class AccountPage extends Page
                 'twoFactorSecretKey' => route('two-factor.secret-key'),
                 'twoFactorRecoveryCodes' => route('two-factor.recovery-codes'),
                 'twoFactorRegenerateRecoveryCodes' => route('two-factor.regenerate-recovery-codes'),
-                'otherSessions' => route('admin.account.sessions.destroy'),
+                'otherSessions' => route(static::routeName().'.sessions.destroy'),
             ],
         ];
     }

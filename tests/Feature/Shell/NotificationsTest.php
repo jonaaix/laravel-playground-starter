@@ -36,10 +36,11 @@ it('drops a link that leaves the application', function () {
     $user = User::factory()->create();
     $user->notify(new TestNotification(['title' => 'Phish', 'url' => 'https://evil.example/login']));
     $user->notify(new TestNotification(['title' => 'Phish', 'url' => '//evil.example/login']));
+    $user->notify(new TestNotification(['title' => 'Phish', 'url' => '/\\evil.example/login']));
 
     $response = $this->actingAs($user)->getJson(route('admin.shell.notifications.index'))->assertOk();
 
-    expect($response->json('data.items.*.url'))->toBe([null, null]);
+    expect($response->json('data.items.*.url'))->toBe([null, null, null]);
 });
 
 it('falls back to the bell for an icon that does not exist', function () {

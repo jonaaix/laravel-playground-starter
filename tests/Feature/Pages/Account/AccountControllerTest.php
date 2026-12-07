@@ -76,3 +76,21 @@ it('saves name and email from the profile card', function () {
 
     expect($user->refresh())->name->toBe('Renamed')->email->toBe('renamed@example.com');
 });
+
+it('returns 403 when a disabled account that is still signed in changes its profile', function () {
+    $user = User::factory()->disabled()->create(['name' => 'Before']);
+
+    $this->actingAs($user)
+        ->putJson(route('user-profile-information.update'), ['name' => 'After', 'email' => $user->email])
+        ->assertForbidden();
+
+    expect($user->refresh()->name)->toBe('Before');
+});
+
+it('still lets a disabled account sign out', function () {
+    $this->actingAs(User::factory()->disabled()->create())
+        ->post(route('logout'))
+        ->assertRedirect('/admin/login');
+
+    $this->assertGuest();
+});

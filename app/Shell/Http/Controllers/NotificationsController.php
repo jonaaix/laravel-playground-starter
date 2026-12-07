@@ -68,6 +68,10 @@ class NotificationsController extends Controller
 
     private function isLocal(string $url): bool
     {
-        return str_starts_with($url, '/') && ! str_starts_with($url, '//') || str_starts_with($url, rtrim((string) config('app.url'), '/').'/');
+        if (str_contains($url, '\\')) {
+            return false;
+        }
+
+        return (str_starts_with($url, '/') && ! str_starts_with($url, '//')) || str_starts_with($url, rtrim((string) config('app.url'), '/').'/');
     }
 }

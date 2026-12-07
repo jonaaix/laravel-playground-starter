@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Illuminate\Support\Timebox;
 use Inertia\Inertia;
 use Inertia\Response;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
@@ -23,6 +24,8 @@ use Laravel\Fortify\Fortify;
 
 class FortifyServiceProvider extends ServiceProvider
 {
+    private const int SIGN_IN_MICROSECONDS = 200_000;
+
     public function boot(): void
     {
         Fortify::createUsersUsing(CreateNewUser::class);
@@ -31,11 +34,11 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
 
-        Fortify::authenticateUsing(function (Request $request): ?User {
+        Fortify::authenticateUsing(fn (Request $request): ?User => app(Timebox::class)->call(function () use ($request): ?User {
             $user = User::query()->where(Fortify::username(), $request->input(Fortify::username()))->first();
 
             return $user !== null && ! $user->is_disabled && Hash::check((string) $request->input('password'), $user->password) ? $user : null;
-        });
+        }, self::SIGN_IN_MICROSECONDS));
 
         $this->registerViews();
         $this->registerRateLimiters();
