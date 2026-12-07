@@ -28,11 +28,10 @@ gallery and filemanager have no Filament reference.
 
 ## Decisions
 
-- Shell is scoped in its own folder with no dependency on the islands packages — those are
-  being rebuilt; integration into the islands helpers comes later.
+- Shell is scoped in its own folder; from the islands packages it uses only the UI helpers —
+  the packages are being rebuilt, integration into the islands helpers comes later.
 - Project guidelines (`IslandPage`, "Inertia is not used", building blocks) change with this
   work; the source rules live in `aaix/laravel-tall-architect` and `.ai/CLAUDE.playground`.
-
 - Feature views become plain Inertia pages; island mounting is obsolete, only the islands UI
   helpers stay. The four existing views are rewritten.
 - Auth logic on Laravel Fortify (approved dependency); screens are ours.
