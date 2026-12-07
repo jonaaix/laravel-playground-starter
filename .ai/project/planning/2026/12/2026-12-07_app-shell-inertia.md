@@ -13,8 +13,8 @@ Requirements: `.ai/project/artifacts/2026-12-07_app-shell-requirements.md`.
 
 - [x] Inventory of Filament features in use
 - [x] Requirements list drafted
-- [ ] User confirms scope and open decisions
-- [ ] Design variants for the shell (4–6), one chosen
+- [x] User confirms scope and open decisions
+- [ ] Design variants for the shell shown (`.ai/project/artifacts/2026-12-07_app-shell-variants/`), one chosen
 - [ ] Sub-plans in build order, confirmed by the user
 - [ ] Build, one sub-plan at a time
 
@@ -33,9 +33,16 @@ gallery and filemanager have no Filament reference.
 - Project guidelines (`IslandPage`, "Inertia is not used", building blocks) change with this
   work; the source rules live in `aaix/laravel-tall-architect` and `.ai/CLAUDE.playground`.
 
+- Feature views become plain Inertia pages; island mounting is obsolete, only the islands UI
+  helpers stay. The four existing views are rewritten.
+- Auth logic on Laravel Fortify (approved dependency); screens are ours.
+- Search, notifications and user menu sit in a full-width toolbar on top, not in the sidebar.
+  Sidebar stays Dashboard + Modules.
+- `/admin` stays.
+- In scope beyond parity: active sessions, notification centre. Rejected for now: pinned and
+  recent pages, shortcut sheet, passkeys, e-mail verification, density, language switch.
+
 ## Open
 
-- How feature views live in Inertia: islands mounted inside an Inertia page, or plain Inertia pages.
-- Auth backend: Laravel Fortify or self-built.
-- Navigation model and URL prefix.
-- Which optional features (C-items) are in scope.
+- Which shell design variant.
+- Whether the registry is prepared for more than one panel (C-99a).

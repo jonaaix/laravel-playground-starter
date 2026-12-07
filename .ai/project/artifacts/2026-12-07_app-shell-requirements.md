@@ -19,7 +19,7 @@ Everything in this table has to exist again, or be dropped on purpose.
 | F7 | Session guard: sign-in required, other sessions signed out on password change, `canAccessPanel` | panel middleware, `User` | Plain Laravel middleware + gate |
 | F8 | Page registry: pages are discovered, carry label, icon, group, URL and route name | `IslandPage`, `ListedInModules`, `discoverPages` | Page registry (section 6) |
 | F9 | Module catalog, quick access and visit tracking read that registry | `ModulesCatalogQuery`, `QuickAccessQuery`, `ModuleVisitRecorder` | Same services, new registry |
-| F10 | Global search mounted in the topbar | `IslandsSearchPlugin` | Command palette (section 3) |
+| F10 | Global search mounted in the topbar | `IslandsSearchPlugin` | Topbar search (section 3) |
 | F11 | Island routes registered inside the panel | `LaravelIslandsPlugin` | Own route group |
 | F12 | Heroicon enum and server-rendered icon markup | `Heroicon`, `MarkupIcon.vue` | Icon components (section 7) |
 | F13 | Theme: Filament CSS, primary colour, `soft-filament` islands theme | `theme.css` | Own tokens (section 7) |
@@ -32,12 +32,14 @@ Filament notifications, database notifications, tenancy, SPA mode.
 
 - **M-01** Inertia 2 with Vue 3 serves every signed-in view; one root Blade template.
 - **M-02** Persistent layout: sidebar, topbar and open overlays survive navigation without re-mounting.
-- **M-03** The shell lives in its own folder with no import from the islands packages and no
-  import from feature code, so it can move into the islands helpers later as a unit.
+- **M-03** The shell lives in its own folder with no import from feature code and none from the
+  islands packages beyond their UI helpers, so it can move into the islands helpers later as a unit.
 - **M-04** Shell components take every label as a prop; the app owns the strings.
 - **M-05** Shared page data on every response: user, navigation, permissions, locale, theme, flash.
-- **M-06** Existing feature views (Dashboard, Modules, Users, App Settings) keep working during and
-  after the move, including the datagrid, view profiles and preferences.
+- **M-06** Feature views are plain Inertia pages. The four existing views (Dashboard, Modules,
+  Users, App Settings) are rewritten as such and keep their behaviour, including the datagrid,
+  view profiles and preferences. Island mounting, island routes and island controllers go;
+  the UI helpers of the islands packages stay in use.
 - **M-07** Filament and Livewire are removed from the project once the last page has moved;
   no leftover route, CSS import, trait or test.
 - **M-08** Public, indexable pages stay Blade. Inertia server-side rendering is not required.
@@ -54,7 +56,8 @@ Filament notifications, database notifications, tenancy, SPA mode.
 ### Layout
 - **M-20** Collapsible sidebar: full width, icon rail, hidden; state remembered per user.
 - **M-21** Content sits on an inset surface beside the sidebar; the page scrolls naturally.
-- **M-22** Slim topbar: breadcrumbs left, search trigger, page actions right. No tall header band.
+- **M-22** Full-width toolbar on top: brand left, search in the middle, notifications and user
+  menu right. Breadcrumbs sit in the page header, not in the toolbar.
 - **M-23** Page header component: title, optional description, one primary action, secondary
   actions in a menu, optional tabs.
 - **M-24** Mobile: sidebar becomes a drawer, topbar stays, touch targets at control height.
@@ -63,32 +66,29 @@ Filament notifications, database notifications, tenancy, SPA mode.
 - **C-27** Secondary panel beside content (detail, filters) as a shell slot.
 
 ### Navigation
-- **M-30** Sidebar carries Dashboard and Modules; anything else only when pinned.
+- **M-30** Sidebar carries Dashboard and Modules, as today; anything else only on request.
 - **M-31** Active item, group headings, badges with counts, external-link marker.
 - **M-32** Breadcrumbs built from the page registry, each crumb a link.
 - **M-33** Entries the user may not open are not shown; the same rule guards the route.
-- **S-34** Pinned pages and recently visited in the sidebar, fed by the existing visit tracking.
-- **S-35** Keyboard: `⌘K` search, `[` toggle sidebar, `g` then a letter to jump, `?` shortcut sheet.
 
-### Command palette
-- **M-40** One palette for navigation and search; replaces the topbar search.
+### Search
+- **M-40** Search field in the toolbar; `Ctrl K` / `⌘K` focuses it from anywhere.
 - **M-41** Reads the existing search sources (`SearchSource`, `ModulesSearchSource`); results
   grouped by source, with icon, subtitle and keyboard selection.
-- **S-42** Actions as results: toggle theme, sign out, open settings, create a record.
-- **S-43** Recent searches and recent pages when the query is empty.
+- **C-42** Actions as results: toggle theme, sign out, open settings, create a record.
 
 ### User menu
-- **M-50** Avatar with initials, name and e-mail in the sidebar footer.
+- **M-50** Avatar with initials at the right end of the toolbar; the menu shows name and e-mail.
 - **M-51** Links: account, appearance (light, dark, system), sign out.
 - **M-52** Appearance stored per user, applied before first paint — no flash.
-- **C-53** Language switch.
 
 ### Feedback
 - **M-60** Flash messages from the server surface in one consistent place.
 - **M-61** Error pages inside the shell for 403, 404, 419, 500 and 503, with a way back.
 - **M-62** Session expiry: a clear prompt to sign in again, never a silent failure.
 - **M-63** Confirmation dialog for irreversible actions, driven from one composable.
-- **C-64** Notification centre in the topbar (bell, unread count, list).
+- **M-64** Notification centre in the toolbar: bell with unread count, list, mark as read,
+  each entry a link to what it is about. Built on Laravel's database notifications.
 
 ## 4. Auth pages
 
@@ -101,9 +101,8 @@ Filament notifications, database notifications, tenancy, SPA mode.
 - **M-75** Guests are redirected to sign-in and returned to the page they asked for.
 - **M-76** One auth layout: centred card, brand mark, light and dark.
 - **M-77** Existing accounts keep working: passwords, and two-factor secrets already enrolled.
-- **S-78** Password confirmation before sensitive actions.
-- **C-79** E-mail verification.
-- **C-80** Passkeys.
+- **M-78** Auth logic runs on Laravel Fortify; every screen is our own.
+- **S-79** Password confirmation before sensitive actions.
 
 ## 5. Account pages
 
@@ -111,7 +110,7 @@ Filament notifications, database notifications, tenancy, SPA mode.
 - **M-86** Password change, current password required.
 - **M-87** Two-factor: enable with QR code and confirmation code, show and regenerate recovery
   codes, disable.
-- **S-88** Active sessions with device and last activity, sign out others.
+- **M-88** Active sessions with device and last activity, sign out others.
 - **C-89** Avatar upload, stored through `HasMediaDirectory`.
 - **C-90** Delete own account.
 
@@ -121,23 +120,25 @@ Filament notifications, database notifications, tenancy, SPA mode.
   Sidebar, module catalog, breadcrumbs, command palette and quick access all read it.
 - **M-96** Tools outside the shell (Log Viewer, Horizon) stay listed with their gate.
 - **M-97** Opening a listed page records a visit, as today.
-- **M-98** URLs move from `/admin/...`; old addresses redirect.
+- **M-98** The app stays under `/admin`; existing addresses keep working.
 - **M-99** A module can register its pages without touching core files.
+- **C-99a** The registry knows panels (path, navigation, access rule, primary colour), so a
+  second panel can be added later without rebuilding the shell. Only `admin` is built.
 
 ## 7. Design language
 
 - **M-100** Tokens for colour, radius, spacing, type and motion as CSS variables; light and dark.
 - **M-101** Accents derived from one primary; neutral chrome in true gray; status colours fixed.
 - **M-102** Heroicons as Vue components, one per icon; the registry names icons by string.
-- **M-103** Shell primitives, built once: button, icon button, menu, dialog, drawer, tooltip,
-  tabs, badge, avatar, breadcrumb, skeleton, alert, empty state, keyboard hint.
+- **M-103** Primitives come from the islands UI helpers (button, menu, modal, tooltip, tabs,
+  badge, skeleton, …). The shell adds only what they lack: toolbar, sidebar, drawer, avatar,
+  breadcrumb, alert, empty state, keyboard hint.
 - **M-104** Control height 36 px, stacking order and motion timings as in the design system.
 - **M-105** Accessible by keyboard throughout: focus rings, focus trap in overlays, skip link,
   ARIA roles, reduced-motion respected.
 - **S-106** Visual direction of current product UIs: quiet neutral chrome, hairline borders
-  instead of boxes, dense type scale, inset content surface, palette-first navigation,
-  visible keyboard hints, no gradients or heavy shadows.
-- **S-107** Density setting (comfortable, compact) per user.
+  instead of boxes, dense type scale, a toolbar that reads as part of the frame rather than
+  a band laid over it, no gradients or heavy shadows.
 
 ## 8. Quality
 
@@ -151,4 +152,6 @@ Filament notifications, database notifications, tenancy, SPA mode.
 
 - Integration into the islands helper packages — follows once their rebuild has landed.
 - New feature modules, tenancy, roles and permissions beyond the existing gate.
+- Pinned and recent pages, keyboard shortcut sheet, passkeys, e-mail verification, density
+  setting, language switch.
 - Server-side rendering.
