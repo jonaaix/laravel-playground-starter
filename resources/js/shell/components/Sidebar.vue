@@ -1,6 +1,6 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
-import { Tooltip } from '@aaix/laravel-islands/vue/helpers';
+import { Tooltip, vRipple } from '@aaix/laravel-islands/vue/helpers';
 import MarkupIcon from './MarkupIcon.vue';
 
 const props = defineProps({
@@ -27,6 +27,7 @@ function isActive(item) {
     <nav :aria-label="label" class="flex flex-col gap-0.5">
         <component :is="collapsed ? Tooltip : 'div'" v-for="item in items" :key="item.url" :text="collapsed ? item.label : undefined" placement="right">
             <Link
+                v-ripple
                 :href="item.url"
                 prefetch
                 :aria-current="isActive(item) ? 'page' : undefined"

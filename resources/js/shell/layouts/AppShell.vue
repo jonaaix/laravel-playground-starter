@@ -1,6 +1,6 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
-import { ConfirmHost, provideConfirm } from '@aaix/laravel-islands/vue/helpers';
+import { ConfirmHost, provideConfirm, vRipple } from '@aaix/laravel-islands/vue/helpers';
 import { computed, onBeforeUnmount, ref, watch, watchEffect } from 'vue';
 import Alert from '../components/Alert.vue';
 import NotificationBell from '../components/NotificationBell.vue';
@@ -76,6 +76,7 @@ function toggleSidebar() {
         <header class="sticky top-0 z-30 flex h-14 items-center gap-3 bg-gray-100 px-3 dark:bg-gray-950">
             <div class="flex shrink-0 items-center gap-2 lg:w-[10.25rem] lg:pl-1.5 min-[1920px]:w-[19.25rem]">
                 <button
+                    v-ripple
                     type="button"
                     class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-gray-600 transition-colors hover:bg-gray-200/70 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
                     :aria-label="labels.toggleSidebar"
@@ -165,6 +166,7 @@ function toggleSidebar() {
                 <div class="flex h-9 items-center justify-between gap-2 pl-1">
                     <span class="truncate text-sm font-semibold text-gray-900 dark:text-white">{{ app.name }}</span>
                     <button
+                        v-ripple
                         type="button"
                         class="grid h-9 w-9 place-items-center rounded-lg text-gray-600 hover:bg-gray-200/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:text-gray-400 dark:hover:bg-white/10"
                         :aria-label="labels.closeSidebar"

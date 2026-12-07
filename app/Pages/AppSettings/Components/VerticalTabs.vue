@@ -1,4 +1,6 @@
 <script setup>
+import { vRipple } from '@aaix/laravel-islands/vue/helpers';
+
 defineProps({
     items: { type: Array, required: true },
     modelValue: { type: String, required: true },
@@ -12,6 +14,7 @@ const emit = defineEmits(['update:modelValue']);
     <nav :aria-label="label" class="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible">
         <button
             v-for="item in items"
+            v-ripple
             :key="item.key"
             type="button"
             class="flex h-9 shrink-0 items-center rounded-lg px-3 text-left text-sm font-medium transition-colors"
