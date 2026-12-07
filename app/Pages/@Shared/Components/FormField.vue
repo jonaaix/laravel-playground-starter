@@ -1,5 +1,5 @@
 <script setup>
-import { TextField } from '@aaix/laravel-islands/vue/helpers';
+import { FieldCaption, TextField } from '@aaix/laravel-islands/vue/helpers';
 
 defineOptions({ inheritAttrs: false });
 
@@ -12,9 +12,9 @@ const model = defineModel({ type: String, default: '' });
 </script>
 
 <template>
-    <label class="flex flex-col gap-1.5">
-        <span class="flex items-center justify-between gap-3 text-sm font-medium text-gray-700 dark:text-gray-300">
-            {{ label }}
+    <label class="flex flex-col gap-1">
+        <span class="flex items-center justify-between gap-3">
+            <FieldCaption>{{ label }}</FieldCaption>
             <slot name="aside" />
         </span>
         <TextField v-model="model" v-bind="$attrs" :aria-invalid="error ? 'true' : undefined" />

@@ -1,6 +1,6 @@
 <script setup>
 import { router } from '@inertiajs/vue3';
-import { IconButton, Popover } from '@aaix/laravel-islands/vue/helpers';
+import { Button, IconButton, Popover, Skeleton } from '@aaix/laravel-islands/vue/helpers';
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import IconBell from '../icons/IconBell.vue';
 import { CHROME_BUTTON, CHROME_BUTTON_ACTIVE } from '../support/chrome.js';
@@ -118,29 +118,19 @@ async function markAllAsRead() {
         <section role="dialog" :aria-label="labels.notifications">
             <header class="flex h-11 items-center justify-between gap-3 border-b border-gray-200 px-4 dark:border-white/10">
                 <h2 class="text-sm font-semibold text-gray-900 dark:text-white">{{ labels.notifications }}</h2>
-                <button
-                    v-if="unread > 0"
-                    type="button"
-                    class="rounded text-sm font-medium text-primary-600 hover:text-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:text-primary-400"
-                    @click="markAllAsRead"
-                >
-                    {{ labels.markAllAsRead }}
-                </button>
+                <Button v-if="unread > 0" tone="ghost" size="sm" class="-mr-2" @click="markAllAsRead">{{ labels.markAllAsRead }}</Button>
             </header>
 
             <div class="max-h-[26rem] min-h-24 overflow-y-auto">
                 <div v-if="failed" class="flex items-center justify-between gap-3 px-4 py-4 text-sm text-red-700 dark:text-red-400">
                     <span>{{ labels.notificationsFailed }}</span>
-                    <button type="button" class="font-medium underline-offset-2 hover:underline" @click="load">{{ labels.retry }}</button>
+                    <Button tone="outlined" size="sm" @click="load">{{ labels.retry }}</Button>
                 </div>
 
                 <div v-else-if="loading && items.length === 0" class="space-y-3 px-4 py-4" aria-busy="true">
                     <div v-for="row in 3" :key="row" class="flex gap-3">
-                        <div class="h-5 w-5 animate-pulse rounded bg-gray-100 dark:bg-white/5"></div>
-                        <div class="flex-1 space-y-1.5">
-                            <div class="h-4 w-2/3 animate-pulse rounded bg-gray-100 dark:bg-white/5"></div>
-                            <div class="h-3 w-1/3 animate-pulse rounded bg-gray-100 dark:bg-white/5"></div>
-                        </div>
+                        <Skeleton :width="20" :height="20" />
+                        <Skeleton variant="text" :lines="2" class="flex-1" />
                     </div>
                 </div>
 

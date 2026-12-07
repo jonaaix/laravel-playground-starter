@@ -1,7 +1,7 @@
 <script setup>
 import { router } from '@inertiajs/vue3';
 import { useTranslations } from '@aaix/laravel-islands/vue';
-import { Button, FormModal, Modal, useConfirm } from '@aaix/laravel-islands/vue/helpers';
+import { Badge, Button, FormModal, Modal, useConfirm } from '@aaix/laravel-islands/vue/helpers';
 import FormField from '@shared/Components/FormField.vue';
 import { requestJson } from '@shell';
 import { ref } from 'vue';
@@ -157,14 +157,7 @@ async function disable() {
 <template>
     <SectionCard :title="t('Two-factor authentication')" :description="t('Sign in with a code from your authenticator app.')">
         <template #badge>
-            <span
-                class="rounded-md px-2 py-0.5 text-xs font-medium"
-                :class="enabled
-                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
-                    : 'bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-gray-300'"
-            >
-                {{ enabled ? t('On') : t('Off') }}
-            </span>
+            <Badge :tone="enabled ? 'emerald' : 'gray'">{{ enabled ? t('On') : t('Off') }}</Badge>
         </template>
 
         <template #actions>

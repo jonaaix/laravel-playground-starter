@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useTranslations, useViewWidth } from '@aaix/laravel-islands/vue';
-import { Button } from '@aaix/laravel-islands/vue/helpers';
+import { Badge, Button } from '@aaix/laravel-islands/vue/helpers';
 import { SearchInput } from '@aaix/laravel-islands-datagrid/vue';
 import IconSquares2x2 from '@shared/Icons/IconSquares2x2.vue';
 import { PageHeader } from '@shell';
@@ -56,9 +56,7 @@ function setQuery(value) {
                 </span>
             </template>
             <template #badge>
-                <span class="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium tabular-nums text-gray-600 dark:bg-white/10 dark:text-gray-300">
-                    {{ total }}
-                </span>
+                <Badge numeric>{{ total }}</Badge>
             </template>
             <template #actions>
                 <SearchInput

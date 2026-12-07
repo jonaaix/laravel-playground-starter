@@ -1,7 +1,7 @@
 <script setup>
 import { useForm, usePage } from '@inertiajs/vue3';
 import { useTranslations } from '@aaix/laravel-islands/vue';
-import { Button, FormModal } from '@aaix/laravel-islands/vue/helpers';
+import { Badge, Button, FormModal } from '@aaix/laravel-islands/vue/helpers';
 import FormField from '@shared/Components/FormField.vue';
 import { formatRelative } from '@shared/format.js';
 import IconComputerDesktop from '@shared/Icons/IconComputerDesktop.vue';
@@ -60,9 +60,7 @@ function name(session) {
                         <p class="text-sm font-medium text-gray-900 dark:text-white">{{ name(session) }}</p>
                         <p class="text-xs tabular-nums text-gray-500 dark:text-gray-400">{{ session.ip }}</p>
                     </div>
-                    <span v-if="session.isCurrent" class="rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
-                        {{ t('This device') }}
-                    </span>
+                    <Badge v-if="session.isCurrent" tone="emerald">{{ t('This device') }}</Badge>
                     <span v-else class="text-xs text-gray-500 dark:text-gray-400">{{ formatRelative(session.lastActiveAt, { locale }) }}</span>
                 </li>
             </ul>

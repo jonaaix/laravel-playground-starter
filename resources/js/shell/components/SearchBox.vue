@@ -1,5 +1,6 @@
 <script setup>
 import { router } from '@inertiajs/vue3';
+import { Button, Skeleton } from '@aaix/laravel-islands/vue/helpers';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import IconMagnifyingGlass from '../icons/IconMagnifyingGlass.vue';
 import DefinedIcon from './DefinedIcon.vue';
@@ -182,7 +183,7 @@ onBeforeUnmount(() => {
             >
                 <div v-if="failed" class="flex items-center justify-between gap-3 px-4 py-3 text-sm text-red-700 dark:text-red-400">
                     <span>{{ labels.searchFailed }}</span>
-                    <button type="button" class="font-medium underline-offset-2 hover:underline" @click="search">{{ labels.retry }}</button>
+                    <Button tone="outlined" size="sm" @click="search">{{ labels.retry }}</Button>
                 </div>
 
                 <template v-else-if="hits.length > 0">
@@ -211,7 +212,7 @@ onBeforeUnmount(() => {
                 </template>
 
                 <div v-else-if="loading" class="space-y-2 px-4 py-3" :aria-label="labels.searchLoading" aria-busy="true">
-                    <div v-for="row in 3" :key="row" class="h-5 animate-pulse rounded bg-gray-100 dark:bg-white/5"></div>
+                    <Skeleton v-for="row in 3" :key="row" :height="20" />
                 </div>
 
                 <p v-else class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">{{ labels.searchEmpty }}</p>
