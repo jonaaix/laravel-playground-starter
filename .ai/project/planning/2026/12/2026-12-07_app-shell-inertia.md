@@ -20,7 +20,7 @@ Requirements: `.ai/project/artifacts/2026-12-07_app-shell-requirements.md`.
 - [x] Notification centre, with its first three notifications (registration, failed backup, new device)
 - [x] Filament and Livewire removed, tests replaced, project rules rewritten
 - [ ] Deployed: migrations run and compiled views cleared on the online instance
-- [ ] Dark mode, mobile and remaining auth screens added to the design file
+- [x] Dark mode, mobile and remaining auth screens added to the design file
 - [x] Unsaved-changes guard (S-13)
 - [x] Sidebar width follows the window (replaces S-26, which the user rejected)
 - [ ] Shell moved into the islands helper packages after their rebuild
