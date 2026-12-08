@@ -46,8 +46,8 @@
 
     --tint: 265;
     --tint-chroma: 1;
-    --color-surface: var(--color-white);
-    --color-surface-muted: oklch(0.975 calc(0.004 * var(--tint-chroma)) var(--tint));
+    --color-surface: oklch(0.985 calc(0.003 * var(--tint-chroma)) var(--tint));
+    --color-surface-muted: oklch(0.965 calc(0.005 * var(--tint-chroma)) var(--tint));
 
     --radius-il-control: 0.75rem;
     --radius-il-menu: 1rem;
@@ -60,8 +60,8 @@
         --color-accent-content: var(--color-white);
         --color-accent-foreground: var(--color-neutral-800);
 
-        --color-surface: oklch(0.205 calc(0.006 * var(--tint-chroma)) var(--tint));
-        --color-surface-muted: oklch(0.17 calc(0.005 * var(--tint-chroma)) var(--tint));
+        --color-surface: oklch(0.17 calc(0.005 * var(--tint-chroma)) var(--tint));
+        --color-surface-muted: oklch(0.205 calc(0.006 * var(--tint-chroma)) var(--tint));
     }
 }
 
