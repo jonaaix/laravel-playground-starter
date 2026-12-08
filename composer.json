@@ -105,6 +105,10 @@
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+        "preview": [
+            "Composer\\Config::disableProcessTimeout",
+            "bin/preview"
         ]
     },
     "extra": {
