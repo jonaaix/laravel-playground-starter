@@ -47,7 +47,7 @@
     --tint: 265;
     --tint-chroma: 1;
     --color-surface: var(--color-white);
-    --color-surface-muted: oklch(0.985 calc(0.003 * var(--tint-chroma)) var(--tint));
+    --color-surface-muted: oklch(0.9925 calc(0.0015 * var(--tint-chroma)) var(--tint));
 
     --radius-il-control: 0.75rem;
     --radius-il-menu: 1rem;
