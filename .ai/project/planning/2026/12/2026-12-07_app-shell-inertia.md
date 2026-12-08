@@ -63,4 +63,4 @@ not been migrated by this work. `composer preview` serves the branch on that cop
 ## Open
 
 - Whether the islands vite plugin and `config/laravel-islands.php` stay once the packages are rebuilt.
-- How the content area meets the frame: the single rounded corner is rejected; five variants are in `.ai/project/artifacts/2026-12-08_shell-frame.html`, choice pending. The dashboard content follows after that.
+- Tones for the frame: layout is settled (white toolbar and sidebar, tinted work area, no rounded corner); colours follow Orbit — accent-derived tinted surfaces in two or three levels. Five variants in `.ai/project/artifacts/2026-12-08_shell-tones.html`, choice pending. The dashboard content follows after that.
