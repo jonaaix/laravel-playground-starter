@@ -13,8 +13,8 @@ const { t } = useTranslations();
 </script>
 
 <template>
-    <section class="rounded-xl bg-shell-1">
-        <h2 class="px-4 pb-1 pt-3.5 text-base font-semibold text-gray-900 dark:text-white">
+    <section class="rounded-xl bg-white ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-white/10">
+        <h2 class="border-b border-gray-200 px-4 py-3 text-base font-semibold text-gray-900 dark:border-white/10 dark:text-white">
             {{ t('Quick access') }}
         </h2>
 
@@ -23,7 +23,7 @@ const { t } = useTranslations();
                 <Link
                     :href="entry.url"
                     prefetch
-                    class="flex h-9 items-center gap-2.5 px-4 text-sm text-gray-700 transition-colors hover:bg-primary-950/5 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-white"
+                    class="flex h-9 items-center gap-2.5 px-4 text-sm text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-white"
                 >
                     <MarkupIcon :svg="entry.icon" class="h-4 w-4 text-gray-400 dark:text-gray-500" />
                     <span class="min-w-0 flex-1">{{ entry.label }}</span>

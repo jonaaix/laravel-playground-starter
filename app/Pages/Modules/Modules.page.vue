@@ -75,7 +75,7 @@ function setQuery(value) {
 
         <div
             v-else
-            class="space-y-3 rounded-xl bg-shell-1 p-8 text-center"
+            class="space-y-3 rounded-xl bg-white p-8 text-center ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-white/10"
         >
             <p class="text-sm text-gray-500 dark:text-gray-400">{{ t('No modules match your search') }}</p>
             <Button tone="secondary" @click="setQuery('')">{{ t('Clear search') }}</Button>

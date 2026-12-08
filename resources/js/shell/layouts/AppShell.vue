@@ -74,7 +74,7 @@ function toggleSidebar() {
             {{ labels.skipToContent }}
         </a>
 
-        <header class="sticky top-0 z-30 flex h-14 items-center gap-3 bg-shell-3 px-3">
+        <header class="sticky top-0 z-30 flex h-14 items-center gap-3 bg-gray-100 px-3 dark:bg-gray-950">
             <div class="flex shrink-0 items-center gap-2 lg:w-[10.25rem] lg:pl-1.5 min-[1920px]:w-[19.25rem]">
                 <IconButton :label="labels.toggleSidebar" size="lg" tone="plain" :class="CHROME_BUTTON" :aria-expanded="drawerOpen || !collapsed" @click="toggleSidebar">
                     <IconBars3 />
@@ -108,7 +108,7 @@ function toggleSidebar() {
         <div class="flex">
             <aside
                 v-if="shell.navigation.length > 0"
-                class="sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 overflow-y-auto bg-shell-2 pt-2 transition-[width,padding] duration-200 ease-out lg:block"
+                class="sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 overflow-y-auto pt-2 transition-[width,padding] duration-200 ease-out lg:block"
                 :class="collapsed ? 'w-[4.5rem] px-[1.125rem]' : 'w-44 px-2 min-[1920px]:w-80 min-[1920px]:px-3'"
             >
                 <Sidebar :items="shell.navigation" :active-urls="activeUrls" :collapsed="collapsed" :label="labels.navigation" />
@@ -117,7 +117,8 @@ function toggleSidebar() {
             <main
                 id="shell-content"
                 tabindex="-1"
-                class="min-h-[calc(100vh-3.5rem)] min-w-0 flex-1 bg-white p-4 focus:outline-none sm:p-6 dark:bg-gray-900"
+                class="min-h-[calc(100vh-3.5rem)] min-w-0 flex-1 border-t border-gray-200 bg-white p-4 focus:outline-none sm:p-6 dark:border-white/10 dark:bg-gray-900"
+                :class="shell.navigation.length > 0 ? 'lg:rounded-tl-2xl lg:border-l' : ''"
                 style="--table-float-top: 3.5rem"
             >
                 <div class="space-y-4">
@@ -153,7 +154,7 @@ function toggleSidebar() {
         >
             <aside
                 v-if="drawerOpen"
-                class="fixed inset-y-0 left-0 z-30 flex w-80 max-w-[85vw] flex-col gap-2 bg-shell-2 p-3 shadow-xl lg:hidden"
+                class="fixed inset-y-0 left-0 z-30 flex w-80 max-w-[85vw] flex-col gap-2 bg-gray-100 p-3 shadow-xl lg:hidden dark:bg-gray-950"
                 @keydown.esc="drawerOpen = false"
             >
                 <div class="flex h-9 items-center justify-between gap-2 pl-1">
