@@ -10,7 +10,7 @@ defineProps({
 
 <template>
     <section
-        class="mb-4 break-inside-avoid rounded-il-card bg-surface"
+        class="mb-4 break-inside-avoid rounded-il-card bg-surface ring-1 ring-gray-200 dark:ring-white/10"
         :style="accentStyle(group.accent)"
     >
         <header class="flex items-center gap-2.5 border-b border-gray-200 px-4 py-3 dark:border-white/10">

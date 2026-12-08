@@ -157,6 +157,7 @@ onMounted(() => {
         </PageHeader>
 
         <DataTable
+            class="radius-standard"
             :rows="rows"
             :meta="meta"
             :per-page="state.perPage"

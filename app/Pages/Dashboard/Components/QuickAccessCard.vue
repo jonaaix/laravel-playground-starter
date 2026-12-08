@@ -13,7 +13,7 @@ const { t } = useTranslations();
 </script>
 
 <template>
-    <section class="rounded-il-card bg-surface">
+    <section class="rounded-il-card bg-surface ring-1 ring-gray-200 dark:ring-white/10">
         <h2 class="border-b border-gray-200 px-4 py-3 text-base font-semibold text-gray-900 dark:border-white/10 dark:text-white">
             {{ t('Quick access') }}
         </h2>

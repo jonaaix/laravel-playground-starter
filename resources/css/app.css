@@ -80,7 +80,8 @@
     @apply size-4;
 } */
 
-/* The datagrid package hardcodes its field radius instead of reading the control token. */
-.island-view :is(input[type='search'], select) {
-    border-radius: var(--radius-il-control);
+@utility radius-standard {
+    --radius-il-control: 0.375rem;
+    --radius-il-menu: 0.5rem;
+    --radius-il-card: 0.75rem;
 }
