@@ -63,4 +63,4 @@ not been migrated by this work. `composer preview` serves the branch on that cop
 ## Open
 
 - Whether the islands vite plugin and `config/laravel-islands.php` stay once the packages are rebuilt.
-- Tones for the frame: no rounded corner; the reading area is the brightest surface (white), toolbar and sidebar step down in accent-derived tints, two or three levels, after Orbit. A white frame around a tinted work area was rejected. Five variants in `.ai/project/artifacts/2026-12-08_shell-levels.html`, choice pending. The dashboard content follows after that.
+- Frame look: the single rounded corner is rejected; the reading area must be the brightest surface. The three-level accent tint (toolbar deepest, sidebar lighter, tinted cards) was built and rejected as far too much, and reverted. A quieter treatment is still to be agreed. The dashboard content follows after that.
