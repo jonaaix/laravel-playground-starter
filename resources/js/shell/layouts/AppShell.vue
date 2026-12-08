@@ -111,7 +111,7 @@ function toggleSidebar() {
 
             <div class="min-w-0 flex-1">
                 <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-gray-200 px-3 dark:border-white/10">
-                    <div class="absolute inset-0 -z-10 bg-white/70 backdrop-blur-md dark:bg-gray-900/70" aria-hidden="true"></div>
+                    <div class="absolute inset-0 -z-10 bg-surface/70 backdrop-blur-md" aria-hidden="true"></div>
                     <div class="flex shrink-0 items-center gap-2" :class="hasSidebar ? 'lg:hidden' : ''">
                         <IconButton
                             v-if="hasSidebar"
@@ -153,7 +153,7 @@ function toggleSidebar() {
                 <main
                     id="shell-content"
                     tabindex="-1"
-                    class="min-h-[calc(100vh-3.5rem)] bg-white p-4 focus:outline-none sm:p-6 dark:bg-gray-900"
+                    class="min-h-[calc(100vh-3.5rem)] bg-surface p-4 focus:outline-none sm:p-6"
                     style="--table-float-top: 3.5rem"
                 >
                     <div class="space-y-4">
@@ -190,7 +190,7 @@ function toggleSidebar() {
         >
             <aside
                 v-if="drawerOpen"
-                class="fixed inset-y-0 left-0 z-30 flex w-80 max-w-[85vw] flex-col gap-2 bg-gray-100 p-3 shadow-xl lg:hidden dark:bg-gray-950"
+                class="fixed inset-y-0 left-0 z-30 flex w-80 max-w-[85vw] flex-col gap-2 bg-surface-muted p-3 shadow-xl lg:hidden"
                 @keydown.esc="drawerOpen = false"
             >
                 <div class="flex h-9 items-center justify-between gap-2 pl-1">

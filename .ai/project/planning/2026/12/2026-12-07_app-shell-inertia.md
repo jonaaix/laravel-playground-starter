@@ -63,4 +63,4 @@ not been migrated by this work. `composer preview` serves the branch on that cop
 ## Open
 
 - Whether the islands vite plugin and `config/laravel-islands.php` stay once the packages are rebuilt.
-- Frame look as built: full-height grey sidebar with brand and collapse button on top, white toolbar with a bottom line only above the content, appearance picked from an option strip in the user menu. The three-level accent tint was rejected and reverted. Dark mode not yet reviewed after these changes; the dashboard content is next.
+- Frame look as built: full-height sidebar with the logo mark as collapse toggle, translucent blurred toolbar with a bottom line only above the content, appearance picked from an option strip. Surfaces follow Orbit: one hue (`--tint`, 265) at near-zero chroma, `surface` for content and toolbar, `surface-muted` for sidebar and sign-in ground, in `resources/css/app.css`. A strong three-level accent tint was rejected. Cards still use plain white / gray-900; the dashboard content is next.
