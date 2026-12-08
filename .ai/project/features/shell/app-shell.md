@@ -18,7 +18,8 @@ built by us, so its look and behaviour are ours to change.
 ### The frame
 
 The sidebar runs the full height of the window on the left, with the app's mark and name
-and the collapse button at its top. The toolbar sits only above the page content: the search
+at its top. The mark doubles as the collapse button: pointing at it turns it into the menu
+symbol, and a click collapses or expands the sidebar. The toolbar sits only above the page content: the search
 in the middle, the notification bell and the user menu on the right. It is white and set off
 from the content by a line below it. The page content is the brightest surface and meets
 sidebar and toolbar in right angles. The page scrolls naturally; sidebar and toolbar stay in

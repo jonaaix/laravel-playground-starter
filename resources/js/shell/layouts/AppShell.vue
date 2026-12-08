@@ -83,16 +83,27 @@ function toggleSidebar() {
                 :class="collapsed ? 'w-[4.5rem] px-[1.125rem]' : 'w-44 px-2 min-[1920px]:w-80 min-[1920px]:px-3'"
             >
                 <div class="flex h-14 shrink-0 items-center gap-2">
-                    <IconButton :label="labels.toggleSidebar" size="lg" tone="plain" :class="CHROME_BUTTON" :aria-expanded="!collapsed" @click="toggleSidebar">
-                        <IconBars3 />
+                    <IconButton
+                        :label="labels.toggleSidebar"
+                        size="lg"
+                        tone="plain"
+                        class="group relative"
+                        :class="CHROME_BUTTON"
+                        :aria-expanded="!collapsed"
+                        @click="toggleSidebar"
+                    >
+                        <span
+                            class="absolute inset-1 rounded-lg bg-primary-600 transition-opacity duration-150 group-hover:opacity-0 group-focus-visible:opacity-0"
+                            aria-hidden="true"
+                        ></span>
+                        <IconBars3 class="opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" />
                     </IconButton>
                     <Link
                         v-if="!collapsed"
                         :href="shell.panel.homeUrl"
-                        class="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+                        class="min-w-0 truncate rounded-lg text-sm font-semibold text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:text-white"
                     >
-                        <span class="h-7 w-7 shrink-0 rounded-lg bg-primary-600" aria-hidden="true"></span>
-                        <span class="truncate text-sm font-semibold text-gray-900 dark:text-white">{{ app.name }}</span>
+                        {{ app.name }}
                     </Link>
                 </div>
                 <Sidebar class="pt-2" :items="shell.navigation" :active-urls="activeUrls" :collapsed="collapsed" :label="labels.navigation" />
