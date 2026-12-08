@@ -20,8 +20,6 @@ const props = defineProps({
 
 const emit = defineEmits(['appearance']);
 
-const firstName = computed(() => props.user.name.trim().split(/\s+/)[0]);
-
 const appearances = computed(() => [
     { value: 'system', label: props.labels.appearanceSystem, icon: IconComputerDesktop, hideLabel: true },
     { value: 'light', label: props.labels.appearanceLight, icon: IconSun, hideLabel: true },
@@ -43,10 +41,7 @@ function signOut(close) {
     <Menu :width="240" align="end" :offset="8" :label="labels.userMenu">
         <template #trigger="{ toggle, open }">
             <Button tone="ghost" shape="pill" class="hover:!bg-gray-200/70 dark:hover:!bg-white/10" :class="open ? CHROME_BUTTON_ACTIVE : ''" :aria-label="labels.userMenu" aria-haspopup="menu" :aria-expanded="open" @click="toggle">
-                <span class="-ml-2.5 -mr-0.5 flex items-center gap-2">
-                    <Avatar :initials="user.initials" />
-                    <span class="hidden max-w-32 truncate sm:block">{{ firstName }}</span>
-                </span>
+                <Avatar class="-mx-2.5" :initials="user.initials" />
             </Button>
         </template>
 
