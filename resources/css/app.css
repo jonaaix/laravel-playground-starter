@@ -79,3 +79,8 @@
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+/* The datagrid package hardcodes its field radius instead of reading the control token. */
+.island-view :is(input[type='search'], select) {
+    border-radius: var(--radius-il-control);
+}
