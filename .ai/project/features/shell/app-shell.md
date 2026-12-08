@@ -17,14 +17,15 @@ built by us, so its look and behaviour are ours to change.
 
 ### The frame
 
-The sidebar runs the full height of the window on the left, with the app's mark and name
-at its top. The mark doubles as the collapse button: pointing at it turns it into the menu
-symbol, and a click collapses or expands the sidebar. The toolbar sits only above the page content: the search
-in the middle, the notification bell and the user menu on the right. It is white and set off
-from the content by a line below it. The page content is the brightest surface and meets
-sidebar and toolbar in right angles. The page scrolls naturally; sidebar and toolbar stay in
-view. On a narrow screen, where the sidebar is a drawer, the mark and the menu button sit in
-the toolbar.
+The sidebar runs the full height of the window on the left, white, with the app's mark and
+name at its top. The mark doubles as the collapse button: pointing at it turns it into the
+menu symbol, and a click collapses or expands the sidebar. The work area beside it is one
+lightly tinted surface. The toolbar sits at its top, above the page content only, without a
+line: the search in the middle, the notification bell and the user menu on the right. Page
+content sits in white cards, which are the brightest surfaces on the page. The page scrolls
+naturally; sidebar and toolbar stay in view, and content scrolling under the toolbar shows
+through blurred. On a narrow screen, where the sidebar is a drawer, the mark and the menu
+button sit in the toolbar.
 
 The sidebar carries only Dashboard and Modules. Anything else is pinned only on request.
 It can be collapsed to an icon rail, and the choice is remembered per user, across devices.
