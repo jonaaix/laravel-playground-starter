@@ -74,7 +74,7 @@ function toggleSidebar() {
             {{ labels.skipToContent }}
         </a>
 
-        <header class="sticky top-0 z-30 flex h-14 items-center gap-3 bg-gray-100 px-3 dark:bg-gray-950">
+        <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-gray-200 bg-white px-3 dark:border-white/10 dark:bg-gray-900">
             <div class="flex shrink-0 items-center gap-2 lg:w-[10.25rem] lg:pl-1.5 min-[1920px]:w-[19.25rem]">
                 <IconButton :label="labels.toggleSidebar" size="lg" tone="plain" :class="CHROME_BUTTON" :aria-expanded="drawerOpen || !collapsed" @click="toggleSidebar">
                     <IconBars3 />
@@ -117,8 +117,8 @@ function toggleSidebar() {
             <main
                 id="shell-content"
                 tabindex="-1"
-                class="min-h-[calc(100vh-3.5rem)] min-w-0 flex-1 border-t border-gray-200 bg-white p-4 focus:outline-none sm:p-6 dark:border-white/10 dark:bg-gray-900"
-                :class="shell.navigation.length > 0 ? 'lg:rounded-tl-2xl lg:border-l' : ''"
+                class="min-h-[calc(100vh-3.5rem)] min-w-0 flex-1 border-gray-200 bg-white p-4 focus:outline-none sm:p-6 dark:border-white/10 dark:bg-gray-900"
+                :class="shell.navigation.length > 0 ? 'lg:border-l' : ''"
                 style="--table-float-top: 3.5rem"
             >
                 <div class="space-y-4">

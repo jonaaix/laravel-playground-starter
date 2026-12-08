@@ -63,4 +63,4 @@ not been migrated by this work. `composer preview` serves the branch on that cop
 ## Open
 
 - Whether the islands vite plugin and `config/laravel-islands.php` stay once the packages are rebuilt.
-- Frame look: the single rounded corner is rejected; the reading area must be the brightest surface. The three-level accent tint (toolbar deepest, sidebar lighter, tinted cards) was built and rejected as far too much, and reverted. A quieter treatment is still to be agreed. The dashboard content follows after that.
+- Frame look: toolbar is white with a bottom line, sidebar stays grey, the reading area is white and meets both in a right angle (the rounded corner is gone). The three-level accent tint was built, rejected as far too much, and reverted. The dashboard content is next.
