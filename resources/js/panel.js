@@ -5,6 +5,7 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { createApp, h } from 'vue';
 import { createTranslator, installShell, layoutFor } from '@shell';
 import { shellLabels } from './shell-labels';
+import { softTheme } from '@aaix/laravel-islands/vue/themes';
 
 const pages = import.meta.glob('../../app/{Pages,Modules}/**/*.page.vue');
 
@@ -30,6 +31,7 @@ createInertiaApp({
             labels: shellLabels(t),
             locale: shared.locale,
             translations: shared.translations,
+            theme: softTheme,
         });
 
         app.mount(el);

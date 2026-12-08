@@ -32,7 +32,7 @@ function isActive(item) {
                 prefetch
                 :aria-current="isActive(item) ? 'page' : undefined"
                 :aria-label="collapsed ? item.label : undefined"
-                class="flex h-9 items-center gap-2.5 rounded-lg text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+                class="flex h-9 items-center gap-2.5 rounded-il-control text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
                 :class="[
                     collapsed ? 'w-9 justify-center' : 'px-2.5',
                     isActive(item)

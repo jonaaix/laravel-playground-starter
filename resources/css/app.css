@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 @import '../../vendor/aaix/laravel-islands/resources/css/theme.css';
+@import '../../vendor/aaix/laravel-islands/resources/css/themes/soft.css';
+@source '../../vendor/aaix/laravel-islands/resources/js/vue/themes';
 
 @source '../views';
 @source '../js/shell/**/*';

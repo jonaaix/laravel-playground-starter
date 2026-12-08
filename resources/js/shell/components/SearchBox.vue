@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
 <template>
     <div class="relative w-full max-w-md" role="search">
         <div
-            class="flex h-9 items-center gap-2 rounded-lg bg-white px-3 text-sm ring-1 ring-gray-200 transition-shadow focus-within:ring-2 focus-within:ring-primary-500 dark:bg-white/5 dark:ring-white/10 dark:focus-within:ring-primary-400"
+            class="flex h-9 items-center gap-2 rounded-il-control bg-il-neutral-100 px-3 text-sm ring-1 ring-transparent transition-shadow focus-within:ring-2 focus-within:ring-primary-500 dark:bg-white/5 dark:ring-white/10 dark:focus-within:ring-primary-400"
         >
             <IconMagnifyingGlass class="h-4 w-4 shrink-0 text-gray-400 dark:text-gray-500" />
             <input
@@ -179,7 +179,7 @@ onBeforeUnmount(() => {
                 id="shell-search-results"
                 role="listbox"
                 :aria-label="labels.search"
-                class="absolute inset-x-0 top-full z-[61] mt-2 max-h-[70vh] overflow-y-auto rounded-xl bg-white py-1.5 shadow-xl shadow-gray-900/10 ring-1 ring-gray-200 dark:bg-gray-900 dark:shadow-black/40 dark:ring-white/10"
+                class="absolute inset-x-0 top-full z-[61] mt-2 max-h-[70vh] overflow-y-auto rounded-il-menu bg-white py-1.5 shadow-xl shadow-gray-900/10 ring-1 ring-gray-200 dark:bg-gray-900 dark:shadow-black/40 dark:ring-white/10"
             >
                 <div v-if="failed" class="flex items-center justify-between gap-3 px-4 py-3 text-sm text-red-700 dark:text-red-400">
                     <span>{{ labels.searchFailed }}</span>
