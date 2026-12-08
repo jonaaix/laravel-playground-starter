@@ -1,7 +1,7 @@
 <script setup>
 import { router } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import { Button, Menu, MenuGroup, MenuItem, MenuSeparator } from '@aaix/laravel-islands/vue/helpers';
+import { Button, Menu, MenuItem, MenuSeparator, OptionStrip } from '@aaix/laravel-islands/vue/helpers';
 import IconArrowRightOnRectangle from '../icons/IconArrowRightOnRectangle.vue';
 import IconComputerDesktop from '../icons/IconComputerDesktop.vue';
 import IconMoon from '../icons/IconMoon.vue';
@@ -22,11 +22,11 @@ const emit = defineEmits(['appearance']);
 
 const firstName = computed(() => props.user.name.trim().split(/\s+/)[0]);
 
-const APPEARANCES = [
-    { value: 'system', label: 'appearanceSystem', icon: IconComputerDesktop },
-    { value: 'light', label: 'appearanceLight', icon: IconSun },
-    { value: 'dark', label: 'appearanceDark', icon: IconMoon },
-];
+const appearances = computed(() => [
+    { value: 'system', label: props.labels.appearanceSystem, icon: IconComputerDesktop, hideLabel: true },
+    { value: 'light', label: props.labels.appearanceLight, icon: IconSun, hideLabel: true },
+    { value: 'dark', label: props.labels.appearanceDark, icon: IconMoon, hideLabel: true },
+]);
 
 function openAccount(close) {
     close();
@@ -65,18 +65,17 @@ function signOut(close) {
 
             <MenuSeparator v-if="accountUrl" />
 
-            <MenuGroup :label="labels.appearance">
-                <MenuItem
-                    v-for="option in APPEARANCES"
-                    :key="option.value"
-                    :checked="appearance === option.value"
-                    keep-open
-                    @click="emit('appearance', option.value)"
-                >
-                    <template #icon><component :is="option.icon" class="h-5 w-5 text-gray-500 dark:text-gray-400" /></template>
-                    {{ labels[option.label] }}
-                </MenuItem>
-            </MenuGroup>
+            <div class="flex items-center justify-between gap-3 px-3 py-1.5">
+                <span class="text-sm text-gray-700 dark:text-gray-300">{{ labels.appearance }}</span>
+                <OptionStrip
+                    variant="segmented"
+                    size="sm"
+                    :options="appearances"
+                    :model-value="appearance"
+                    :aria-label="labels.appearance"
+                    @update:model-value="emit('appearance', $event)"
+                />
+            </div>
 
             <MenuSeparator />
 
