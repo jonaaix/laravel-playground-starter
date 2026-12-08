@@ -31,7 +31,8 @@ Built on `feature/app-shell-inertia`, not merged. `App\Shell` + `resources/js/sh
 shell; pages live in `app/Pages/<Name>/` and are discovered there and in
 `app/Modules/*/Pages`. Agreed behaviour: `.ai/project/features/shell/`. Verified in a browser
 against a scratch copy of the database (desktop, iPhone width, dark); the dev database has
-not been migrated by this work.
+not been migrated by this work. `composer preview` serves the branch on that copy
+(`storage/app/private/preview.sqlite`, port 8123); the user tests there before any merge.
 
 ## Decisions
 
