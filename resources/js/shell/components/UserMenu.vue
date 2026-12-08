@@ -42,8 +42,8 @@ function signOut(close) {
 <template>
     <Menu :width="240" align="end" :offset="8" :label="labels.userMenu">
         <template #trigger="{ toggle, open }">
-            <Button tone="ghost" shape="rounded" class="hover:!bg-gray-200/70 dark:hover:!bg-white/10" :class="open ? CHROME_BUTTON_ACTIVE : ''" :aria-label="labels.userMenu" aria-haspopup="menu" :aria-expanded="open" @click="toggle">
-                <span class="-mx-2 flex items-center gap-2">
+            <Button tone="ghost" shape="pill" class="hover:!bg-gray-200/70 dark:hover:!bg-white/10" :class="open ? CHROME_BUTTON_ACTIVE : ''" :aria-label="labels.userMenu" aria-haspopup="menu" :aria-expanded="open" @click="toggle">
+                <span class="-ml-2.5 -mr-0.5 flex items-center gap-2">
                     <Avatar :initials="user.initials" />
                     <span class="hidden max-w-32 truncate sm:block">{{ firstName }}</span>
                 </span>
