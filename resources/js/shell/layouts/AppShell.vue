@@ -110,7 +110,7 @@ function toggleSidebar() {
             </aside>
 
             <div class="min-w-0 flex-1">
-                <header class="sticky top-0 z-30 flex h-14 items-center gap-3 px-4 sm:px-6">
+                <header class="sticky top-0 z-30 flex h-14 items-center gap-3 px-3 sm:px-6">
                     <div class="absolute inset-0 -z-10 bg-surface-muted/70 backdrop-blur-md" aria-hidden="true"></div>
                     <div class="flex shrink-0 items-center gap-2" :class="hasSidebar ? 'lg:hidden' : ''">
                         <IconButton
@@ -133,7 +133,7 @@ function toggleSidebar() {
                         </Link>
                     </div>
 
-                    <div class="flex min-w-0 flex-1">
+                    <div class="flex min-w-0 flex-1 justify-center">
                         <SearchBox v-if="shell.searchUrl" :url="shell.searchUrl" :labels="labels" />
                     </div>
 

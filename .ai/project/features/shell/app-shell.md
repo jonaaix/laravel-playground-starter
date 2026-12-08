@@ -21,8 +21,7 @@ The sidebar runs the full height of the window on the left, white, with the app'
 name at its top. The mark doubles as the collapse button: pointing at it turns it into the
 menu symbol, and a click collapses or expands the sidebar. The work area beside it is one
 lightly tinted surface. The toolbar sits at its top, above the page content only, without a
-line: the search on the left, flush with the page content, the notification bell and the
-user menu on the right. Page
+line: the search in the middle, the notification bell and the user menu on the right. Page
 content sits in white cards, which are the brightest surfaces on the page. The page scrolls
 naturally; sidebar and toolbar stay in view, and content scrolling under the toolbar shows
 through blurred. On a narrow screen, where the sidebar is a drawer, the mark and the menu
