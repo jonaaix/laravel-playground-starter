@@ -36,8 +36,8 @@ function isActive(item) {
                 :class="[
                     collapsed ? 'w-9 justify-center' : 'px-2.5',
                     isActive(item)
-                        ? 'bg-gray-200/80 font-medium text-gray-900 dark:bg-white/10 dark:text-white'
-                        : 'text-gray-600 hover:bg-gray-200/60 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white',
+                        ? 'bg-white font-medium text-primary-700 shadow-sm shadow-primary-950/10 dark:bg-white/10 dark:text-white dark:shadow-none'
+                        : 'text-gray-600 hover:bg-white/60 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white',
                 ]"
                 @click="$emit('navigate')"
             >

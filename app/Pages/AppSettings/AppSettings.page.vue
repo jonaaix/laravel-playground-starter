@@ -66,9 +66,9 @@ async function setRegistration(value) {
             <div class="min-w-0 flex-1">
                 <section
                     v-if="activeTab === 'general'"
-                    class="rounded-xl bg-white ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-white/10"
+                    class="rounded-xl bg-shell-1"
                 >
-                    <h2 class="border-b border-gray-200 px-4 py-3 text-base font-semibold text-gray-900 dark:border-white/10 dark:text-white">
+                    <h2 class="px-4 pb-1 pt-3.5 text-base font-semibold text-gray-900 dark:text-white">
                         {{ t('General') }}
                     </h2>
 

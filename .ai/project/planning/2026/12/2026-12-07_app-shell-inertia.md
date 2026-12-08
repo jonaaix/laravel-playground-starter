@@ -63,4 +63,4 @@ not been migrated by this work. `composer preview` serves the branch on that cop
 ## Open
 
 - Whether the islands vite plugin and `config/laravel-islands.php` stay once the packages are rebuilt.
-- Tones for the frame: no rounded corner; the reading area is the brightest surface (white), toolbar and sidebar step down in accent-derived tints, two or three levels, after Orbit. A white frame around a tinted work area was rejected. Five variants in `.ai/project/artifacts/2026-12-08_shell-levels.html`, choice pending. The dashboard content follows after that.
+- Frame tones are built for testing (three levels: toolbar deepest, sidebar lighter, reading area white, cards as lightly tinted surfaces; tokens `shell-1..3` derive from the primary). Jonas is testing it; the dashboard content follows after that. Dark mode keeps its grey staging and is not yet reviewed with the new tones.

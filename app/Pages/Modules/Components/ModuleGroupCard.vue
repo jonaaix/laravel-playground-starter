@@ -10,10 +10,10 @@ defineProps({
 
 <template>
     <section
-        class="mb-4 break-inside-avoid rounded-xl bg-white ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-white/10"
+        class="mb-4 break-inside-avoid rounded-xl bg-shell-1"
         :style="accentStyle(group.accent)"
     >
-        <header class="flex items-center gap-2.5 border-b border-gray-200 px-4 py-3 dark:border-white/10">
+        <header class="flex items-center gap-2.5 px-4 pb-1 pt-3.5">
             <span class="flex h-7 w-7 items-center justify-center rounded-md bg-(--accent)/10 text-(--accent)">
                 <MarkupIcon :svg="group.icon" class="h-4 w-4" />
             </span>
@@ -28,7 +28,7 @@ defineProps({
                 <Link
                     :href="entry.url"
                     prefetch
-                    class="flex h-9 items-center gap-2.5 px-4 text-sm text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-white"
+                    class="flex h-9 items-center gap-2.5 px-4 text-sm text-gray-700 transition-colors hover:bg-primary-950/5 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-white"
                 >
                     <MarkupIcon :svg="entry.icon" class="h-4 w-4 text-gray-400 dark:text-gray-500" />
                     {{ entry.label }}

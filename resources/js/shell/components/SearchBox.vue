@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
 <template>
     <div class="relative w-full max-w-md" role="search">
         <div
-            class="flex h-9 items-center gap-2 rounded-lg bg-white px-3 text-sm ring-1 ring-gray-200 transition-shadow focus-within:ring-2 focus-within:ring-primary-500 dark:bg-white/5 dark:ring-white/10 dark:focus-within:ring-primary-400"
+            class="flex h-9 items-center gap-2 rounded-lg bg-white px-3 text-sm ring-1 ring-transparent transition-shadow focus-within:ring-2 focus-within:ring-primary-500 dark:bg-white/5 dark:ring-white/10 dark:focus-within:ring-primary-400"
         >
             <IconMagnifyingGlass class="h-4 w-4 shrink-0 text-gray-400 dark:text-gray-500" />
             <input

@@ -43,6 +43,10 @@
     --color-accent: var(--color-neutral-800);
     --color-accent-content: var(--color-neutral-800);
     --color-accent-foreground: var(--color-white);
+
+    --color-shell-1: color-mix(in oklab, var(--color-primary-600) 4%, white);
+    --color-shell-2: color-mix(in oklab, var(--color-primary-600) 8%, white);
+    --color-shell-3: color-mix(in oklab, var(--color-primary-600) 14%, white);
 }
 
 @layer theme {
@@ -50,6 +54,10 @@
         --color-accent: var(--color-white);
         --color-accent-content: var(--color-white);
         --color-accent-foreground: var(--color-neutral-800);
+
+        --color-shell-1: color-mix(in oklab, var(--color-white) 4%, var(--color-gray-900));
+        --color-shell-2: color-mix(in oklab, var(--color-gray-950) 55%, var(--color-gray-900));
+        --color-shell-3: var(--color-gray-950);
     }
 }
 
