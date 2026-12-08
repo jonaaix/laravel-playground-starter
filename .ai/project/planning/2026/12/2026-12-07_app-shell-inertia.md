@@ -63,4 +63,4 @@ not been migrated by this work. `composer preview` serves the branch on that cop
 ## Open
 
 - Whether the islands vite plugin and `config/laravel-islands.php` stay once the packages are rebuilt.
-- Frame look: toolbar is white with a bottom line, sidebar stays grey, the reading area is white and meets both in a right angle (the rounded corner is gone). The three-level accent tint was built, rejected as far too much, and reverted. The dashboard content is next.
+- Frame look as built: full-height grey sidebar with brand and collapse button on top, white toolbar with a bottom line only above the content, appearance picked from an option strip in the user menu. The three-level accent tint was rejected and reverted. Dark mode not yet reviewed after these changes; the dashboard content is next.

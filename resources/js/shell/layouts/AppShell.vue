@@ -36,6 +36,8 @@ const collapsed = ref(shell.value.preferences.sidebar === 'collapsed');
 const drawerOpen = ref(false);
 const dismissed = ref([]);
 
+const hasSidebar = computed(() => shell.value.navigation.length > 0);
+
 const activeUrls = computed(() => [url.value, ...(meta.value?.breadcrumbs ?? []).map((crumb) => crumb.url)]);
 
 const alerts = computed(() => [
@@ -74,67 +76,89 @@ function toggleSidebar() {
             {{ labels.skipToContent }}
         </a>
 
-        <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-gray-200 bg-white px-3 dark:border-white/10 dark:bg-gray-900">
-            <div class="flex shrink-0 items-center gap-2 lg:w-[10.25rem] lg:pl-1.5 min-[1920px]:w-[19.25rem]">
-                <IconButton :label="labels.toggleSidebar" size="lg" tone="plain" :class="CHROME_BUTTON" :aria-expanded="drawerOpen || !collapsed" @click="toggleSidebar">
-                    <IconBars3 />
-                </IconButton>
-                <Link
-                    :href="shell.panel.homeUrl"
-                    class="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
-                >
-                    <span class="h-7 w-7 shrink-0 rounded-lg bg-primary-600" aria-hidden="true"></span>
-                    <span class="hidden truncate text-sm font-semibold text-gray-900 sm:block dark:text-white">{{ app.name }}</span>
-                </Link>
-            </div>
-
-            <div class="flex min-w-0 flex-1 justify-center">
-                <SearchBox v-if="shell.searchUrl" :url="shell.searchUrl" :labels="labels" />
-            </div>
-
-            <div class="flex shrink-0 items-center gap-4">
-                <NotificationBell v-if="shell.notifications" :notifications="shell.notifications" :labels="labels" :locale="locale" />
-                <UserMenu
-                    :user="user"
-                    :account-url="shell.accountUrl"
-                    :logout-url="shell.logoutUrl"
-                    :appearance="appearance"
-                    :labels="labels"
-                    @appearance="setAppearance"
-                />
-            </div>
-        </header>
-
         <div class="flex">
             <aside
-                v-if="shell.navigation.length > 0"
-                class="sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 overflow-y-auto pt-2 transition-[width,padding] duration-200 ease-out lg:block"
+                v-if="hasSidebar"
+                class="sticky top-0 hidden h-screen shrink-0 flex-col overflow-y-auto border-r border-gray-200 transition-[width,padding] duration-200 ease-out lg:flex dark:border-white/10"
                 :class="collapsed ? 'w-[4.5rem] px-[1.125rem]' : 'w-44 px-2 min-[1920px]:w-80 min-[1920px]:px-3'"
             >
-                <Sidebar :items="shell.navigation" :active-urls="activeUrls" :collapsed="collapsed" :label="labels.navigation" />
+                <div class="flex h-14 shrink-0 items-center gap-2">
+                    <IconButton :label="labels.toggleSidebar" size="lg" tone="plain" :class="CHROME_BUTTON" :aria-expanded="!collapsed" @click="toggleSidebar">
+                        <IconBars3 />
+                    </IconButton>
+                    <Link
+                        v-if="!collapsed"
+                        :href="shell.panel.homeUrl"
+                        class="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+                    >
+                        <span class="h-7 w-7 shrink-0 rounded-lg bg-primary-600" aria-hidden="true"></span>
+                        <span class="truncate text-sm font-semibold text-gray-900 dark:text-white">{{ app.name }}</span>
+                    </Link>
+                </div>
+                <Sidebar class="pt-2" :items="shell.navigation" :active-urls="activeUrls" :collapsed="collapsed" :label="labels.navigation" />
             </aside>
 
-            <main
-                id="shell-content"
-                tabindex="-1"
-                class="min-h-[calc(100vh-3.5rem)] min-w-0 flex-1 border-gray-200 bg-white p-4 focus:outline-none sm:p-6 dark:border-white/10 dark:bg-gray-900"
-                :class="shell.navigation.length > 0 ? 'lg:border-l' : ''"
-                style="--table-float-top: 3.5rem"
-            >
-                <div class="space-y-4">
-                    <Alert
-                        v-for="alert in alerts"
-                        :key="alert.message"
-                        :tone="alert.tone"
-                        :dismiss-label="labels.dismiss"
-                        @dismiss="dismissed.push(alert.message)"
-                    >
-                        {{ alert.message }}
-                    </Alert>
+            <div class="min-w-0 flex-1">
+                <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-gray-200 bg-white px-3 dark:border-white/10 dark:bg-gray-900">
+                    <div class="flex shrink-0 items-center gap-2" :class="hasSidebar ? 'lg:hidden' : ''">
+                        <IconButton
+                            v-if="hasSidebar"
+                            :label="labels.toggleSidebar"
+                            size="lg"
+                            tone="plain"
+                            :class="CHROME_BUTTON"
+                            :aria-expanded="drawerOpen"
+                            @click="toggleSidebar"
+                        >
+                            <IconBars3 />
+                        </IconButton>
+                        <Link
+                            :href="shell.panel.homeUrl"
+                            class="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+                        >
+                            <span class="h-7 w-7 shrink-0 rounded-lg bg-primary-600" aria-hidden="true"></span>
+                            <span class="hidden truncate text-sm font-semibold text-gray-900 sm:block dark:text-white">{{ app.name }}</span>
+                        </Link>
+                    </div>
 
-                    <slot />
-                </div>
-            </main>
+                    <div class="flex min-w-0 flex-1 justify-center">
+                        <SearchBox v-if="shell.searchUrl" :url="shell.searchUrl" :labels="labels" />
+                    </div>
+
+                    <div class="flex shrink-0 items-center gap-4">
+                        <NotificationBell v-if="shell.notifications" :notifications="shell.notifications" :labels="labels" :locale="locale" />
+                        <UserMenu
+                            :user="user"
+                            :account-url="shell.accountUrl"
+                            :logout-url="shell.logoutUrl"
+                            :appearance="appearance"
+                            :labels="labels"
+                            @appearance="setAppearance"
+                        />
+                    </div>
+                </header>
+
+                <main
+                    id="shell-content"
+                    tabindex="-1"
+                    class="min-h-[calc(100vh-3.5rem)] bg-white p-4 focus:outline-none sm:p-6 dark:bg-gray-900"
+                    style="--table-float-top: 3.5rem"
+                >
+                    <div class="space-y-4">
+                        <Alert
+                            v-for="alert in alerts"
+                            :key="alert.message"
+                            :tone="alert.tone"
+                            :dismiss-label="labels.dismiss"
+                            @dismiss="dismissed.push(alert.message)"
+                        >
+                            {{ alert.message }}
+                        </Alert>
+
+                        <slot />
+                    </div>
+                </main>
+            </div>
         </div>
 
         <Transition

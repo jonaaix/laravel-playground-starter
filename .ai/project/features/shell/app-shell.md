@@ -17,10 +17,13 @@ built by us, so its look and behaviour are ours to change.
 
 ### The frame
 
-A full-width toolbar sits on top: the app's mark and name on the left, the search in the
-middle, the notification bell and the user menu on the right. Below it, a quiet sidebar and
-the page content, which lies on its own surface. The page scrolls naturally; the toolbar
-stays in view.
+The sidebar runs the full height of the window on the left, with the app's mark and name
+and the collapse button at its top. The toolbar sits only above the page content: the search
+in the middle, the notification bell and the user menu on the right. It is white and set off
+from the content by a line below it. The page content is the brightest surface and meets
+sidebar and toolbar in right angles. The page scrolls naturally; sidebar and toolbar stay in
+view. On a narrow screen, where the sidebar is a drawer, the mark and the menu button sit in
+the toolbar.
 
 The sidebar carries only Dashboard and Modules. Anything else is pinned only on request.
 It can be collapsed to an icon rail, and the choice is remembered per user, across devices.
