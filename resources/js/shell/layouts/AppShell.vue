@@ -110,7 +110,8 @@ function toggleSidebar() {
             </aside>
 
             <div class="min-w-0 flex-1">
-                <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-gray-200 bg-white px-3 dark:border-white/10 dark:bg-gray-900">
+                <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-gray-200 px-3 dark:border-white/10">
+                    <div class="absolute inset-0 -z-10 bg-white/70 backdrop-blur-md dark:bg-gray-900/70" aria-hidden="true"></div>
                     <div class="flex shrink-0 items-center gap-2" :class="hasSidebar ? 'lg:hidden' : ''">
                         <IconButton
                             v-if="hasSidebar"
