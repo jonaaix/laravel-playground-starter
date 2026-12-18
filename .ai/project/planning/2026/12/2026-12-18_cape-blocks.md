@@ -31,7 +31,7 @@ All milestones are built and checked in the browser (light, dark, 402 px). The U
   column with its two steps.
 - The artwork is a data field of small squares (variant d of
   `.ai/project/artifacts/2026-12-19_auth-artwork-*.html`, chosen by Jonas, without its
-  connections); random squares light up and fade on their own, still under reduced motion.
+  connections); random squares light up and fade on their own; with reduced motion they stay still.
   Colours derive from the primary (primary, -60° and +60° hue shifts), so it follows a panel's
   primary. The hexagon pattern was rejected as cheap.
 
