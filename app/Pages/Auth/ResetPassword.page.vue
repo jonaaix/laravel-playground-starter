@@ -25,9 +25,9 @@ function submit() {
     <AuthHeading :title="t('Set new password')" />
 
     <form class="flex flex-col gap-4" @submit.prevent="submit">
-        <FormField v-model="form.email" :label="t('Email')" :error="form.errors.email" type="email" autocomplete="username" required />
-        <FormField v-model="form.password" :label="t('New password')" :error="form.errors.password" type="password" autocomplete="new-password" required autofocus />
-        <FormField
+        <FormField class="radius-pill w-full px-4" v-model="form.email" :label="t('Email')" :error="form.errors.email" type="email" autocomplete="username" required />
+        <FormField class="radius-pill w-full px-4" v-model="form.password" :label="t('New password')" :error="form.errors.password" type="password" autocomplete="new-password" required autofocus />
+        <FormField class="radius-pill w-full px-4"
             v-model="form.password_confirmation"
             :label="t('Confirm password')"
             :error="form.errors.password_confirmation"
@@ -36,6 +36,6 @@ function submit() {
             required
         />
 
-        <Button type="submit" variant="cta" full-width :loading="form.processing">{{ t('Save password') }}</Button>
+        <Button type="submit" variant="cta" size="lg" full-width :loading="form.processing">{{ t('Save password') }}</Button>
     </form>
 </template>

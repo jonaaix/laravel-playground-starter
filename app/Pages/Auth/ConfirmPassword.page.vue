@@ -23,8 +23,8 @@ function submit() {
     <AuthHeading :title="t('Confirm password')" :description="t('Enter your password to continue.')" />
 
     <form class="flex flex-col gap-4" @submit.prevent="submit">
-        <FormField v-model="form.password" :label="t('Password')" :error="form.errors.password" type="password" autocomplete="current-password" required autofocus />
+        <FormField class="radius-pill w-full px-4" v-model="form.password" :label="t('Password')" :error="form.errors.password" type="password" autocomplete="current-password" required autofocus />
 
-        <Button type="submit" variant="cta" full-width :loading="form.processing">{{ t('Continue') }}</Button>
+        <Button type="submit" variant="cta" size="lg" full-width :loading="form.processing">{{ t('Continue') }}</Button>
     </form>
 </template>

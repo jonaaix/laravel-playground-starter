@@ -34,7 +34,7 @@ From the sign-in page people request a link by e-mail and set a new password thr
 
 On the account page people can turn on a second factor: they scan a code with an
 authenticator app and confirm it with a 6-digit code. From then on signing in asks for a
-code after the password. They receive recovery codes, each usable once, which they can view
+code after the password, and from that step they can go back to the sign-in. They receive recovery codes, each usable once, which they can view
 again or replace. Turning the second factor on, viewing codes, or turning it off asks for
 the password first if it has not been confirmed recently; turning it off is confirmed
 explicitly.

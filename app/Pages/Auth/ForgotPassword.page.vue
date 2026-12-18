@@ -22,9 +22,9 @@ const form = useForm({ email: '' });
     <form class="flex flex-col gap-4" @submit.prevent="form.post(urls.email)">
         <Alert v-if="status" variant="success" icon="cape:outline:check-circle">{{ status }}</Alert>
 
-        <FormField v-model="form.email" :label="t('Email')" :error="form.errors.email" type="email" autocomplete="username" required autofocus />
+        <FormField class="radius-pill w-full px-4" v-model="form.email" :label="t('Email')" :error="form.errors.email" type="email" autocomplete="username" required autofocus />
 
-        <Button type="submit" variant="cta" full-width :loading="form.processing">{{ t('Send reset link') }}</Button>
+        <Button type="submit" variant="cta" size="lg" full-width :loading="form.processing">{{ t('Send reset link') }}</Button>
 
         <p class="text-center">
             <Link :href="urls.login" class="rounded text-sm font-medium text-cape-primary-600 hover:text-cape-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cape-primary-500 dark:text-cape-primary-400">{{ t('Back to sign in') }}</Link>
