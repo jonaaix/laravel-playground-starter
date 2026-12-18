@@ -29,7 +29,7 @@ const artwork = inject(SHELL_ARTWORK_KEY, null);
                     </div>
 
                     <div v-if="artwork" class="relative hidden h-[40rem] overflow-hidden rounded-[1.75rem] bg-cape-neutral-200 shadow-2xl shadow-black/20 ring-1 ring-black/5 lg:block dark:bg-cape-neutral-900 dark:ring-white/10">
-                        <img :src="artwork" alt="" class="absolute inset-0 h-full w-full object-cover invert dark:invert-0" decoding="async" />
+                        <img :src="artwork" alt="" class="absolute inset-0 h-full w-full object-cover invert hue-rotate-180 dark:invert-0 dark:hue-rotate-0" decoding="async" />
                     </div>
                 </div>
             </section>
