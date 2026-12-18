@@ -25,11 +25,8 @@ before, and the test suite passes. Builds on the shell branch `feature/app-shell
 
 Every page runs on Cape UI; no islands import is left and the packages are removed. The
 shell's own components shrank to the header pieces Cape does not ship (notification bell,
-user menu, page header around Cape's breadcrumbs).
-
-The per-user sidebar preference (`UserPreferences::SIDEBAR`) is still stored and tested, but
-the frame no longer reads it, because Cape's `AppShell` cannot collapse. Removing it means
-changing `tests/Feature/Shell/PreferencesTest.php`, which waits for Jonas's approval.
+user menu, page header around Cape's breadcrumbs). The per-user sidebar preference is gone
+with the collapse; appearance is the only shell preference left.
 
 ## Decisions
 
@@ -44,4 +41,4 @@ changing `tests/Feature/Shell/PreferencesTest.php`, which waits for Jonas's appr
 
 ## Open
 
-- Remove the unused sidebar preference and its test cases?
+Nothing.

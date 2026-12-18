@@ -10,10 +10,6 @@ class UserPreferences
 {
     public const string APPEARANCE = 'appearance';
 
-    public const string SIDEBAR = 'sidebar';
-
-    public const array SIDEBAR_STATES = ['expanded', 'collapsed'];
-
     /**
      * @return array<string, list<string>>
      */
@@ -21,12 +17,11 @@ class UserPreferences
     {
         return [
             self::APPEARANCE => array_values((array) config('shell.appearances')),
-            self::SIDEBAR => self::SIDEBAR_STATES,
         ];
     }
 
     /**
-     * @return array{appearance: string, sidebar: string}
+     * @return array{appearance: string}
      */
     public static function for(?Model $user): array
     {
