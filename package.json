@@ -8,6 +8,7 @@
         "dev": "vite"
     },
     "dependencies": {
+        "@cape-ui/cape-ui": "^1.0.0",
         "@inertiajs/vue3": "^3.11.0",
         "@tailwindcss/vite": "^4.3.3",
         "@vitejs/plugin-vue": "^6.0.8",
