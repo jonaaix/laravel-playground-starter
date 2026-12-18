@@ -1,5 +1,5 @@
 <script setup>
-import { ConfirmHost, provideConfirm, useTranslator } from '@cape-ui/cape-ui/vue';
+import { ConfirmHost, provideConfirm, useTranslator, useViewWidth } from '@cape-ui/cape-ui/vue';
 import { PageHeader } from '@shell';
 import PasswordCard from './Components/PasswordCard.vue';
 import ProfileCard from './Components/ProfileCard.vue';
@@ -15,12 +15,13 @@ defineProps({
 });
 
 const { t } = useTranslator();
+const { root, rootStyle } = useViewWidth();
 
 provideConfirm();
 </script>
 
 <template>
-    <div class="mx-auto w-full max-w-3xl space-y-4">
+    <div ref="root" class="cape-view account mx-auto w-full space-y-4" :style="rootStyle">
         <PageHeader :title="t('Account')" />
 
         <ProfileCard :profile="profile" :url="urls.profile" :saved="status === 'profile-information-updated'" />

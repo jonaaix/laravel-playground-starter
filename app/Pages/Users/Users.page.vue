@@ -6,6 +6,7 @@ import {
     Combobox,
     ConfirmHost,
     DataTable,
+    OptionStrip,
     SearchInput,
     SortButton,
     SortMenu,
@@ -13,6 +14,7 @@ import {
     ViewProfileMenu,
     provideConfirm,
     provideToasts,
+    useAutoMobileMode,
     useColumnPicker,
     useDataTable,
     useHttpClient,
@@ -21,6 +23,7 @@ import {
     useViewWidth,
 } from '@cape-ui/cape-ui/vue';
 import { PageHeader } from '@shell';
+import UserCard from './Components/UserCard.vue';
 import UserFormModal from './Components/UserFormModal.vue';
 import UserRow from './Components/UserRow.vue';
 import { userColumns } from './Support/Columns.js';
@@ -61,19 +64,34 @@ const DEFAULTS = {
     page: 1,
     perPage: props.perPageOptions[0],
     cols: columns.defaultValue,
+    mode: 'table',
     view: '',
 };
 
 const table = useDataTable(props.dataUrl, {
     defaults: DEFAULTS,
-    initial: { ...props.initial, cols: columns.startValue },
+    initial: { ...props.initial, cols: columns.startValue, mode: props.initial.mode ?? props.preferences.mode ?? 'table' },
     filterKeys: ['status'],
-    clientOnly: ['cols', 'view'],
+    clientOnly: ['cols', 'mode', 'view'],
 });
 
-const { state, rows, meta, loading, error, onSearchInput, clearSearch, setFilter, setSort, goToPage, setPerPage, reload, fetchData } = table;
+const { state, rows, meta, loading, error, onSearchInput, clearSearch, setFilter, setSort, goToPage, setPerPage, reload, syncUrl, fetchData } = table;
 
 columns.connect(table);
+
+const { markChosen } = useAutoMobileMode({ state, key: 'users', narrow: 'cards', wide: 'table' });
+
+const MODES = computed(() => [
+    { value: 'table', label: t('Table') },
+    { value: 'cards', label: t('Cards') },
+]);
+
+function setMode(mode) {
+    state.mode = mode;
+    markChosen();
+    syncUrl();
+    http.send(props.preferencesUrl, 'PATCH', { key: 'mode', value: mode });
+}
 
 const views = useViewProfiles({
     state,
@@ -163,6 +181,7 @@ onMounted(() => {
             shape="compact"
             :rows="rows"
             :meta="meta"
+            :mode="state.mode"
             :per-page="state.perPage"
             :per-page-options="props.perPageOptions"
             :col-count="columns.span.value"
@@ -209,6 +228,7 @@ onMounted(() => {
                 />
                 <SortMenu :options="SORT_OPTIONS" :sort="state.sort" :dir="state.dir" :label="t('Sort by')" @sort="setSort" />
                 <ColumnPicker
+                    v-if="state.mode === 'table'"
                     :columns="COLUMN_REGISTRY"
                     :visible="columns.keys.value"
                     :changed="columns.changed.value"
@@ -217,6 +237,7 @@ onMounted(() => {
                     @update="columns.set"
                     @reset="columns.reset"
                 />
+                <OptionStrip class="max-sm:hidden" variant="segmented" :options="MODES" :model-value="state.mode" :aria-label="t('View')" @update:model-value="setMode" />
             </template>
 
             <template #head>
@@ -239,6 +260,10 @@ onMounted(() => {
             </template>
 
             <UserRow v-for="row in rows" :key="row.id" :row="row" :columns="columns.keys.value" @edit="startEdit" @delete="remove" />
+
+            <template #cards>
+                <UserCard v-for="row in rows" :key="row.id" :row="row" @edit="startEdit" @delete="remove" />
+            </template>
 
             <template #empty>
                 <div class="space-y-2 py-6 text-center text-sm text-cape-neutral-500 dark:text-cape-neutral-400">

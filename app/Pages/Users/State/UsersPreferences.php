@@ -14,6 +14,6 @@ class UsersPreferences
 
     public static function store(): PreferenceStore
     {
-        return new PreferenceStore(DatagridSectionEnum::Users, PreferenceSchema::make()->columns(self::COLUMNS));
+        return new PreferenceStore(DatagridSectionEnum::Users, PreferenceSchema::make()->columns(self::COLUMNS)->choice('mode', ['table', 'cards'], 'table'));
     }
 }

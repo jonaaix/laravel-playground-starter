@@ -28,6 +28,19 @@ describe('preferences', function () {
         expect(DatatablePreference::query()->count())->toBe(0);
     });
 
+    it('remembers the view mode per user and rejects an unknown one', function () {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->patchJson(route('admin.users.preferences'), ['key' => 'mode', 'value' => 'cards'])
+            ->assertOk()
+            ->assertJsonPath('data.mode', 'cards');
+
+        $this->actingAs($user)
+            ->patchJson(route('admin.users.preferences'), ['key' => 'mode', 'value' => 'grid'])
+            ->assertUnprocessable();
+    });
+
     it('returns 403 for a disabled user', function () {
         $this->actingAs(User::factory()->disabled()->create())
             ->patchJson(route('admin.users.preferences'), ['key' => 'columns', 'value' => '-email'])
