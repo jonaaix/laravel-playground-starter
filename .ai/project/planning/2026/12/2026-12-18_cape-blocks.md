@@ -29,12 +29,11 @@ All milestones are built and checked in the browser (light, dark, 402 px). The U
 - The block's frame (panel, top highlight, artwork) lives in `AuthShell`, so every auth page
   shares it and it stays in place between them; the copied `SignInPanel` keeps only the form
   column with its two steps.
-- The artwork is a data field of small squares (variant d of
-  `.ai/project/artifacts/2026-12-19_auth-artwork-*.html`, chosen by Jonas, without its
-  connections); random squares light up and fade on their own; with reduced motion they stay still.
-  Colours derive from the primary (primary, -60° and +60° hue shifts), so it follows a panel's
-  primary. Light mode draws it on white with darker dots, dark mode on near-black. The hexagon
-  pattern was rejected as cheap.
+- The artwork is an Unsplash photo Jonas chose (`resources/images/auth/sign-in.webp`, 2400 px
+  WebP), shown as cover in both modes. The app hands it to the shell through
+  `installShell({ artwork })`, so the shell carries no content of its own; without an artwork
+  the panel shrinks to the form. Rejected before it: a hexagon pattern (cheap) and generated
+  data fields (`.ai/project/artifacts/2026-12-19_auth-artwork-*.html`).
 
 ## Open
 

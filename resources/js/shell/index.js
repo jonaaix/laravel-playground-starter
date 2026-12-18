@@ -2,7 +2,7 @@ import { cape, createHttpClient } from '@cape-ui/cape-ui/vue';
 import { router } from '@inertiajs/vue3';
 import AppShell from './layouts/AppShell.vue';
 import AuthShell from './layouts/AuthShell.vue';
-import { SHELL_LABELS_KEY, SHELL_LOCALE_KEY } from './context.js';
+import { SHELL_ARTWORK_KEY, SHELL_LABELS_KEY, SHELL_LOCALE_KEY } from './context.js';
 import { csrfToken } from './support/http.js';
 
 const GUEST_PAGES = /(^|\/)Auth\//;
@@ -22,11 +22,12 @@ function keepCsrfTokenCurrent() {
     });
 }
 
-export function installShell(app, { labels, locale, t, theme = undefined }) {
+export function installShell(app, { labels, locale, t, theme = undefined, artwork = null }) {
     keepCsrfTokenCurrent();
 
     app.provide(SHELL_LABELS_KEY, labels);
     app.provide(SHELL_LOCALE_KEY, locale);
+    app.provide(SHELL_ARTWORK_KEY, artwork);
 
     app.use(cape, {
         theme,

@@ -1,18 +1,23 @@
 <script setup>
-import AuthArtwork from '../components/AuthArtwork.vue';
+import { inject } from 'vue';
+import { SHELL_ARTWORK_KEY } from '../context.js';
 import { useShell } from '../composables/useShell.js';
 
 const { app } = useShell();
+const artwork = inject(SHELL_ARTWORK_KEY, null);
 </script>
 
 <template>
     <div class="flex min-h-dvh items-center justify-center bg-cape-neutral-100 p-3 sm:p-8 dark:bg-black">
         <main class="w-full">
-            <section class="relative mx-auto w-full max-w-6xl overflow-hidden rounded-[2rem] bg-white px-5 py-10 shadow-2xl shadow-black/20 ring-1 ring-cape-neutral-200 sm:px-10 lg:py-12 dark:bg-cape-neutral-950 dark:shadow-black/40 dark:ring-white/10">
+            <section
+                class="relative mx-auto w-full overflow-hidden rounded-[2rem] bg-white px-5 py-10 shadow-2xl shadow-black/20 ring-1 ring-cape-neutral-200 sm:px-10 lg:py-12 dark:bg-cape-neutral-950 dark:shadow-black/40 dark:ring-white/10"
+                :class="artwork ? 'max-w-6xl' : 'max-w-lg'"
+            >
                 <div aria-hidden="true" class="absolute inset-x-[8%] top-0 h-px bg-gradient-to-r from-transparent via-cape-primary-400/80 to-transparent dark:via-cape-primary-400/90"></div>
 
-                <div class="grid w-full items-center gap-10 lg:grid-cols-2">
-                    <div class="flex justify-center lg:justify-start">
+                <div class="grid w-full items-center gap-10" :class="artwork ? 'lg:grid-cols-2' : ''">
+                    <div class="flex justify-center" :class="artwork ? 'lg:justify-start' : ''">
                         <div class="w-full max-w-md lg:px-2">
                             <div class="mb-8 flex items-center gap-3">
                                 <span class="h-8 w-8 shrink-0 rounded-lg bg-cape-primary-600" aria-hidden="true"></span>
@@ -23,8 +28,8 @@ const { app } = useShell();
                         </div>
                     </div>
 
-                    <div class="relative hidden h-[40rem] overflow-hidden rounded-[1.75rem] shadow-2xl shadow-cape-primary-950/20 ring-1 ring-black/5 lg:block dark:ring-white/10">
-                        <AuthArtwork />
+                    <div v-if="artwork" class="relative hidden h-[40rem] overflow-hidden rounded-[1.75rem] bg-cape-neutral-900 shadow-2xl shadow-black/20 ring-1 ring-black/5 lg:block dark:ring-white/10">
+                        <img :src="artwork" alt="" class="absolute inset-0 h-full w-full object-cover" decoding="async" />
                     </div>
                 </div>
             </section>
