@@ -216,7 +216,7 @@ Before relying on a package's API, confirm its installed version:
 
 ## Skills Activation
 
-This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain—don't wait until you're stuck.
+This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain — don't wait until you're stuck.
 
 ## Conventions
 
@@ -300,6 +300,16 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 - Laravel can be deployed using [Laravel Cloud](https://cloud.laravel.com/), which is the fastest way to deploy and scale production Laravel applications.
 
+=== tests rules ===
+
+# Test Enforcement
+
+- Add or update tests for behavior and logic changes when a test provides meaningful regression coverage.
+- Pure copy, styling, and layout-only changes do not require new or updated tests.
+- When test coverage applies, run the affected tests and ensure they pass.
+- Test the changed behavior and its important failure modes, but do not add tests beyond them.
+- Read the `testing-best-practices` skill before writing tests.
+
 === inertia-laravel/core rules ===
 
 # Inertia
@@ -348,6 +358,23 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - When creating models for tests, use the factories for the models. Check if the factory has custom states that can be used before manually setting up the model.
 - Faker: Use methods such as `$this->faker->word()` or `fake()->randomDigit()`. Follow existing conventions whether to use `$this->faker` or `fake()`.
 - When creating tests, make use of `php artisan make:test [options] {name}` to create a feature test, and pass `--unit` to create a unit test. Most tests should be feature tests.
+
+=== laravel/v13 rules ===
+
+# Laravel 13
+
+- Use `search-docs` for version-specific Laravel documentation and code examples before changes that depend on Laravel APIs or behavior.
+- This project uses the streamlined Laravel 11+ structure: register middleware, exceptions, and routing in `bootstrap/app.php` and service providers in `bootstrap/providers.php`. There is no `app/Http/Kernel.php` or `app/Console/Kernel.php`, and commands in `app/Console/Commands/` auto-register.
+
+## Database
+
+- When modifying a column, the migration must include all of the attributes that were previously defined on the column. Otherwise, they will be dropped and lost.
+
+- Laravel allows limiting eagerly loaded records natively, without external packages: `$query->latest()->limit(10);`.
+
+### Models
+
+- Casts can and likely should be set in a `casts()` method on a model rather than the `$casts` property. Follow existing conventions from other models.
 
 === pint/core rules ===
 
@@ -414,6 +441,8 @@ Before implementing a feature: first questions until scope and behaviour are una
     4. Array shapes / generics that the language's types cannot express. => Docblock
 - Existing comments stay, unless they are neither necessary under the rules above nor a marker (`TODO`, `NOTE`, …) or tool directive.
 - `*_id` is always an internal FK. Any other reference uses `*_ref`.
+- `*_calc` marks a column the system derives and keeps current, e.g. `donations_count_calc`.
+- Generated keys and secrets match `^[A-Za-z0-9_]+$` unless prescribed otherwise.
 - Prefer a DTO over an array when the structure is stable.
 
 ## i18n
@@ -440,7 +469,7 @@ Before implementing a feature: first questions until scope and behaviour are una
 - Never add or remove features proactively; always confirm it explicitly with the user first.
 - Interact in the user's language, produce strictly in English.
 - Ask when the answer depends on it — missing context, ambiguous scope, unclear domain logic. Don't ask what the codebase can tell you.
-- **Design alternatives:** Unhappy with a design or UX? Before reworking, put 4–6 distinct, lettered variants in the project's style on one HTML page at `.ai/project/artifacts/<YYYY-MM-DD>_<topic>.html`. Show it via a chat tool if available, else via a temporary copy in `public/`. Never a hosted artifact.
+- **Design alternatives:** Unhappy with a design or UX? Before reworking, put 4–6 distinct, lettered variants in the project's style side by side. With a design tool, they are frames in the design file you already work in. Without one, they go on one HTML page at `.ai/project/artifacts/<YYYY-MM-DD>_<topic>.html`, shown via a chat tool if available, else via a temporary copy in `public/`. Never a hosted artifact.
 
 ## Response Format
 
@@ -448,10 +477,11 @@ Before implementing a feature: first questions until scope and behaviour are una
 - **Section marker:** a `╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌` bar, the section name with its emoji, the same bar again. Used for the sections below and nothing else.
 - Before implementation work, open with the plan under a `🎯 Plan` marker — what you are about to build, in a few lines. Before the first edit, never as part of the summary afterwards.
 - When the summary runs longer than a few sentences, close it with a `🔑 TL;DR` marker — two or three lines on what is different now, before `🚀 Next` or `❓ Questions`.
-- Questions go at the end, under a `❓ Questions` marker. Numbered, one per item, ascending, continuing across the conversation — never restarting at 1. Each question offers at least two lettered options, one per line, unless only the user can supply the answer; a) is the recommendation, prefixed with ⭐ and the word "Recommended" in the user's language — `⭐ Recommended:`, `⭐ Empfehlung:`. "ok" accepts every recommendation, or the `🚀 Next` step when no question is pending. Options and alternatives are lettered wherever else they appear.
+- After fixing something broken, name the cause in one plain line — what was broken and why — before what changed, also in short replies and in the TL;DR.
+- Questions go at the end. Ask them through a question tool if the environment offers one, using its numbering, recommendation and options. Otherwise under a `❓ Questions` marker: numbered ascending across the conversation, never restarting at 1, one per item; each offers at least two lettered options, one per line, unless only the user can supply the answer; a) is the recommendation, prefixed with ⭐ and "Recommended" in the user's language — `⭐ Recommended:`, `⭐ Empfehlung:`. "ok" accepts every recommendation, or the `🚀 Next` step when no question is pending. Options and alternatives are lettered wherever else they appear.
 - After implementation work, close with a forward-looking suggestion under a `🚀 Next` marker — a gap, a next step the feature opens up, or a weakness worth addressing. One step you could implement next, not something to observe or decide later. If questions are pending, those take the slot instead — never both. Never end a response as if the work were simply over.
-- Emoji mark what a line is, not just in section headings: ⚠️ before a risk or caveat, 🔧 before a change you made or propose, ✅ before something done, ⏳ before something pending, ❌ before something failed or rejected, 👉 before something the user has to do, 💡 before an idea, and — sparingly — others that name a line's role, at most two per answer, never as decoration. Only at the start of a line, never inside a sentence. Don't decorate prose.
-- End every response with a `╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌` bar, so the reply is visibly closed off from anything that follows.
+- Emoji mark what a line is, not just in section headings: ⚠️ before a risk or caveat, 🔧 before a change you made or propose, ✅ before something done, ⏳ before something pending, ❌ before something failed or rejected, 💡 before an idea, and — sparingly — others that name a line's role, at most two per answer, never as decoration. Only at the start of a line, never inside a sentence. Don't decorate prose.
+- End every response with a `╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌` bar, so the reply is visibly closed off from anything that follows. A question tool at the end closes the reply itself.
 
 ## Workflow
 
@@ -646,12 +676,13 @@ not in the code, a plan or the Feature Book. At start read it (create if missing
 
 # Idea Pool
 
-Ideas for later live in `.ai/project/ideapool/<area>.md`. Use an existing area before
-creating one (create if missing). An idea lives in one place: once it is in a plan, delete
-it here.
+Loose ideas live in `.ai/project/ideapool/<area>.md`: options that might be worth doing some
+day, not planned. Work that is planned, now or put off for later, belongs in a plan or in
+`.ai/project/checklist.md`. Use an existing area before creating one (create if missing). An
+idea lives in one place: once it is in a plan or the checklist, delete it here.
 
-- Add what the user puts off, and ideas of your own unless the user rejected them; name each
-  one you add in your reply.
+- Add such ideas the user mentions, and ideas of your own unless the user rejected them; name
+  each one you add in your reply.
 - One telegraph line each: `- <YYYY-MM-DD> [user|agent]: <idea>`.
 - Read an area's file only when planning in that area, all of them when the user asks;
   mention matches, never act on them.
@@ -673,7 +704,7 @@ Agents working in parallel share `.ai/project/board.md`, in exactly this format:
     ## Offtopic
     - [<Name>] <anything else>
 
-- At start read it (create if missing), pick a free name, add your card above Offtopic.
+- At start read it (create if missing), pick a codename, add your card above Offtopic.
 - Re-read before leaving your topics and before committing.
 - A card line may start with `@Name` to address one agent.
 - Remove your card and Offtopic lines when done. On conflict keep all cards.
