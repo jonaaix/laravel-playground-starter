@@ -13,3 +13,5 @@
 ### Shell
 - [ ] Shell-Branch selbst testen (Jonas)
   Branch feature/app-shell-inertia mit Cape UI (Commit 0b1e96c). Starten mit `composer preview`, dann http://127.0.0.1:8123/admin. Kein Merge vor diesem Test.
+- [ ] laravel/ai auf 1.x heben
+  Blockiert durch aaix/laravel-ai-costs v1.2.0, das nur laravel/ai ^0.10 || ^0.11 erlaubt. Sobald eine Version mit 1.x-Unterstützung erscheint: `composer require laravel/ai:^1.6 -W`, Tests laufen lassen.
