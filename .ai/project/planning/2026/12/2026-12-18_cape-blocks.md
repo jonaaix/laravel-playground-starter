@@ -34,4 +34,6 @@ All milestones are built and checked in the browser (light, dark, 402 px). The U
 
 ## Open
 
-Nothing.
+- Artwork motif: Jonas found the hexagon pattern cheap and wants an IT / digital / AI look.
+  Five variants wait for his choice in `.ai/project/artifacts/2026-12-19_auth-artwork-{a..e}.html`
+  (chip, neural network, signal waves, data field, network graph).

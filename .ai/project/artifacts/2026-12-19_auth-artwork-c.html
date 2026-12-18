@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auth artwork – C: Signal field</title>
+<style>
+    :root { --p300: #93c5fd; --p400: #60a5fa; --p500: #3b82f6; --p600: #2563eb; }
+    .tones { --plus: oklch(from var(--p400) l c calc(h + 60)); --minus: oklch(from var(--p400) l c calc(h - 60)); --plus6: oklch(from var(--p600) l c calc(h + 60)); }
+    html, body { margin: 0; height: 100%; background: #000; }
+    body { display: grid; place-items: center; }
+    .panel { position: relative; width: 520px; height: 620px; border-radius: 28px; overflow: hidden; background: #09090b; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 25px 50px -12px rgba(0,0,0,.6); }
+    .glow { position: absolute; border-radius: 9999px; filter: blur(110px); }
+    svg { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div class="panel tones">
+    <div class="glow" style="left:-60px;top:200px;width:360px;height:360px;background:var(--p600);opacity:.45"></div>
+    <div class="glow" style="right:-80px;top:120px;width:340px;height:340px;background:var(--plus6);opacity:.4"></div>
+    <svg id="art" width="520" height="620" viewBox="0 0 520 620"></svg>
+</div>
+<script>
+const W = 520, H = 620;
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const r = rng(3);
+const defs = `<defs>
+  <linearGradient id="tint" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0"><stop offset="0" style="stop-color:var(--minus)"/><stop offset=".5" style="stop-color:var(--p400)"/><stop offset="1" style="stop-color:var(--plus)"/></linearGradient>
+  <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>`;
+const tinted = (id, content, opacity = 1) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="black"/>${content}</mask><g filter="url(#glow)" opacity="${opacity}"><rect width="${W}" height="${H}" fill="url(#tint)" mask="url(#${id})"/></g>`;
+
+const count = 46;
+let lines = '';
+for (let i = 0; i < count; i++) {
+    const y0 = 90 + i * 11;
+    const phase = [r() * 6, r() * 6, r() * 6];
+    const strength = 0.45 + 0.55 * Math.sin(Math.PI * (i + 4) / (count + 8));
+    const points = [];
+    for (let x = -10; x <= W + 10; x += 4) {
+        const envelope = Math.exp(-Math.pow((x - 260) / 120, 2));
+        const noise = (Math.sin(x / 23 + phase[0]) * 0.5 + Math.sin(x / 11 + phase[1]) * 0.3 + Math.sin(x / 6.5 + phase[2]) * 0.2 + 1) / 2;
+        points.push([x, y0 - envelope * strength * (14 + noise * 78)]);
+    }
+    const d = 'M' + points.map(([x, y]) => `${x} ${y.toFixed(1)}`).join(' L');
+    lines += `<path d="${d} L${W + 10} ${H + 10} L-10 ${H + 10} Z" fill="black"/>`;
+    lines += `<path d="${d}" fill="none" stroke="white" stroke-width="1.15" stroke-opacity="${(0.35 + 0.65 * i / count).toFixed(2)}"/>`;
+}
+
+document.getElementById('art').innerHTML = defs + tinted('m-lines', lines, .95);
+</script>
+</body>
+</html>
