@@ -1,10 +1,9 @@
 <script setup>
-import { inject } from 'vue';
-import { SHELL_ARTWORK_KEY } from '../context.js';
-import { useShell } from '../composables/useShell.js';
+import BrandMark from '../components/BrandMark.vue';
+import { useShell, useShellBrand } from '../composables/useShell.js';
 
 const { app } = useShell();
-const artwork = inject(SHELL_ARTWORK_KEY, null);
+const { artwork } = useShellBrand();
 </script>
 
 <template>
@@ -20,7 +19,7 @@ const artwork = inject(SHELL_ARTWORK_KEY, null);
                     <div class="flex justify-center" :class="artwork ? 'lg:justify-start' : ''">
                         <div class="w-full max-w-md lg:px-2">
                             <div class="mb-8 flex items-center gap-3">
-                                <span class="h-8 w-8 shrink-0 rounded-lg bg-cape-primary-600" aria-hidden="true"></span>
+                                <BrandMark size="h-8 w-8" />
                                 <span class="truncate text-sm font-semibold text-cape-neutral-900 dark:text-white">{{ app.name }}</span>
                             </div>
 

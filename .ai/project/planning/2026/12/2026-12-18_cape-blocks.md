@@ -32,8 +32,10 @@ All milestones are built and checked in the browser (light, dark, 402 px). The U
 - The artwork is an Unsplash photo Jonas chose (`resources/images/auth/sign-in.webp`, 2400 px
   WebP), shown as cover with the crop on its iridescent right part; light mode shows it inverted with the
   hues turned back by 180°, so the blue stays blue. The app hands it to the shell through
-  `installShell({ artwork })`, so the shell carries no content of its own; without an artwork
-  the panel shrinks to the form. Rejected before it: a hexagon pattern (cheap) and generated
+  `installShell({ brand: { logo, artwork } })`, so the shell carries no content of its own;
+  without an artwork the panel shrinks to the form, without a logo `BrandMark` falls back to a
+  square in the primary colour. The logo is the Laravel mark (Jonas, 25c), the app is named
+  "Laravel Starter" (`APP_NAME`). Rejected before it: a hexagon pattern (cheap) and generated
   data fields (`.ai/project/artifacts/2026-12-19_auth-artwork-*.html`).
 
 ## Open

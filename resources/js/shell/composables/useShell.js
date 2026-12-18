@@ -1,9 +1,13 @@
 import { usePage } from '@inertiajs/vue3';
 import { computed, inject } from 'vue';
-import { SHELL_LABELS_KEY, SHELL_LOCALE_KEY } from '../context.js';
+import { SHELL_BRAND_KEY, SHELL_LABELS_KEY, SHELL_LOCALE_KEY } from '../context.js';
 
 export function useShellLabels() {
     return inject(SHELL_LABELS_KEY, {});
+}
+
+export function useShellBrand() {
+    return inject(SHELL_BRAND_KEY, { logo: null, artwork: null });
 }
 
 export function useShell() {

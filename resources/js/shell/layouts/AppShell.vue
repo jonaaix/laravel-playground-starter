@@ -2,6 +2,7 @@
 import { Head, Link, router } from '@inertiajs/vue3';
 import { Alert, AppShell, ConfirmHost, GlobalSearch, NavTree, provideConfirm } from '@cape-ui/cape-ui/vue';
 import { computed, onBeforeUnmount, ref, watch, watchEffect } from 'vue';
+import BrandMark from '../components/BrandMark.vue';
 import NotificationBell from '../components/NotificationBell.vue';
 import UserMenu from '../components/UserMenu.vue';
 import { useAppearance } from '../composables/useAppearance.js';
@@ -80,7 +81,7 @@ function openNavigationItem(item, event) {
                         :href="shell.panel.homeUrl"
                         class="flex min-w-0 shrink-0 items-center gap-2.5 rounded-cape-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cape-primary-500"
                     >
-                        <span class="h-7 w-7 shrink-0 rounded-lg bg-cape-primary-600" aria-hidden="true"></span>
+                        <BrandMark />
                         <span class="hidden truncate text-sm font-semibold text-cape-neutral-900 sm:block dark:text-white">{{ app.name }}</span>
                     </Link>
 

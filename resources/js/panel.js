@@ -6,6 +6,7 @@ import { createApp, h } from 'vue';
 import { createTranslator, installShell, layoutFor } from '@shell';
 import { shellLabels } from './shell-labels';
 import signInArtwork from '../images/auth/sign-in.webp';
+import logo from '../images/brand/logo.svg';
 
 const pages = import.meta.glob('../../app/{Pages,Modules}/**/*.page.vue');
 
@@ -31,7 +32,7 @@ createInertiaApp({
             labels: shellLabels(t),
             locale: shared.locale,
             t,
-            artwork: signInArtwork,
+            brand: { logo, artwork: signInArtwork },
         });
 
         app.mount(el);
