@@ -37,6 +37,8 @@ All milestones are built and checked in the browser (light, dark, 402 px). The U
   square in the primary colour. The logo is the Laravel mark (Jonas, 25c), the app is named
   "Laravel Starter" (`APP_NAME`). Rejected before it: a hexagon pattern (cheap) and generated
   data fields (`.ai/project/artifacts/2026-12-19_auth-artwork-*.html`).
+- The Account page is a form, so it passes `baseWidth: 768` to `useViewWidth()` instead of the
+  list width of 1536 px, which stretched every field across the screen.
 
 ## Open
 

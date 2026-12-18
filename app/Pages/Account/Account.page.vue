@@ -15,7 +15,7 @@ defineProps({
 });
 
 const { t } = useTranslator();
-const { root, rootStyle } = useViewWidth();
+const { root, rootStyle } = useViewWidth({ baseWidth: 768 });
 
 provideConfirm();
 </script>
