@@ -29,11 +29,12 @@ All milestones are built and checked in the browser (light, dark, 402 px). The U
 - The block's frame (panel, top highlight, artwork) lives in `AuthShell`, so every auth page
   shares it and it stays in place between them; the copied `SignInPanel` keeps only the form
   column with its two steps.
-- The artwork is a repeating hexagon pattern whose colours derive from the primary colour
-  (primary and a +60° hue shift), so it follows a panel's primary.
+- The artwork is a data field of small squares (variant d of
+  `.ai/project/artifacts/2026-12-19_auth-artwork-*.html`, chosen by Jonas, without its
+  connections); random squares light up and fade on their own, still under reduced motion.
+  Colours derive from the primary (primary, -60° and +60° hue shifts), so it follows a panel's
+  primary. The hexagon pattern was rejected as cheap.
 
 ## Open
 
-- Artwork motif: Jonas found the hexagon pattern cheap and wants an IT / digital / AI look.
-  Five variants wait for his choice in `.ai/project/artifacts/2026-12-19_auth-artwork-{a..e}.html`
-  (chip, neural network, signal waves, data field, network graph).
+Nothing.
