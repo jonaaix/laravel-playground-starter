@@ -12,7 +12,9 @@ const props = defineProps({
 });
 const { t } = useTranslator();
 const http = useHttpClient();
-const { root, rootStyle } = useViewWidth();
+const SETTINGS_WIDTH = 992;
+
+const { root, rootStyle } = useViewWidth({ baseWidth: SETTINGS_WIDTH });
 const toast = provideToasts();
 
 const TAB_LABELS = { general: () => t('General') };
