@@ -1,5 +1,5 @@
 - 2026-12-07 [agent]: panel switcher in the user menu once a second panel exists
 - 2026-12-07 [agent]: sign out a single session from the account page, not only all others
-- 2026-12-07 [user]: move the shell components into the islands helper packages once their rebuild has landed
+- 2026-12-07 [user]: move the shell components into Cape UI
 - 2026-12-07 [user]: pinned and recent pages, shortcut sheet, passkeys, e-mail verification, density setting, language switch
-- 2026-12-07 [agent]: helpers the shell had to write itself and the islands packages lack — section card with header, navigation entry, avatar, counter dot, vertical tabs, standalone search field
+- 2026-12-07 [agent]: parts Cape UI lacks that the app still draws itself — vertical tabs, a counter dot on an icon button, navigation entries with icons, a collapsible sidebar

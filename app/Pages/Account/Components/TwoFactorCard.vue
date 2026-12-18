@@ -1,7 +1,6 @@
 <script setup>
 import { router } from '@inertiajs/vue3';
-import { useTranslations } from '@aaix/laravel-islands/vue';
-import { Badge, Button, FormModal, Modal, useConfirm } from '@aaix/laravel-islands/vue/helpers';
+import { Badge, Button, FormModal, Modal, useConfirm, useTranslator } from '@cape-ui/cape-ui/vue';
 import FormField from '@shared/Components/FormField.vue';
 import { requestJson } from '@shell';
 import { ref } from 'vue';
@@ -14,7 +13,7 @@ const props = defineProps({
 
 const PASSWORD_CONFIRMATION_REQUIRED = 423;
 
-const { t } = useTranslations();
+const { t } = useTranslator();
 const confirm = useConfirm();
 
 const busy = ref(false);
@@ -140,7 +139,7 @@ async function disable() {
         message: t('Your account will be protected by the password alone.'),
         confirmLabel: t('Turn off'),
         cancelLabel: t('Cancel'),
-        tone: 'danger',
+        variant: 'danger',
     });
 
     if (!accepted) {
@@ -157,19 +156,19 @@ async function disable() {
 <template>
     <SectionCard :title="t('Two-factor authentication')" :description="t('Sign in with a code from your authenticator app.')">
         <template #badge>
-            <Badge :tone="enabled ? 'emerald' : 'gray'">{{ enabled ? t('On') : t('Off') }}</Badge>
+            <Badge :variant="enabled ? 'success' : 'neutral'">{{ enabled ? t('On') : t('Off') }}</Badge>
         </template>
 
         <template #actions>
             <template v-if="enabled">
-                <Button tone="secondary" :disabled="busy" @click="showRecoveryCodes">{{ t('Recovery codes') }}</Button>
-                <Button tone="outlined" :disabled="busy" class="text-red-600 dark:text-red-400" @click="disable">{{ t('Turn off') }}</Button>
+                <Button variant="secondary" :disabled="busy" @click="showRecoveryCodes">{{ t('Recovery codes') }}</Button>
+                <Button variant="outlined" :disabled="busy" class="text-cape-danger-600 dark:text-cape-danger-400" @click="disable">{{ t('Turn off') }}</Button>
             </template>
-            <Button v-else tone="cta" :loading="busy" @click="enable">{{ t('Turn on') }}</Button>
+            <Button v-else variant="cta" :loading="busy" @click="enable">{{ t('Turn on') }}</Button>
         </template>
 
         <template v-if="failure" #default>
-            <p class="text-sm text-red-600 dark:text-red-400" role="alert">{{ failure }}</p>
+            <p class="text-sm text-cape-danger-600 dark:text-cape-danger-400" role="alert">{{ failure }}</p>
         </template>
 
         <template #overlays>
@@ -194,25 +193,25 @@ async function disable() {
             @cancel="cancelSetup"
             @submit="confirmSetup"
         >
-            <p class="text-sm text-gray-600 dark:text-gray-400">{{ t('Scan the code with your authenticator app, then enter the 6-digit code it shows.') }}</p>
+            <p class="text-sm text-cape-neutral-600 dark:text-cape-neutral-400">{{ t('Scan the code with your authenticator app, then enter the 6-digit code it shows.') }}</p>
             <div class="flex flex-col items-center gap-3">
-                <div class="rounded-lg bg-white p-3 ring-1 ring-gray-200 [&>svg]:h-44 [&>svg]:w-44" v-html="qrCode"></div>
-                <code class="select-all break-all rounded-md bg-gray-100 px-2 py-1 text-xs text-gray-700 dark:bg-white/10 dark:text-gray-300">{{ secretKey }}</code>
+                <div class="rounded-lg bg-white p-3 ring-1 ring-cape-neutral-200 [&>svg]:h-44 [&>svg]:w-44" v-html="qrCode"></div>
+                <code class="select-all break-all rounded-md bg-cape-neutral-100 px-2 py-1 text-xs text-cape-neutral-700 dark:bg-white/10 dark:text-cape-neutral-300">{{ secretKey }}</code>
             </div>
             <FormField v-model="code" :label="t('Code')" :error="codeError" inputmode="numeric" autocomplete="one-time-code" mono required />
         </FormModal>
 
         <Modal :open="codesOpen" :title="t('Recovery codes')" :close-label="t('Close')" @close="codesOpen = false">
-            <p class="text-sm text-gray-600 dark:text-gray-400">
+            <p class="text-sm text-cape-neutral-600 dark:text-cape-neutral-400">
                 {{ t('Each code signs you in once if you lose your authenticator. Keep them somewhere safe.') }}
             </p>
-            <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg bg-gray-50 p-3 font-mono text-sm text-gray-800 dark:bg-white/5 dark:text-gray-200">
+            <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg bg-cape-neutral-50 p-3 font-mono text-sm text-cape-neutral-800 dark:bg-white/5 dark:text-cape-neutral-200">
                 <li v-for="recoveryCode in recoveryCodes" :key="recoveryCode" class="select-all">{{ recoveryCode }}</li>
             </ul>
 
             <template #footer>
-                <Button tone="secondary" :disabled="busy" @click="regenerateRecoveryCodes">{{ t('Generate new codes') }}</Button>
-                <Button tone="cta" @click="codesOpen = false">{{ t('Done') }}</Button>
+                <Button variant="secondary" :disabled="busy" @click="regenerateRecoveryCodes">{{ t('Generate new codes') }}</Button>
+                <Button variant="cta" @click="codesOpen = false">{{ t('Done') }}</Button>
             </template>
         </Modal>
         </template>

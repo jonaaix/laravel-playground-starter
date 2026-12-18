@@ -1,7 +1,6 @@
 <script setup>
 import { Head, useForm } from '@inertiajs/vue3';
-import { useTranslations } from '@aaix/laravel-islands/vue';
-import { Button } from '@aaix/laravel-islands/vue/helpers';
+import { Button, useTranslator } from '@cape-ui/cape-ui/vue';
 import AuthHeading from './Components/AuthHeading.vue';
 import FormField from '@shared/Components/FormField.vue';
 
@@ -9,7 +8,7 @@ const props = defineProps({
     urls: { type: Object, required: true },
 });
 
-const { t } = useTranslations();
+const { t } = useTranslator();
 
 const form = useForm({ password: '' });
 
@@ -26,6 +25,6 @@ function submit() {
     <form class="flex flex-col gap-4" @submit.prevent="submit">
         <FormField v-model="form.password" :label="t('Password')" :error="form.errors.password" type="password" autocomplete="current-password" required autofocus />
 
-        <Button type="submit" tone="cta" full-width :loading="form.processing">{{ t('Continue') }}</Button>
+        <Button type="submit" variant="cta" full-width :loading="form.processing">{{ t('Continue') }}</Button>
     </form>
 </template>

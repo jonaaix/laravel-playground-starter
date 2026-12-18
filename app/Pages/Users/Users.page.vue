@@ -1,22 +1,25 @@
 <script setup>
-import { usePage } from '@inertiajs/vue3';
 import { computed, onMounted, ref } from 'vue';
-import { useTranslations, useViewWidth } from '@aaix/laravel-islands/vue';
-import { Button, ConfirmHost, ToastHost, provideConfirm, provideToasts } from '@aaix/laravel-islands/vue/helpers';
 import {
+    Button,
     ColumnPicker,
     Combobox,
+    ConfirmHost,
     DataTable,
     SearchInput,
     SortButton,
     SortMenu,
+    ToastHost,
     ViewProfileMenu,
-    provideDatagrid,
-    sendJson,
+    provideConfirm,
+    provideToasts,
     useColumnPicker,
     useDataTable,
+    useHttpClient,
+    useTranslator,
     useViewProfiles,
-} from '@aaix/laravel-islands-datagrid/vue';
+    useViewWidth,
+} from '@cape-ui/cape-ui/vue';
 import { PageHeader } from '@shell';
 import UserFormModal from './Components/UserFormModal.vue';
 import UserRow from './Components/UserRow.vue';
@@ -36,10 +39,10 @@ const props = defineProps({
     perPageOptions: { type: Array, required: true },
     initial: { type: Object, required: true },
 });
-const { t } = useTranslations();
+const { t } = useTranslator();
+const http = useHttpClient();
 const { root, rootStyle } = useViewWidth();
 
-provideDatagrid({ t, locale: usePage().props.locale });
 const confirm = provideConfirm().ask;
 const toast = provideToasts();
 
@@ -47,7 +50,7 @@ const COLUMN_REGISTRY = userColumns(t);
 
 const columns = useColumnPicker(COLUMN_REGISTRY, {
     remembered: props.preferences.columns,
-    remember: (value) => sendJson(props.preferencesUrl, 'PATCH', { key: 'columns', value }),
+    remember: (value) => http.send(props.preferencesUrl, 'PATCH', { key: 'columns', value }),
 });
 
 const DEFAULTS = {
@@ -117,7 +120,7 @@ async function remove(user) {
         message: t('Delete :name permanently?', { name: user.name }),
         confirmLabel: t('Delete'),
         cancelLabel: t('Cancel'),
-        tone: 'danger',
+        variant: 'danger',
     });
 
     if (!accepted) {
@@ -125,7 +128,7 @@ async function remove(user) {
     }
 
     try {
-        await sendJson(props.destroyUrl.replace('__ID__', user.id), 'DELETE');
+        await http.send(props.destroyUrl.replace('__ID__', user.id), 'DELETE');
         toast.success(t('User deleted.'));
         reload();
     } catch (exception) {
@@ -149,15 +152,15 @@ onMounted(() => {
 </script>
 
 <template>
-    <div ref="root" class="island-view users mx-auto w-full space-y-4" :style="rootStyle">
+    <div ref="root" class="cape-view users mx-auto w-full space-y-4" :style="rootStyle">
         <PageHeader :title="t('Users')">
             <template #actions>
-                <Button tone="cta" @click="startCreate">{{ t('New user') }}</Button>
+                <Button variant="cta" @click="startCreate">{{ t('New user') }}</Button>
             </template>
         </PageHeader>
 
         <DataTable
-            class="radius-standard"
+            shape="compact"
             :rows="rows"
             :meta="meta"
             :per-page="state.perPage"
@@ -220,8 +223,7 @@ onMounted(() => {
                 <th
                     v-for="column in columns.visible.value"
                     :key="column.key"
-                    class="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400"
-                    :class="column.key === 'actions' ? 'text-right' : 'text-left'"
+                    :class="column.key === 'actions' ? 'text-right' : ''"
                 >
                     <span v-if="column.key === 'actions'" class="sr-only">{{ column.label }}</span>
                     <SortButton
@@ -239,9 +241,9 @@ onMounted(() => {
             <UserRow v-for="row in rows" :key="row.id" :row="row" :columns="columns.keys.value" @edit="startEdit" @delete="remove" />
 
             <template #empty>
-                <div class="space-y-2 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                <div class="space-y-2 py-6 text-center text-sm text-cape-neutral-500 dark:text-cape-neutral-400">
                     <p>{{ t('No users found') }}</p>
-                    <Button v-if="state.q || state.status" tone="secondary" @click="clearFilters">
+                    <Button v-if="state.q || state.status" variant="secondary" @click="clearFilters">
                         {{ t('Clear filters') }}
                     </Button>
                 </div>

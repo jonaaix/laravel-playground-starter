@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Pages\Users\State;
 
-use Aaix\LaravelIslandsDatagrid\Preferences\PreferenceSchema;
-use Aaix\LaravelIslandsDatagrid\Preferences\PreferenceStore;
 use App\Enums\DatagridSectionEnum;
+use CapeUi\Laravel\Datagrid\Preferences\PreferenceSchema;
+use CapeUi\Laravel\Datagrid\Preferences\PreferenceStore;
 
 class UsersPreferences
 {

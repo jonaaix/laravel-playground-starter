@@ -1,5 +1,5 @@
 <script setup>
-import { useTranslations, useViewWidth } from '@aaix/laravel-islands/vue';
+import { useTranslator, useViewWidth } from '@cape-ui/cape-ui/vue';
 import { PageHeader } from '@shell';
 import QuickAccessCard from './Components/QuickAccessCard.vue';
 
@@ -8,12 +8,12 @@ const props = defineProps({
     quickAccess: { type: Array, required: true },
     modulesUrl: { type: String, required: true },
 });
-const { t } = useTranslations();
+const { t } = useTranslator();
 const { root, rootStyle } = useViewWidth();
 </script>
 
 <template>
-    <div ref="root" class="island-view dashboard mx-auto w-full space-y-8" :style="rootStyle">
+    <div ref="root" class="cape-view dashboard mx-auto w-full space-y-8" :style="rootStyle">
         <PageHeader :title="t('Welcome back, :name', { name: props.userName })" />
 
         <div class="grid gap-6 lg:grid-cols-3">

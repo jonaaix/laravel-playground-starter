@@ -1,14 +1,11 @@
 @import 'tailwindcss';
-@import '../../vendor/aaix/laravel-islands/resources/css/theme.css';
+@import '@cape-ui/cape-ui/css/theme.css';
 
 @source '../views';
 @source '../js/shell/**/*';
 @source '../../app/Pages/**/*';
 @source '../../app/Modules/**/*';
-@source '../../vendor/aaix/laravel-islands-search/resources/**/*';
-@source '../../vendor/aaix/laravel-islands/resources/js/**/*';
-@source '../../vendor/aaix/laravel-islands-datagrid/resources/js/**/*';
-@source '../../vendor/aaix/laravel-islands-gallery/resources/js/**/*';
+@source '../../node_modules/@cape-ui/cape-ui/src';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -43,15 +40,6 @@
     --color-accent: var(--color-neutral-800);
     --color-accent-content: var(--color-neutral-800);
     --color-accent-foreground: var(--color-white);
-
-    --tint: 265;
-    --tint-chroma: 1;
-    --color-surface: var(--color-white);
-    --color-surface-muted: oklch(0.9925 calc(0.0015 * var(--tint-chroma)) var(--tint));
-
-    --radius-il-control: 0.75rem;
-    --radius-il-menu: 1rem;
-    --radius-il-card: 1.25rem;
 }
 
 @layer theme {
@@ -59,9 +47,6 @@
         --color-accent: var(--color-white);
         --color-accent-content: var(--color-white);
         --color-accent-foreground: var(--color-neutral-800);
-
-        --color-surface: oklch(0.205 calc(0.006 * var(--tint-chroma)) var(--tint));
-        --color-surface-muted: oklch(0.17 calc(0.005 * var(--tint-chroma)) var(--tint));
     }
 }
 
@@ -74,14 +59,4 @@
     ::file-selector-button {
         border-color: var(--color-gray-200, currentColor);
     }
-}
-
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */
-
-@utility radius-standard {
-    --radius-il-control: 0.375rem;
-    --radius-il-menu: 0.5rem;
-    --radius-il-card: 0.75rem;
 }

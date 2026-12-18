@@ -1,7 +1,6 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { useTranslations } from '@aaix/laravel-islands/vue';
-import { Button } from '@aaix/laravel-islands/vue/helpers';
+import { Button, useTranslator } from '@cape-ui/cape-ui/vue';
 import AuthHeading from './Components/AuthHeading.vue';
 import FormField from '@shared/Components/FormField.vue';
 
@@ -9,7 +8,7 @@ const props = defineProps({
     urls: { type: Object, required: true },
 });
 
-const { t } = useTranslations();
+const { t } = useTranslator();
 
 const form = useForm({ name: '', email: '', password: '', password_confirmation: '' });
 
@@ -36,11 +35,11 @@ function submit() {
             required
         />
 
-        <Button type="submit" tone="cta" full-width :loading="form.processing">{{ t('Create account') }}</Button>
+        <Button type="submit" variant="cta" full-width :loading="form.processing">{{ t('Create account') }}</Button>
 
-        <p class="text-center text-sm text-gray-500 dark:text-gray-400">
+        <p class="text-center text-sm text-cape-neutral-500 dark:text-cape-neutral-400">
             {{ t('Already registered?') }}
-            <Link :href="urls.login" class="rounded text-sm font-medium text-primary-600 hover:text-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:text-primary-400">{{ t('Sign in') }}</Link>
+            <Link :href="urls.login" class="rounded text-sm font-medium text-cape-primary-600 hover:text-cape-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cape-primary-500 dark:text-cape-primary-400">{{ t('Sign in') }}</Link>
         </p>
     </form>
 </template>

@@ -1,5 +1,9 @@
+export function csrfToken() {
+    return document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+}
+
 export async function requestJson(url, method = 'GET', body = undefined) {
-    const token = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+    const token = csrfToken();
 
     const response = await fetch(url, {
         method,

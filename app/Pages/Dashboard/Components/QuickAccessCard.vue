@@ -1,7 +1,6 @@
 <script setup>
 import { Link, router } from '@inertiajs/vue3';
-import { useTranslations } from '@aaix/laravel-islands/vue';
-import { Button } from '@aaix/laravel-islands/vue/helpers';
+import { Button, Card, useTranslator } from '@cape-ui/cape-ui/vue';
 import { MarkupIcon } from '@shell';
 
 defineProps({
@@ -9,32 +8,32 @@ defineProps({
     modulesUrl: { type: String, required: true },
 });
 
-const { t } = useTranslations();
+const { t } = useTranslator();
 </script>
 
 <template>
-    <section class="rounded-il-card bg-surface ring-1 ring-gray-200 dark:ring-white/10">
-        <h2 class="border-b border-gray-200 px-4 py-3 text-base font-semibold text-gray-900 dark:border-white/10 dark:text-white">
-            {{ t('Quick access') }}
-        </h2>
+    <Card :interactive="false">
+        <template #header>
+            <h2 class="text-base font-semibold text-cape-neutral-900 dark:text-white">{{ t('Quick access') }}</h2>
+        </template>
 
-        <ul v-if="entries.length > 0" class="py-1.5">
+        <ul v-if="entries.length > 0" class="-mx-2">
             <li v-for="entry in entries" :key="entry.url">
                 <Link
                     :href="entry.url"
                     prefetch
-                    class="flex h-9 items-center gap-2.5 px-4 text-sm text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-white"
+                    class="flex h-9 items-center gap-2.5 rounded-cape-control px-2 text-sm text-cape-neutral-700 transition-colors hover:bg-cape-neutral-100 hover:text-cape-neutral-900 focus-visible:outline-2 focus-visible:outline-cape-primary-500 dark:text-cape-neutral-300 dark:hover:bg-white/5 dark:hover:text-white"
                 >
-                    <MarkupIcon :svg="entry.icon" class="h-4 w-4 text-gray-400 dark:text-gray-500" />
+                    <MarkupIcon :svg="entry.icon" class="h-4 w-4 text-cape-neutral-400 dark:text-cape-neutral-500" />
                     <span class="min-w-0 flex-1">{{ entry.label }}</span>
-                    <span class="text-xs text-gray-500 dark:text-gray-400">{{ entry.group }}</span>
+                    <span class="text-xs text-cape-neutral-500 dark:text-cape-neutral-400">{{ entry.group }}</span>
                 </Link>
             </li>
         </ul>
 
-        <div v-else class="space-y-3 p-4">
-            <p class="text-sm text-gray-500 dark:text-gray-400">{{ t('Modules you open show up here.') }}</p>
-            <Button tone="secondary" @click="router.visit(modulesUrl)">{{ t('Browse modules') }}</Button>
+        <div v-else class="space-y-3">
+            <p class="text-sm text-cape-neutral-500 dark:text-cape-neutral-400">{{ t('Modules you open show up here.') }}</p>
+            <Button variant="secondary" @click="router.visit(modulesUrl)">{{ t('Browse modules') }}</Button>
         </div>
-    </section>
+    </Card>
 </template>

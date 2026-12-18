@@ -1,7 +1,6 @@
 <script setup>
 import { Head, useForm } from '@inertiajs/vue3';
-import { useTranslations } from '@aaix/laravel-islands/vue';
-import { Button } from '@aaix/laravel-islands/vue/helpers';
+import { Button, useTranslator } from '@cape-ui/cape-ui/vue';
 import AuthHeading from './Components/AuthHeading.vue';
 import FormField from '@shared/Components/FormField.vue';
 
@@ -11,7 +10,7 @@ const props = defineProps({
     email: { type: String, default: '' },
 });
 
-const { t } = useTranslations();
+const { t } = useTranslator();
 
 const form = useForm({ token: props.token, email: props.email, password: '', password_confirmation: '' });
 
@@ -37,6 +36,6 @@ function submit() {
             required
         />
 
-        <Button type="submit" tone="cta" full-width :loading="form.processing">{{ t('Save password') }}</Button>
+        <Button type="submit" variant="cta" full-width :loading="form.processing">{{ t('Save password') }}</Button>
     </form>
 </template>

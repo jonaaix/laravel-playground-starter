@@ -1,5 +1,5 @@
 <script setup>
-import { vRipple } from '@aaix/laravel-islands/vue/helpers';
+import { vRipple } from '@cape-ui/cape-ui/vue';
 
 defineProps({
     items: { type: Array, required: true },
@@ -20,8 +20,8 @@ const emit = defineEmits(['update:modelValue']);
             class="flex h-9 shrink-0 items-center rounded-lg px-3 text-left text-sm font-medium transition-colors"
             :class="
                 modelValue === item.key
-                    ? 'bg-gray-100 text-primary-600 dark:bg-white/5 dark:text-primary-400'
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white'
+                    ? 'bg-cape-neutral-100 text-cape-primary-600 dark:bg-white/5 dark:text-cape-primary-400'
+                    : 'text-cape-neutral-600 hover:bg-cape-neutral-50 hover:text-cape-neutral-900 dark:text-cape-neutral-400 dark:hover:bg-white/5 dark:hover:text-white'
             "
             :aria-current="modelValue === item.key ? 'page' : undefined"
             @click="emit('update:modelValue', item.key)"

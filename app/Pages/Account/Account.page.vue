@@ -1,6 +1,5 @@
 <script setup>
-import { useTranslations } from '@aaix/laravel-islands/vue';
-import { ConfirmHost, provideConfirm } from '@aaix/laravel-islands/vue/helpers';
+import { ConfirmHost, provideConfirm, useTranslator } from '@cape-ui/cape-ui/vue';
 import { PageHeader } from '@shell';
 import PasswordCard from './Components/PasswordCard.vue';
 import ProfileCard from './Components/ProfileCard.vue';
@@ -15,7 +14,7 @@ defineProps({
     urls: { type: Object, required: true },
 });
 
-const { t } = useTranslations();
+const { t } = useTranslator();
 
 provideConfirm();
 </script>

@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace App\Pages\Users;
 
-use Aaix\LaravelIslandsDatagrid\Concerns\HandlesPreferences;
-use Aaix\LaravelIslandsDatagrid\Concerns\HandlesViewProfiles;
-use Aaix\LaravelIslandsDatagrid\Preferences\PreferenceStore;
-use Aaix\LaravelIslandsDatagrid\ViewProfiles\ViewProfileStore;
+use App\Models\User;
 use App\Pages\Users\Presenters\UserRowPresenter;
 use App\Pages\Users\Queries\UsersQuery;
 use App\Pages\Users\State\UsersPreferences;
 use App\Pages\Users\State\UsersViewProfiles;
 use App\Pages\Users\Writers\UserWriter;
-use App\Models\User;
+use CapeUi\Laravel\Datagrid\Concerns\HandlesPreferences;
+use CapeUi\Laravel\Datagrid\Concerns\HandlesViewProfiles;
+use CapeUi\Laravel\Datagrid\Preferences\PreferenceStore;
+use CapeUi\Laravel\Datagrid\ViewProfiles\ViewProfileStore;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

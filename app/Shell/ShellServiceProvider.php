@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Shell;
 
-use Aaix\LaravelIslandsSearch\IslandsSearch;
 use App\Shell\Http\Controllers\NotificationsController;
 use App\Shell\Http\Controllers\PreferencesController;
 use App\Shell\Http\Controllers\ShowPageController;
 use App\Shell\Http\Middleware\EnsurePanelAccess;
+use CapeUi\Laravel\Search\Search;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Inertia\ExceptionResponse;
@@ -72,7 +72,7 @@ class ShellServiceProvider extends ServiceProvider
     private function registerShellRoutes(Panel $panel): void
     {
         Route::prefix('shell')->name('shell.')->group(function () use ($panel): void {
-            IslandsSearch::route('search', $panel->searchSources)->name('search');
+            Search::route('search', $panel->searchSources)->name('search');
 
             Route::patch('preferences', PreferencesController::class)->name('preferences');
             Route::get('notifications', [NotificationsController::class, 'index'])->name('notifications.index');

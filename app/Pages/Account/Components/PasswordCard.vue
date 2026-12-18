@@ -1,9 +1,8 @@
 <script setup>
 import { useForm } from '@inertiajs/vue3';
-import { useTranslations } from '@aaix/laravel-islands/vue';
-import { Button } from '@aaix/laravel-islands/vue/helpers';
+import { Alert, Button, useTranslator } from '@cape-ui/cape-ui/vue';
 import FormField from '@shared/Components/FormField.vue';
-import { Alert, useUnsavedChanges } from '@shell';
+import { useUnsavedChanges } from '@shell';
 import SectionCard from './SectionCard.vue';
 
 const props = defineProps({
@@ -11,7 +10,7 @@ const props = defineProps({
     saved: { type: Boolean, default: false },
 });
 
-const { t } = useTranslations();
+const { t } = useTranslator();
 
 const form = useForm({ current_password: '', password: '', password_confirmation: '' });
 
@@ -29,7 +28,7 @@ function submit() {
 <template>
     <SectionCard :title="t('Password')">
         <form class="flex flex-col gap-4" @submit.prevent="submit">
-            <Alert v-if="saved && !form.isDirty" tone="success">{{ t('Password changed.') }}</Alert>
+            <Alert v-if="saved && !form.isDirty" variant="success" icon="cape:outline:check-circle">{{ t('Password changed.') }}</Alert>
 
             <div class="grid gap-4 sm:grid-cols-3">
                 <FormField
@@ -51,8 +50,8 @@ function submit() {
                 />
             </div>
 
-            <div class="flex justify-end border-t border-gray-200 pt-4 dark:border-white/10">
-                <Button type="submit" tone="cta" :loading="form.processing" :disabled="!form.isDirty">{{ t('Change password') }}</Button>
+            <div class="flex justify-end border-t border-cape-neutral-200 pt-4 dark:border-white/10">
+                <Button type="submit" variant="cta" :loading="form.processing" :disabled="!form.isDirty">{{ t('Change password') }}</Button>
             </div>
         </form>
     </SectionCard>

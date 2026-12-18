@@ -9,11 +9,11 @@
         "php": "^8.3",
         "aaix/eloquent-translatable": "^1.1",
         "aaix/laravel-ai-costs": "^1.2",
-        "aaix/laravel-archipelago": "^1.0",
         "aaix/laravel-countries": "*",
         "aaix/laravel-easy-backups": "^1.1",
         "aaix/laravel-patches": "^1.0",
         "bacon/bacon-qr-code": "^3.1",
+        "blade-ui-kit/blade-heroicons": "^2.7",
         "cape-ui/laravel-php": "^1.0",
         "http-interop/http-factory-guzzle": "^1.2",
         "inertiajs/inertia-laravel": "^3.8",
@@ -114,9 +114,7 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": [
-                "aaix/laravel-islands-filemanager"
-            ]
+            "dont-discover": []
         }
     },
     "config": {

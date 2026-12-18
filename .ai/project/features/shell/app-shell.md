@@ -17,21 +17,15 @@ built by us, so its look and behaviour are ours to change.
 
 ### The frame
 
-The sidebar runs the full height of the window on the left, white, with the app's mark and
-name at its top. The mark doubles as the collapse button: pointing at it turns it into the
-menu symbol, and a click collapses or expands the sidebar. The work area beside it is one
-lightly tinted surface. The toolbar sits at its top, above the page content only, without a
-line: the search in the middle, the notification bell and the user menu on the right. Page
-content sits in white cards, which are the brightest surfaces on the page. The page scrolls
-naturally; sidebar and toolbar stay in view, and content scrolling under the toolbar shows
-through blurred. On a narrow screen, where the sidebar is a drawer, the mark and the menu
-button sit in the toolbar.
+The frame is the UI package's own app frame in its default look. A header runs across the
+full width: the app's mark and name on the left, the search in the middle, the notification
+bell and the user menu on the right. Beneath it the sidebar sits on the left at a fixed
+width, the page content beside it. The page scrolls naturally; header and sidebar stay in
+view.
 
-The sidebar carries only Dashboard and Modules. Anything else is pinned only on request.
-It can be collapsed to an icon rail, and the choice is remembered per user, across devices.
-Its width follows the window, never the user: narrow with tighter padding on a regular
-screen, wide from a 1920 px window on. Below 1024 px it becomes a drawer opened from the
-toolbar.
+The sidebar carries only Dashboard and Modules, as text entries under one "Menu" heading.
+Anything else is pinned only on request. It cannot be collapsed. Below 1024 px it becomes a
+drawer, opened from a menu button in the header and closed again when a page is chosen.
 
 Moving between pages keeps the frame in place — only the content changes.
 
@@ -56,10 +50,10 @@ enter a panel sees an "Access denied" page with a way to sign out, and no naviga
 
 ### Search
 
-The search field in the toolbar finds pages and whatever else the panel's search sources
-offer. Results appear below the field, grouped by source, and can be walked with the arrow
-keys and opened with Enter. `Ctrl K` or `⌘K` jumps into the field from anywhere; Escape
-closes the results.
+The search field in the header finds pages and whatever else the panel's search sources
+offer. Clicking it, or pressing `Ctrl K` or `⌘K` anywhere, opens the search as a window.
+Results are grouped by source, can be walked with the arrow keys and opened with Enter;
+recent searches are remembered per person on that device. Escape closes the window.
 
 ### User menu and appearance
 
@@ -90,8 +84,8 @@ translated and so the shell can later move into a shared package unchanged.
 - A new page states the group "Administration" and the parent "Modules". Without further
   work it appears on the Modules page under Administration, shows "Modules › its title"
   above its heading, is found by the toolbar search and shows up in quick access once opened.
-- Someone collapses the sidebar on their laptop. On their next visit from another computer
-  it is still collapsed.
+- Someone opens the app on a phone. The sidebar is hidden; the menu button in the header
+  opens it as a drawer, and choosing Modules closes it again.
 - A disabled account that is still signed in opens `/admin/users`: it sees "Access denied"
   and a sign-out button, no sidebar and no search.
 - Typing "sys" into the search lists App Settings and Log Viewer, because both belong to

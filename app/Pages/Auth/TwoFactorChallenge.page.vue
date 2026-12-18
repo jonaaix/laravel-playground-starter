@@ -1,7 +1,6 @@
 <script setup>
 import { Head, useForm } from '@inertiajs/vue3';
-import { useTranslations } from '@aaix/laravel-islands/vue';
-import { Button } from '@aaix/laravel-islands/vue/helpers';
+import { Button, useTranslator } from '@cape-ui/cape-ui/vue';
 import { ref } from 'vue';
 import AuthHeading from './Components/AuthHeading.vue';
 import FormField from '@shared/Components/FormField.vue';
@@ -10,7 +9,7 @@ const props = defineProps({
     urls: { type: Object, required: true },
 });
 
-const { t } = useTranslations();
+const { t } = useTranslator();
 
 const usesRecoveryCode = ref(false);
 
@@ -60,9 +59,9 @@ function submit() {
             autofocus
         />
 
-        <Button type="submit" tone="cta" full-width :loading="form.processing">{{ t('Sign in') }}</Button>
+        <Button type="submit" variant="cta" full-width :loading="form.processing">{{ t('Sign in') }}</Button>
 
-        <Button tone="ghost" full-width @click="toggleMode">
+        <Button variant="ghost" full-width @click="toggleMode">
             {{ usesRecoveryCode ? t('Use authenticator code') : t('Use recovery code') }}
         </Button>
     </form>

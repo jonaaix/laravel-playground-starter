@@ -13,5 +13,5 @@
 
 ## Look
 
-- The helpers run on the standard theme with the soft theme's radii, set as tokens in `resources/css/app.css`.
-- Data tables keep the standard radii: every `DataTable` carries `class="radius-standard"`.
+- Cape UI runs on its default look and its default `rounded` shape.
+- Data tables keep the smaller radii: every `DataTable` carries `shape="compact"`.

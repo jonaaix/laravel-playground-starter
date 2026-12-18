@@ -3,10 +3,6 @@ import laravel from 'laravel-vite-plugin';
 import tailwindcss from "@tailwindcss/vite";
 import vue from '@vitejs/plugin-vue';
 import { fileURLToPath, URL } from 'node:url';
-import islands from './vendor/aaix/laravel-islands/vite.js';
-import islandsDatagrid from './vendor/aaix/laravel-islands-datagrid/vite.js';
-import islandsSearch from './vendor/aaix/laravel-islands-search/vite.js';
-import islandsGallery from './vendor/aaix/laravel-islands-gallery/vite.js';
 import watchBuild from './resources/js/vite/watch-build.js';
 
 export default defineConfig(() => {
@@ -18,15 +14,14 @@ export default defineConfig(() => {
             }),
             tailwindcss(),
             vue(),
-            islands({ path: 'app/Pages', theme: { output: false } }),
-            islandsDatagrid(),
-            islandsSearch(),
-            islandsGallery(),
             watchBuild({
                 stylesheets: ['resources/css/app.css'],
                 sourceDirectories: ['resources/views', 'resources/js/shell', 'app/Pages', 'app/Modules'],
             }),
         ],
+        optimizeDeps: {
+            exclude: ['@cape-ui/cape-ui'],
+        },
         build: {
             rolldownOptions: {
                 experimental: {

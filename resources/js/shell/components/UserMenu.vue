@@ -1,14 +1,12 @@
 <script setup>
 import { router } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import { Button, Menu, MenuItem, MenuSeparator, OptionStrip } from '@aaix/laravel-islands/vue/helpers';
+import { Avatar, IconButton, Menu,MenuItem, MenuSeparator, OptionStrip } from '@cape-ui/cape-ui/vue';
 import IconArrowRightOnRectangle from '../icons/IconArrowRightOnRectangle.vue';
 import IconComputerDesktop from '../icons/IconComputerDesktop.vue';
 import IconMoon from '../icons/IconMoon.vue';
 import IconSun from '../icons/IconSun.vue';
 import IconUserCircle from '../icons/IconUserCircle.vue';
-import { CHROME_BUTTON_ACTIVE } from '../support/chrome.js';
-import Avatar from './Avatar.vue';
 
 const props = defineProps({
     user: { type: Object, required: true },
@@ -40,28 +38,36 @@ function signOut(close) {
 <template>
     <Menu :width="240" align="end" :offset="8" :label="labels.userMenu">
         <template #trigger="{ toggle, open }">
-            <Button tone="ghost" shape="pill" class="hover:!bg-gray-200/70 dark:hover:!bg-white/10" :class="open ? CHROME_BUTTON_ACTIVE : ''" :aria-label="labels.userMenu" aria-haspopup="menu" :aria-expanded="open" @click="toggle">
-                <Avatar class="-mx-2.5" :initials="user.initials" />
-            </Button>
+            <IconButton
+                :label="labels.userMenu"
+                size="lg"
+                :variant="open ? 'active' : 'quiet'"
+                :tooltip="false"
+                aria-haspopup="menu"
+                :aria-expanded="open"
+                @click="toggle"
+            >
+                <Avatar :name="user.name" size="sm" />
+            </IconButton>
         </template>
 
         <template #default="{ close }">
             <div class="px-3 pb-2 pt-1.5">
-                <p class="truncate text-sm font-medium text-gray-900 dark:text-white">{{ user.name }}</p>
-                <p class="truncate text-xs text-gray-500 dark:text-gray-400">{{ user.email }}</p>
+                <p class="truncate text-sm font-medium text-cape-neutral-900 dark:text-white">{{ user.name }}</p>
+                <p class="truncate text-xs text-cape-neutral-500 dark:text-cape-neutral-400">{{ user.email }}</p>
             </div>
 
             <MenuSeparator />
 
             <MenuItem v-if="accountUrl" @click="openAccount(close)">
-                <template #icon><IconUserCircle class="h-5 w-5 text-gray-500 dark:text-gray-400" /></template>
+                <template #icon><IconUserCircle class="h-5 w-5" /></template>
                 {{ labels.account }}
             </MenuItem>
 
             <MenuSeparator v-if="accountUrl" />
 
             <div class="flex items-center justify-between gap-3 px-3 py-1.5">
-                <span class="text-sm text-gray-700 dark:text-gray-300">{{ labels.appearance }}</span>
+                <span class="text-sm text-cape-neutral-700 dark:text-cape-neutral-300">{{ labels.appearance }}</span>
                 <OptionStrip
                     variant="segmented"
                     size="sm"
@@ -75,7 +81,7 @@ function signOut(close) {
             <MenuSeparator />
 
             <MenuItem @click="signOut(close)">
-                <template #icon><IconArrowRightOnRectangle class="h-5 w-5 text-gray-500 dark:text-gray-400" /></template>
+                <template #icon><IconArrowRightOnRectangle class="h-5 w-5" /></template>
                 {{ labels.signOut }}
             </MenuItem>
         </template>

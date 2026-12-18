@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Search;
 
-use Aaix\LaravelIslandsSearch\Contracts\SearchSource;
-use Aaix\LaravelIslandsSearch\SearchHit;
 use App\Pages\Modules\Queries\ModulesCatalogQuery;
 use App\Shell\PanelRegistry;
+use CapeUi\Laravel\Search\Contracts\SearchSource;
+use CapeUi\Laravel\Search\SearchHit;
 use Illuminate\Contracts\Auth\Authenticatable;
 
 class ModulesSearchSource implements SearchSource

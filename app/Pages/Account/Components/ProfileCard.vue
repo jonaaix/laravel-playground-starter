@@ -1,9 +1,8 @@
 <script setup>
 import { useForm } from '@inertiajs/vue3';
-import { useTranslations } from '@aaix/laravel-islands/vue';
-import { Button } from '@aaix/laravel-islands/vue/helpers';
+import { Alert, Button, useTranslator } from '@cape-ui/cape-ui/vue';
 import FormField from '@shared/Components/FormField.vue';
-import { Alert, useUnsavedChanges } from '@shell';
+import { useUnsavedChanges } from '@shell';
 import SectionCard from './SectionCard.vue';
 
 const props = defineProps({
@@ -12,7 +11,7 @@ const props = defineProps({
     saved: { type: Boolean, default: false },
 });
 
-const { t } = useTranslations();
+const { t } = useTranslator();
 
 const form = useForm({ name: props.profile.name, email: props.profile.email });
 
@@ -26,15 +25,15 @@ function submit() {
 <template>
     <SectionCard :title="t('Profile')">
         <form class="flex flex-col gap-4" @submit.prevent="submit">
-            <Alert v-if="saved && !form.isDirty" tone="success">{{ t('Profile saved.') }}</Alert>
+            <Alert v-if="saved && !form.isDirty" variant="success" icon="cape:outline:check-circle">{{ t('Profile saved.') }}</Alert>
 
             <div class="grid gap-4 sm:grid-cols-2">
                 <FormField v-model="form.name" :label="t('Name')" :error="form.errors.name" autocomplete="name" required />
                 <FormField v-model="form.email" :label="t('Email')" :error="form.errors.email" type="email" autocomplete="username" required />
             </div>
 
-            <div class="flex justify-end border-t border-gray-200 pt-4 dark:border-white/10">
-                <Button type="submit" tone="cta" :loading="form.processing" :disabled="!form.isDirty">{{ t('Save') }}</Button>
+            <div class="flex justify-end border-t border-cape-neutral-200 pt-4 dark:border-white/10">
+                <Button type="submit" variant="cta" :loading="form.processing" :disabled="!form.isDirty">{{ t('Save') }}</Button>
             </div>
         </form>
     </SectionCard>

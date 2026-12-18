@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Pages\Users\State;
 
-use Aaix\LaravelIslandsDatagrid\ViewProfiles\ViewProfileSchema;
-use Aaix\LaravelIslandsDatagrid\ViewProfiles\ViewProfileStore;
 use App\Enums\DatagridSectionEnum;
 use App\Pages\Users\Queries\UsersQuery;
+use CapeUi\Laravel\Datagrid\ViewProfiles\ViewProfileSchema;
+use CapeUi\Laravel\Datagrid\ViewProfiles\ViewProfileStore;
 
 class UsersViewProfiles
 {

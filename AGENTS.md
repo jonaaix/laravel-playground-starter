@@ -82,12 +82,12 @@ Inertia pages in `app/Pages/Auth`.
 - **A panel is a description, not a second shell.** `config/shell.php` names each panel's
   address, access ability, primary colour and search sources; a page says which panel it
   belongs to. Add a panel there before building a second frame.
-- **UI helpers come from the islands packages** — `aaix/laravel-islands` for buttons,
-  fields, menus and modals, `aaix/laravel-islands-datagrid` for anything list-shaped. Read
-  the `archipelago-development` skill (it names the skill of each islands package to read)
-  and `ui-patterns` before writing markup. A hand-rolled modal, tooltip, toolbar or sort
-  menu that already exists behind a one-line import is the most common avoidable diff here.
-  Islands themselves — `<x-island>`, island routes, island controllers — are no longer used.
+- **UI comes from Cape UI** — `@cape-ui/cape-ui/vue` for buttons, fields, menus, modals,
+  cards, the frame and anything list-shaped; `cape-ui/laravel-php` for saved table views,
+  preferences and the global search. Read `node_modules/@cape-ui/cape-ui/AGENTS.md`, the
+  `cape-development` skill and `ui-patterns` before writing markup. A hand-rolled modal,
+  tooltip, toolbar or sort menu that already exists behind a one-line import is the most
+  common avoidable diff here.
 - **Start a page with `PageHeader` from `@shell`**: it draws the breadcrumb and the title
   row, so every page lines up. Navigate with Inertia's `Link` and `router`, never a plain
   anchor inside the panel.
@@ -149,7 +149,7 @@ Files that belong to a record live in a directory of their own on the storage di
 
 Everything below is installed and ready — no setup required.
 
-- **UI:** Inertia 3 + Vue 3, the Laravel Islands helpers (+ Datagrid), Tailwind CSS 4, Alpine,
+- **UI:** Inertia 3 + Vue 3, Cape UI (+ its Laravel backend), Tailwind CSS 4, Alpine,
   Chart.js, Echo + Pusher.js. Our own shell carries the panel — see Frontend above.
 - **Auth:** Laravel Fortify — sign-in, registration, password reset, two-factor.
 - **Infrastructure:** Horizon, Reverb, Scout + Meilisearch, Laravel scheduler via
@@ -195,8 +195,8 @@ buys before installing.
 
 ## Look
 
-- The helpers run on the standard theme with the soft theme's radii, set as tokens in `resources/css/app.css`.
-- Data tables keep the standard radii: every `DataTable` carries `class="radius-standard"`.
+- Cape UI runs on its default look and its default `rounded` shape.
+- Data tables keep the smaller radii: every `DataTable` carries `shape="compact"`.
 
 === foundation rules ===
 
@@ -295,16 +295,6 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 # Deployment
 
 - Laravel can be deployed using [Laravel Cloud](https://cloud.laravel.com/), which is the fastest way to deploy and scale production Laravel applications.
-
-=== tests rules ===
-
-# Test Enforcement
-
-- Add or update tests for behavior and logic changes when a test provides meaningful regression coverage.
-- Pure copy, styling, and layout-only changes do not require new or updated tests.
-- When test coverage applies, run the affected tests and ensure they pass.
-- Test the changed behavior and its important failure modes, but do not add tests beyond them.
-- Read the `testing-best-practices` skill before writing tests.
 
 === inertia-laravel/core rules ===
 

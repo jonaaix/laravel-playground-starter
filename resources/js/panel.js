@@ -29,7 +29,7 @@ createInertiaApp({
         installShell(app, {
             labels: shellLabels(t),
             locale: shared.locale,
-            translations: shared.translations,
+            t,
         });
 
         app.mount(el);

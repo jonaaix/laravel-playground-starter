@@ -1,14 +1,8 @@
 export function shellLabels(t) {
     return {
         skipToContent: t('Skip to content'),
-        toggleSidebar: t('Toggle sidebar'),
-        closeSidebar: t('Close sidebar'),
+        menu: t('Menu'),
         navigation: t('Main navigation'),
-        breadcrumbs: t('Breadcrumbs'),
-        search: t('Search'),
-        searchLoading: t('Searching'),
-        searchEmpty: t('No results'),
-        searchFailed: t('Search failed'),
         retry: t('Try again'),
         notifications: t('Notifications'),
         notificationsUnread: t(':count unread'),

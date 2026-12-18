@@ -25,7 +25,7 @@
         @vite(['resources/css/app.css', 'resources/js/panel.js'])
         @inertiaHead
     </head>
-    <body class="bg-surface-muted font-sans text-gray-900 antialiased dark:text-gray-100">
+    <body class="bg-white font-sans text-cape-neutral-900 antialiased dark:bg-cape-neutral-950 dark:text-cape-neutral-100">
         @inertia
     </body>
 </html>

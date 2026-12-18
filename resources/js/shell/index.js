@@ -1,10 +1,9 @@
-// The helpers read their translations from this key, and the package does not export it.
-import { ISLAND_KEY } from '../../../vendor/aaix/laravel-islands/resources/js/vue/context.js';
-import { resolveTheme, THEME_KEY } from '@aaix/laravel-islands/vue/helpers';
+import { cape, createHttpClient } from '@cape-ui/cape-ui/vue';
 import { router } from '@inertiajs/vue3';
 import AppShell from './layouts/AppShell.vue';
 import AuthShell from './layouts/AuthShell.vue';
 import { SHELL_LABELS_KEY, SHELL_LOCALE_KEY } from './context.js';
+import { csrfToken } from './support/http.js';
 
 const GUEST_PAGES = /(^|\/)Auth\//;
 
@@ -23,13 +22,19 @@ function keepCsrfTokenCurrent() {
     });
 }
 
-export function installShell(app, { labels, locale, translations = {}, theme = undefined }) {
+export function installShell(app, { labels, locale, t, theme = undefined }) {
     keepCsrfTokenCurrent();
 
     app.provide(SHELL_LABELS_KEY, labels);
     app.provide(SHELL_LOCALE_KEY, locale);
-    app.provide(THEME_KEY, resolveTheme(theme));
-    app.provide(ISLAND_KEY, { props: {}, _island: { translations, subscriptions: {}, locale } });
+
+    app.use(cape, {
+        theme,
+        t,
+        locale,
+        http: createHttpClient({ headers: () => ({ 'X-CSRF-TOKEN': csrfToken() }) }),
+        navigate: (url) => router.visit(url),
+    });
 }
 
 export { createTranslator } from './support/translator.js';
@@ -40,6 +45,4 @@ export { useUnsavedChanges } from './composables/useUnsavedChanges.js';
 export { default as AppShell } from './layouts/AppShell.vue';
 export { default as AuthShell } from './layouts/AuthShell.vue';
 export { default as PageHeader } from './components/PageHeader.vue';
-export { default as Alert } from './components/Alert.vue';
-export { default as Avatar } from './components/Avatar.vue';
 export { default as MarkupIcon } from './components/MarkupIcon.vue';

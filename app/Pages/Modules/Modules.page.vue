@@ -1,8 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { useTranslations, useViewWidth } from '@aaix/laravel-islands/vue';
-import { Badge, Button } from '@aaix/laravel-islands/vue/helpers';
-import { SearchInput } from '@aaix/laravel-islands-datagrid/vue';
+import { Badge, Button, Card, SearchInput, useTranslator, useViewWidth } from '@cape-ui/cape-ui/vue';
 import IconSquares2x2 from '@shared/Icons/IconSquares2x2.vue';
 import { PageHeader } from '@shell';
 import ModuleGroupCard from './Components/ModuleGroupCard.vue';
@@ -11,7 +9,7 @@ const props = defineProps({
     groups: { type: Array, required: true },
     initial: { type: Object, required: true },
 });
-const { t } = useTranslations();
+const { t } = useTranslator();
 
 const CATALOG_WIDTH = 1120;
 
@@ -48,10 +46,10 @@ function setQuery(value) {
 </script>
 
 <template>
-    <div ref="root" class="island-view modules mx-auto w-full space-y-4" :style="rootStyle">
+    <div ref="root" class="cape-view modules mx-auto w-full space-y-4" :style="rootStyle">
         <PageHeader :title="t('Modules')">
             <template #leading>
-                <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400">
+                <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-cape-primary-50 text-cape-primary-600 dark:bg-cape-primary-500/10 dark:text-cape-primary-400">
                     <IconSquares2x2 class="h-5 w-5" />
                 </span>
             </template>
@@ -73,12 +71,11 @@ function setQuery(value) {
             <ModuleGroupCard v-for="group in visibleGroups" :key="group.key" :group="group" />
         </div>
 
-        <div
-            v-else
-            class="space-y-3 rounded-il-card bg-surface p-8 text-center ring-1 ring-gray-200 dark:ring-white/10"
-        >
-            <p class="text-sm text-gray-500 dark:text-gray-400">{{ t('No modules match your search') }}</p>
-            <Button tone="secondary" @click="setQuery('')">{{ t('Clear search') }}</Button>
-        </div>
+        <Card v-else :interactive="false">
+            <div class="space-y-3 py-6 text-center">
+                <p class="text-sm text-cape-neutral-500 dark:text-cape-neutral-400">{{ t('No modules match your search') }}</p>
+                <Button variant="secondary" @click="setQuery('')">{{ t('Clear search') }}</Button>
+            </div>
+        </Card>
     </div>
 </template>
