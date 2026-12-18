@@ -8,8 +8,6 @@ const SPARKS = 70;
 
 const id = useId();
 
-const shifted = (shade, degrees) => `oklch(from var(--color-primary-${shade}) l c calc(h + ${degrees}))`;
-
 function seeded(seed) {
     return () => {
         seed = (seed + 0x6d2b79f5) | 0;
@@ -31,8 +29,8 @@ function tintAt(x, y) {
     const position = (x / WIDTH + 1 - y / HEIGHT) / 2;
 
     return position < 0.5
-        ? `color-mix(in oklch, var(--color-primary-300) ${Math.round((1 - position * 2) * 100)}%, ${shifted(300, -60)})`
-        : `color-mix(in oklch, ${shifted(300, -60)} ${Math.round((2 - position * 2) * 100)}%, ${shifted(300, 60)})`;
+        ? `color-mix(in oklch, var(--artwork-spark-from) ${Math.round((1 - position * 2) * 100)}%, var(--artwork-spark-middle))`
+        : `color-mix(in oklch, var(--artwork-spark-middle) ${Math.round((2 - position * 2) * 100)}%, var(--artwork-spark-to))`;
 }
 
 const random = seeded(9);
@@ -63,16 +61,16 @@ const sparks = candidates
 </script>
 
 <template>
-    <div class="absolute inset-0 overflow-hidden bg-cape-neutral-950" aria-hidden="true">
-        <div class="absolute -bottom-32 -left-24 h-[28rem] w-[28rem] rounded-full opacity-50 blur-[110px]" style="background: var(--color-primary-600)"></div>
-        <div class="absolute -top-32 -right-24 h-[26rem] w-[26rem] rounded-full opacity-45 blur-[110px]" :style="{ background: shifted(600, 60) }"></div>
+    <div class="auth-artwork absolute inset-0 overflow-hidden bg-white dark:bg-cape-neutral-950" aria-hidden="true">
+        <div class="auth-artwork__glow absolute -bottom-32 -left-24 h-[28rem] w-[28rem] rounded-full blur-[110px]" style="background: var(--artwork-glow-from)"></div>
+        <div class="auth-artwork__glow absolute -top-32 -right-24 h-[26rem] w-[26rem] rounded-full blur-[110px]" style="background: var(--artwork-glow-to)"></div>
 
         <svg class="absolute inset-0 h-full w-full" :viewBox="`0 0 ${WIDTH} ${HEIGHT}`" preserveAspectRatio="xMidYMid slice">
             <defs>
                 <linearGradient :id="`${id}-tint`" gradientUnits="userSpaceOnUse" x1="0" :y1="HEIGHT" :x2="WIDTH" y2="0">
-                    <stop offset="0" style="stop-color: var(--color-primary-400)" />
-                    <stop offset="0.5" :style="{ stopColor: shifted(400, -60) }" />
-                    <stop offset="1" :style="{ stopColor: shifted(400, 60) }" />
+                    <stop offset="0" style="stop-color: var(--artwork-dot-from)" />
+                    <stop offset="0.5" style="stop-color: var(--artwork-dot-middle)" />
+                    <stop offset="1" style="stop-color: var(--artwork-dot-to)" />
                 </linearGradient>
                 <filter :id="`${id}-glow`" x="-10%" y="-10%" width="120%" height="120%">
                     <feGaussianBlur stdDeviation="1.6" result="blur" />
@@ -98,6 +96,34 @@ const sparks = candidates
 </template>
 
 <style scoped>
+.auth-artwork {
+    --artwork-glow-from: var(--color-primary-300);
+    --artwork-glow-to: oklch(from var(--color-primary-300) l c calc(h + 60));
+    --artwork-glow-opacity: 0.35;
+    --artwork-dot-from: var(--color-primary-600);
+    --artwork-dot-middle: oklch(from var(--color-primary-600) l c calc(h - 60));
+    --artwork-dot-to: oklch(from var(--color-primary-600) l c calc(h + 60));
+    --artwork-spark-from: var(--color-primary-500);
+    --artwork-spark-middle: oklch(from var(--color-primary-500) l c calc(h - 60));
+    --artwork-spark-to: oklch(from var(--color-primary-500) l c calc(h + 60));
+}
+
+:global(.dark .auth-artwork) {
+    --artwork-glow-from: var(--color-primary-600);
+    --artwork-glow-to: oklch(from var(--color-primary-600) l c calc(h + 60));
+    --artwork-glow-opacity: 0.48;
+    --artwork-dot-from: var(--color-primary-400);
+    --artwork-dot-middle: oklch(from var(--color-primary-400) l c calc(h - 60));
+    --artwork-dot-to: oklch(from var(--color-primary-400) l c calc(h + 60));
+    --artwork-spark-from: var(--color-primary-300);
+    --artwork-spark-middle: oklch(from var(--color-primary-300) l c calc(h - 60));
+    --artwork-spark-to: oklch(from var(--color-primary-300) l c calc(h + 60));
+}
+
+.auth-artwork__glow {
+    opacity: var(--artwork-glow-opacity);
+}
+
 @keyframes auth-artwork-spark {
     0%,
     70%,

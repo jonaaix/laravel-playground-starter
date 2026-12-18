@@ -33,7 +33,8 @@ All milestones are built and checked in the browser (light, dark, 402 px). The U
   `.ai/project/artifacts/2026-12-19_auth-artwork-*.html`, chosen by Jonas, without its
   connections); random squares light up and fade on their own; with reduced motion they stay still.
   Colours derive from the primary (primary, -60° and +60° hue shifts), so it follows a panel's
-  primary. The hexagon pattern was rejected as cheap.
+  primary. Light mode draws it on white with darker dots, dark mode on near-black. The hexagon
+  pattern was rejected as cheap.
 
 ## Open
 
