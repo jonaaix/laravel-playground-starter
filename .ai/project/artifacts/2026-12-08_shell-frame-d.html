@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D – White frame, grey canvas</title>
+<style>:root{--chrome:#f6f7f9;--bar:#fff;--bar-line:1px solid #e5e7eb;--side:#fff;--side-line:1px solid #e5e7eb;--search:#f3f4f6;--search-line:0;--search-radius:8px;--on:#f3f4f6;--on-shadow:none;--main:transparent;--main-top:0;--main-left:0;--main-radius:0;--main-margin:0;--main-shadow:none;--card:0 1px 2px rgba(17,24,39,.06);--card-head:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:#111827;background:var(--chrome);min-height:100vh}
+svg{width:20px;height:20px;display:block}
+.bar{height:56px;display:flex;align-items:center;gap:12px;padding:0 12px;background:var(--bar);border-bottom:var(--bar-line)}
+.brand{width:152px;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;color:#4b5563}
+.logo{width:28px;height:28px;border-radius:8px;background:#2563eb}
+.name{font-weight:600}
+.mid{flex:1;display:flex;justify-content:center}
+.search{width:100%;max-width:300px;height:36px;border-radius:var(--search-radius);background:var(--search);border:var(--search-line);display:flex;align-items:center;gap:8px;padding:0 12px;color:#6b7280}
+.search svg{width:16px;height:16px}
+.right{display:flex;align-items:center;gap:16px;flex-shrink:0}
+.user{display:flex;align-items:center;gap:8px;font-weight:500;color:#374151}
+.avatar{width:28px;height:28px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-size:11px;font-weight:600;display:grid;place-items:center}
+.body{display:flex;min-height:calc(100vh - 56px)}
+.side{width:164px;flex-shrink:0;padding:8px;background:var(--side);border-right:var(--side-line)}
+.nav{height:36px;display:flex;align-items:center;gap:10px;padding:0 10px;border-radius:8px;color:#4b5563;font-weight:500;margin-bottom:2px}
+.nav.on{background:var(--on);color:#111827;box-shadow:var(--on-shadow)}
+.main{flex:1;background:var(--main);padding:24px;border-top:var(--main-top);border-left:var(--main-left);border-radius:var(--main-radius);margin:var(--main-margin);box-shadow:var(--main-shadow)}
+h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin-bottom:24px}
+.card{width:300px;background:#fff;border-radius:12px;box-shadow:var(--card)}
+.card h2{font-size:15px;font-weight:600;padding:12px 16px;border-bottom:var(--card-head)}
+.row{height:36px;display:flex;align-items:center;gap:10px;padding:0 16px;color:#374151}
+.row svg{width:16px;height:16px;color:#9ca3af}
+.row span{flex:1}
+.row small{font-size:12px;color:#6b7280}
+.rows{padding:6px 0}
+</style>
+</head>
+<body>
+<header class="bar">
+    <div class="brand"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></span><span class="logo"></span><span class="name">Playground</span></div>
+    <div class="mid"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>Search</div></div>
+    <div class="right"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg></span><span class="user"><span class="avatar">C</span>Claude</span></div>
+</header>
+<div class="body">
+    <nav class="side">
+        <div class="nav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>Dashboard</div>
+        <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6Z"/><path d="M3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25Z"/><path d="M13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6Z"/><path d="M13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>Modules</div>
+    </nav>
+    <main class="main">
+        <h1>Welcome back, Claude</h1>
+        <section class="card">
+            <h2>Quick access</h2>
+            <div class="rows">
+                <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6Z"/><path d="M3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25Z"/><path d="M13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6Z"/><path d="M13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg><span>Users</span><small>Administration</small></div>
+                <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6Z"/><path d="M3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25Z"/><path d="M13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6Z"/><path d="M13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg><span>App Settings</span><small>Administration</small></div>
+                <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6Z"/><path d="M3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25Z"/><path d="M13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6Z"/><path d="M13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg><span>Log Viewer</span><small>Tools</small></div>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

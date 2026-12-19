@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auth artwork – A: Chip</title>
+<style>
+    :root { --p300: #93c5fd; --p400: #60a5fa; --p500: #3b82f6; --p600: #2563eb; --p900: #1e3a8a; }
+    .tones { --plus: oklch(from var(--p400) l c calc(h + 60)); --minus: oklch(from var(--p400) l c calc(h - 60)); --plus6: oklch(from var(--p600) l c calc(h + 60)); }
+    html, body { margin: 0; height: 100%; background: #000; }
+    body { display: grid; place-items: center; }
+    .panel { position: relative; width: 520px; height: 620px; border-radius: 28px; overflow: hidden; background: #09090b; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 25px 50px -12px rgba(0,0,0,.6); }
+    .glow { position: absolute; border-radius: 9999px; filter: blur(110px); }
+    .fade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,.75), transparent 45%); }
+    svg { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div class="panel tones">
+    <div class="glow" style="left:-100px;bottom:-120px;width:420px;height:420px;background:var(--p600);opacity:.5"></div>
+    <div class="glow" style="right:-100px;top:-120px;width:400px;height:400px;background:var(--plus6);opacity:.45"></div>
+    <svg id="art" width="520" height="620" viewBox="0 0 520 620"></svg>
+    <div class="fade"></div>
+</div>
+<script>
+const W = 520, H = 620, cx = 260, cy = 300, half = 70;
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const r = rng(11);
+const defs = `<defs>
+  <linearGradient id="tint" gradientUnits="userSpaceOnUse" x1="0" y1="${H}" x2="${W}" y2="0"><stop offset="0" style="stop-color:var(--p400)"/><stop offset=".5" style="stop-color:var(--minus)"/><stop offset="1" style="stop-color:var(--plus)"/></linearGradient>
+  <radialGradient id="die"><stop offset="0" style="stop-color:var(--p300);stop-opacity:.9"/><stop offset=".55" style="stop-color:var(--p600);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--p900);stop-opacity:0"/></radialGradient>
+  <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>`;
+const tinted = (id, content, opacity = 1) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="black"/>${content}</mask><g filter="url(#glow)" opacity="${opacity}"><rect width="${W}" height="${H}" fill="url(#tint)" mask="url(#${id})"/></g>`;
+
+const paths = [];
+function side(rotation) {
+    let out = '';
+    for (let i = 0; i < 8; i++) {
+        const x = -56 + i * 16, y = -half;
+        let px = x, py = y - 10;
+        let d = `M${x} ${y} L${px} ${py}`;
+        py -= 16 + r() * 50; d += ` L${px} ${py}`;
+        const dir = i < 4 ? -1 : 1;
+        const diag = r() < 0.2 ? 0 : 12 + r() * 46;
+        px += dir * diag; py -= diag; d += ` L${px} ${py}`;
+        py -= 30 + r() * 240; d += ` L${px} ${py}`;
+        if (r() < 0.35) { const k = 10 + r() * 30; px += dir * k; py -= k; d += ` L${px} ${py}`; py -= 300; d += ` L${px} ${py}`; }
+        out += `<path d="${d}" fill="none" stroke="white" stroke-width="1.3" stroke-linejoin="round"/>`;
+        if (py > -330 && r() < 0.7) { out += `<circle cx="${px}" cy="${py}" r="3.4" fill="black" stroke="white" stroke-width="1.3"/>`; }
+        paths.push({ d, rotation });
+    }
+    return `<g transform="translate(${cx} ${cy}) rotate(${rotation})">${out}</g>`;
+}
+const traces = [0, 90, 180, 270].map(side).join('');
+
+let background = '';
+for (let i = 0; i < 28; i++) {
+    let x = Math.round(r() * W / 16) * 16, y = Math.round(r() * H / 16) * 16;
+    if (Math.abs(x - cx) < 120 && Math.abs(y - cy) < 120) { continue; }
+    let d = `M${x} ${y}`;
+    for (let s = 0; s < 3; s++) {
+        const angle = Math.floor(r() * 8) * 45 * Math.PI / 180, len = 20 + r() * 70;
+        x += Math.round(Math.cos(angle) * len); y += Math.round(Math.sin(angle) * len); d += ` L${x} ${y}`;
+    }
+    background += `<path d="${d}" fill="none" stroke="white" stroke-width="1" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="2.4" fill="white"/>`;
+}
+
+const pulses = paths.filter(() => r() < 0.3).map(({ d, rotation }) => `<g transform="translate(${cx} ${cy}) rotate(${rotation})"><path d="${d}" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="18 900" stroke-dashoffset="${-(30 + r() * 200)}"/></g>`).join('');
+
+let dieGrid = '';
+for (let k = -36; k <= 36; k += 12) { dieGrid += `<path d="M${cx - 36} ${cy + k} H${cx + 36} M${cx + k} ${cy - 36} V${cy + 36}" stroke="white" stroke-width=".6"/>`; }
+
+document.getElementById('art').innerHTML = defs
+    + tinted('m-bg', background, .28)
+    + tinted('m-traces', traces, .85)
+    + tinted('m-pulses', pulses, 1)
+    + `<rect x="${cx - half}" y="${cy - half}" width="${half * 2}" height="${half * 2}" rx="18" fill="#0b1020" stroke="url(#tint)" stroke-width="1.5"/>`
+    + `<rect x="${cx - 52}" y="${cy - 52}" width="104" height="104" rx="12" fill="url(#die)" filter="url(#soft)"/>`
+    + `<rect x="${cx - 44}" y="${cy - 44}" width="88" height="88" rx="10" fill="none" stroke="url(#tint)" stroke-opacity=".6"/>`
+    + tinted('m-die', dieGrid, .5);
+</script>
+</body>
+</html>

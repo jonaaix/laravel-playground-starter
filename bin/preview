@@ -1,0 +1,40 @@
+#!/usr/bin/env sh
+set -eu
+
+cd "$(dirname "$0")/.."
+
+PORT="${PREVIEW_PORT:-8123}"
+URL="http://127.0.0.1:$PORT"
+COPY="$PWD/storage/app/private/preview.sqlite"
+
+if curl -s -o /dev/null --max-time 2 "$URL/admin/login"; then
+    echo "Preview is already running: $URL/admin"
+    exit 0
+fi
+
+if [ ! -f "$COPY" ]; then
+    mkdir -p "$(dirname "$COPY")"
+
+    if [ -f database/database.sqlite ]; then
+        cp database/database.sqlite "$COPY"
+    else
+        touch "$COPY"
+    fi
+fi
+
+export DB_CONNECTION=sqlite
+export DB_DATABASE="$COPY"
+export CACHE_STORE=file
+export SESSION_DRIVER=database
+export QUEUE_CONNECTION=sync
+export APP_URL="$URL"
+
+php artisan migrate --force --no-interaction
+php artisan tinker --execute="App\Models\User::firstOrCreate(['email' => 'claude@example.com'], ['name' => 'Claude', 'password' => 'claude-preview-1']);" > /dev/null
+
+echo ""
+echo "Preview: $URL/admin"
+echo "Sign in: claude@example.com / claude-preview-1"
+echo ""
+
+exec php artisan serve --host=127.0.0.1 --port="$PORT"

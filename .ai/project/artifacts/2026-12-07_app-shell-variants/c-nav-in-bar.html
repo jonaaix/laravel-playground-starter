@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>body{font-family:Inter,ui-sans-serif,system-ui,sans-serif}</style></head>
+<body class="h-screen overflow-hidden bg-zinc-50">
+        <div class="flex h-full flex-col">
+            <header class="flex h-14 shrink-0 items-center gap-6 border-b border-zinc-200 bg-white px-5">
+                <div class="flex items-center gap-2.5"><div class="size-7 rounded-lg bg-blue-600"></div><span class="text-sm font-semibold text-zinc-900">Playground</span></div>
+                <nav class="flex h-full items-stretch gap-1 text-sm">
+                    <a class="flex items-center gap-2 border-b-2 border-blue-600 px-2.5 font-medium text-zinc-900"><svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>Dashboard</a>
+                    <a class="flex items-center gap-2 border-b-2 border-transparent px-2.5 text-zinc-500"><svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>Modules</a>
+                </nav>
+                <div class="flex flex-1 justify-end"><div class="flex h-9 w-full max-w-md items-center gap-2 px-3 text-sm rounded-lg bg-zinc-100 text-zinc-500"><svg class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg><span>Search</span><kbd class="ml-auto rounded border px-1.5 font-sans text-[11px] border-zinc-300 text-zinc-400">Ctrl K</kbd></div></div>
+                <div class="flex items-center gap-1.5 text-zinc-500">
+        <button class="relative grid size-9 place-items-center rounded-lg hover:bg-zinc-100"><svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg><span class="absolute right-1.5 top-1.5 grid size-4 place-items-center rounded-full bg-red-500 text-[10px] font-semibold text-white">3</span></button>
+        <button class="flex h-9 items-center gap-1.5 rounded-lg pl-1 pr-2 hover:bg-zinc-100"><span class="grid size-7 place-items-center rounded-full bg-blue-600 text-[11px] font-semibold text-white">JG</span><svg class="size-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg></button>
+    </div>
+            </header>
+            <main class="mx-auto w-full max-w-5xl flex-1 overflow-hidden"><div class="p-5">
+        <div class="mb-1 text-xs text-zinc-400">Modules / Users</div>
+        <div class="mb-4 flex items-center justify-between">
+            <h1 class="text-xl font-semibold tracking-tight text-zinc-900">Users</h1>
+            <button class="h-9 rounded-lg bg-blue-600 px-3 text-sm font-medium text-white">New user</button>
+        </div>
+        <div class="overflow-hidden rounded-xl bg-white ring-1 ring-zinc-200">
+            <table class="w-full text-left text-sm">
+                <thead class="text-xs text-zinc-500"><tr class="border-b border-zinc-200"><th class="px-4 py-2.5 font-medium">Name</th><th class="px-4 py-2.5 font-medium">Role</th><th class="px-4 py-2.5 font-medium">Last seen</th></tr></thead>
+                <tbody class="divide-y divide-zinc-100"><tr><td class="px-4 py-2.5 font-medium text-zinc-900">Jonas Gnioui</td><td class="px-4 py-2.5 text-zinc-600">Administrator</td><td class="px-4 py-2.5 tabular-nums text-zinc-500">2 min ago</td></tr><tr><td class="px-4 py-2.5 font-medium text-zinc-900">Mara Lindqvist</td><td class="px-4 py-2.5 text-zinc-600">Editor</td><td class="px-4 py-2.5 tabular-nums text-zinc-500">1 h ago</td></tr><tr><td class="px-4 py-2.5 font-medium text-zinc-900">Deniz Aksoy</td><td class="px-4 py-2.5 text-zinc-600">Editor</td><td class="px-4 py-2.5 tabular-nums text-zinc-500">Yesterday</td></tr><tr><td class="px-4 py-2.5 font-medium text-zinc-900">Claude</td><td class="px-4 py-2.5 text-zinc-600">Administrator</td><td class="px-4 py-2.5 tabular-nums text-zinc-500">3 days ago</td></tr><tr><td class="px-4 py-2.5 font-medium text-zinc-900">Ines Paulsen</td><td class="px-4 py-2.5 text-zinc-600">Viewer</td><td class="px-4 py-2.5 tabular-nums text-zinc-500">2 weeks ago</td></tr></tbody>
+            </table>
+        </div>
+    </div></main>
+        </div></body></html>

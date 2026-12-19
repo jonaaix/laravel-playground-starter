@@ -18,12 +18,12 @@ it('counts the visit and forwards to the tool', function () {
 
 it('redirects guests to the sign-in page', function () {
     $this->get(route('module-links.open', ['moduleRef' => 'log-viewer.index']))
-        ->assertRedirect(route('filament.admin.auth.login'));
+        ->assertRedirect(route('login'));
 });
 
 it('returns 404 for a link that is not registered', function () {
     $this->actingAs(User::factory()->create())
-        ->get(route('module-links.open', ['moduleRef' => 'filament.admin.pages.users']))
+        ->get(route('module-links.open', ['moduleRef' => 'admin.users']))
         ->assertNotFound();
 });
 

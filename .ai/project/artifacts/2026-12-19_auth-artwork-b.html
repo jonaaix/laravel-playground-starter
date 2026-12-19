@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auth artwork – B: Neural network</title>
+<style>
+    :root { --p300: #93c5fd; --p400: #60a5fa; --p500: #3b82f6; --p600: #2563eb; }
+    .tones { --plus: oklch(from var(--p400) l c calc(h + 60)); --minus: oklch(from var(--p400) l c calc(h - 60)); --plus6: oklch(from var(--p600) l c calc(h + 60)); }
+    html, body { margin: 0; height: 100%; background: #000; }
+    body { display: grid; place-items: center; }
+    .panel { position: relative; width: 520px; height: 620px; border-radius: 28px; overflow: hidden; background: #09090b; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 25px 50px -12px rgba(0,0,0,.6); }
+    .glow { position: absolute; border-radius: 9999px; filter: blur(110px); }
+    .fade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,.7), transparent 40%); }
+    svg { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div class="panel tones">
+    <div class="glow" style="left:-100px;bottom:-120px;width:420px;height:420px;background:var(--p600);opacity:.5"></div>
+    <div class="glow" style="right:-100px;top:-120px;width:400px;height:400px;background:var(--plus6);opacity:.45"></div>
+    <svg id="art" width="520" height="620" viewBox="0 0 520 620"></svg>
+    <div class="fade"></div>
+</div>
+<script>
+const W = 520, H = 620;
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const r = rng(5);
+const defs = `<defs>
+  <linearGradient id="tint" gradientUnits="userSpaceOnUse" x1="0" y1="${H}" x2="${W}" y2="0"><stop offset="0" style="stop-color:var(--p400)"/><stop offset=".5" style="stop-color:var(--minus)"/><stop offset="1" style="stop-color:var(--plus)"/></linearGradient>
+  <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>`;
+const tinted = (id, content, opacity = 1) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="black"/>${content}</mask><g filter="url(#glow)" opacity="${opacity}"><rect width="${W}" height="${H}" fill="url(#tint)" mask="url(#${id})"/></g>`;
+
+const counts = [5, 8, 11, 8, 5], xs = [64, 162, 260, 358, 456];
+const layers = counts.map((n, l) => Array.from({ length: n }, (_, i) => ({ x: xs[l], y: 310 + (i - (n - 1) / 2) * 46 })));
+
+let weights = '';
+for (let l = 0; l < layers.length - 1; l++) {
+    for (const a of layers[l]) {
+        for (const b of layers[l + 1]) {
+            weights += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="white" stroke-width=".8" stroke-opacity="${(0.08 + r() * 0.3).toFixed(2)}"/>`;
+        }
+    }
+}
+
+const active = new Set();
+let paths = '';
+for (let p = 0; p < 3; p++) {
+    let previous = null;
+    layers.forEach((layer, l) => {
+        const node = layer[Math.floor(r() * layer.length)];
+        active.add(`${l}-${layer.indexOf(node)}`);
+        if (previous) { paths += `<line x1="${previous.x}" y1="${previous.y}" x2="${node.x}" y2="${node.y}" stroke="white" stroke-width="${p === 0 ? 2.2 : 1.5}" stroke-linecap="round"/>`; }
+        previous = node;
+    });
+}
+
+let rings = '', cores = '';
+layers.forEach((layer, l) => layer.forEach((node, i) => {
+    const on = active.has(`${l}-${i}`);
+    rings += `<circle cx="${node.x}" cy="${node.y}" r="${on ? 8 : 6}" fill="black" stroke="white" stroke-width="${on ? 1.6 : 1.1}"/>`;
+    if (on) { cores += `<circle cx="${node.x}" cy="${node.y}" r="4" fill="white"/>`; }
+}));
+
+document.getElementById('art').innerHTML = defs
+    + tinted('m-weights', weights, .7)
+    + tinted('m-paths', paths, 1)
+    + tinted('m-rings', rings + cores, 1);
+</script>
+</body>
+</html>

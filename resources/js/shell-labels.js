@@ -1,0 +1,25 @@
+export function shellLabels(t) {
+    return {
+        skipToContent: t('Skip to content'),
+        menu: t('Menu'),
+        navigation: t('Main navigation'),
+        retry: t('Try again'),
+        notifications: t('Notifications'),
+        notificationsUnread: t(':count unread'),
+        notificationsEmpty: t('No notifications'),
+        notificationsFailed: t('Could not load notifications'),
+        markAllAsRead: t('Mark all as read'),
+        userMenu: t('Account menu'),
+        account: t('Account'),
+        appearance: t('Appearance'),
+        appearanceSystem: t('System'),
+        appearanceLight: t('Light'),
+        appearanceDark: t('Dark'),
+        signOut: t('Sign out'),
+        dismiss: t('Dismiss'),
+        unsavedTitle: t('Discard changes?'),
+        unsavedMessage: t('Your changes have not been saved.'),
+        unsavedDiscard: t('Discard'),
+        unsavedKeep: t('Keep editing'),
+    };
+}

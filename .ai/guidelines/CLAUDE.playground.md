@@ -7,7 +7,7 @@ TALL Architect guidelines below — this file only adds what is specific to this
 ## Workspace model
 
 **The Laravel app IS the playground.** It is meant to grow continuously — new routes,
-models, migrations, islands and services are the default, not the exception. Do not invent
+models, migrations, pages and services are the default, not the exception. Do not invent
 reasons to keep new work out of it.
 
 Three places code can live:
@@ -32,8 +32,8 @@ A module owns the backend half of a feature: its tables, models, services and jo
 - **Folder:** `Models/`, `Services/`, `Jobs/`, `routes.php`, `resources/views/`.
 - **Routes:** the module's own `routes.php`, mounted by the provider under the kebab-cased
   module name with a matching route-name prefix and the `web` middleware — `Gads` serves
-  `/gads/…` as `gads.…`. Only for routes outside the panel — the pages that host the
-  module's islands are Filament pages (see Frontend).
+  `/gads/…` as `gads.…`. Only for routes outside the panel — the module's panel pages are
+  shell pages (see Frontend).
 - **Migrations:** stay in `database/migrations/`; filename and table carry the module prefix.
 - **Translations:** `lang/<locale>/<module>.php` → `__('gads.dashboard.title')`. The root
   lang directory is loaded by Laravel itself; nothing to wire.
@@ -42,9 +42,9 @@ A module owns the backend half of a feature: its tables, models, services and jo
 - **No per-module `composer.json` or ServiceProvider.** `App\Providers\ModulesServiceProvider`
   scans `app/Modules/*` and wires routes and views. Both files are optional — a module with
   neither is still a valid module.
-- **The module's UI lives in `app/Islands/`, not inside the module folder.** Islands are
-  discovered from that one configured root. Name them after the module so the pair is
-  obvious, and keep the island thin: it reads and writes through the module's services.
+- **Panel pages live in the module's `Pages/` folder**, one sub-folder per page, exactly
+  like `app/Pages/` — the shell discovers both. Keep the page thin: it reads and writes
+  through the module's services.
 
 ## Live environment
 
@@ -59,55 +59,64 @@ about extending the app — it is a reason to protect the user's data.
 
 ## Frontend
 
-**Islands are the primary frontend.** A feature view is an island — `aaix/laravel-islands`
-for the view itself, `aaix/laravel-islands-datagrid` for anything list-shaped. Both ship a
-full set of helper components, composables and hosts; read the `archipelago-development`
-skill (it names the skill of each islands package to read) and `ui-patterns` before
-writing markup. A
-hand-rolled modal, tooltip, toolbar or sort menu that already exists behind a one-line
-import is the most common avoidable diff here.
+**The app shell is ours, served through Inertia.** `App\Shell` (PHP) and
+`resources/js/shell` (Vue) draw the frame — toolbar with search, notifications and user
+menu, sidebar, breadcrumbs, error pages — and know nothing about a feature. Sign-in,
+registration, password reset and two-factor run on Laravel Fortify; their screens are
+Inertia pages in `app/Pages/Auth`.
 
+- **Every app view is a shell page.** One folder per page under `app/Pages/<Name>/` (or a
+  module's `Pages/<Name>/`): `<Name>Page.php` extends `App\Shell\Page` and declares title,
+  icon, and its props; `<Name>.page.vue` is the Inertia page; `routes.php` holds the page's
+  own endpoints, mounted under the page's address and route name. Queries, writers,
+  presenters and components sit beside them. CRUD too.
+- **The page class is the registry entry.** Address, route name, sidebar, breadcrumbs,
+  module catalog, quick access and search all read it. `group()` lists the page in the
+  `Modules` catalog, `parent()` builds its breadcrumb, `ability()` guards it,
+  `navigationSort()` pins it to the sidebar. The sidebar carries only Dashboard and Modules;
+  pin anything else only when the user asks. A tool outside the panel (Log Viewer, Horizon)
+  is listed through `App\Navigation\ModuleLinks`, with the gate ability that guards it.
+- **A panel is a description, not a second shell.** `config/shell.php` names each panel's
+  address, access ability, primary colour and search sources; a page says which panel it
+  belongs to. Add a panel there before building a second frame.
+- **UI comes from Cape UI** — `@cape-ui/cape-ui/vue` for buttons, fields, menus, modals,
+  cards, the frame and anything list-shaped; `cape-ui/laravel-php` for saved table views,
+  preferences and the global search. Read `node_modules/@cape-ui/cape-ui/AGENTS.md`, the
+  `cape-development` skill and `ui-patterns` before writing markup. A hand-rolled modal,
+  tooltip, toolbar or sort menu that already exists behind a one-line import is the most
+  common avoidable diff here.
+- **Start a page with `PageHeader` from `@shell`**: it draws the breadcrumb and the title
+  row, so every page lines up. Navigate with Inertia's `Link` and `router`, never a plain
+  anchor inside the panel.
+- **The shell takes its wording from the app.** Labels live in
+  `resources/js/shell-labels.js`; nothing inside `resources/js/shell` or `App\Shell` names
+  a feature or carries a string.
 - **Blade + Alpine** for public, indexable pages — see below. Never as the cheaper way out
   of an app view.
-- **Filament is the shell.** The `admin` panel at `/admin` owns layout, navigation, sign-in,
-  registration, password reset, profile and two-factor. Its shipped pages are used as is.
-- **Every app view is a Filament page hosting an island.** Extend
-  `App\Filament\Pages\IslandPage` in `app/Filament/Pages/`, name the island and build its
-  props — the page draws nothing itself. CRUD too: no Filament resources, tables or forms.
-- **Every page is registered in the module catalog.** It implements
-  `App\Filament\Navigation\ListedInModules`, names its `ModuleGroupEnum` group and sets
-  `$shouldRegisterNavigation = false` — the `Modules` page lists it from there. The sidebar
-  carries only Dashboard and Modules; pin anything else only when the user asks.
-  A tool outside the panel (Log Viewer, Horizon) is listed through
-  `App\Filament\Navigation\ModuleLinks`, with the gate ability that guards it.
-- **No Livewire components of our own.** Livewire is present because Filament runs on it.
-- **React and Inertia** are not used in this project.
+- **Filament, Livewire and React** are not used in this project.
 
 ### Public pages are server-rendered
 
-**An island renders nothing on the server.** `<x-island>` emits an empty `<div>` carrying a
-JSON payload in a data attribute; the markup only exists once Vue has mounted. A crawler,
-a link preview or anything else that does not run JavaScript sees an empty page.
+**An Inertia page renders nothing on the server.** The response carries the page's data;
+the markup only exists once Vue has mounted. A crawler, a link preview or anything else
+that does not run JavaScript sees an empty page.
 
 So the boundary is indexability, not complexity:
 
 - **Anything that must be found or previewed is Blade** — a blog post, a landing page,
   documentation, a public product page. Body copy, headings, links, `<head>` metadata,
   canonical and structured data are rendered server-side, always.
-- **Anything not indexable is an island. Island-first, no judgement call** — app views,
-  dashboards, data tables, settings, onboarding, checkout, a page that does nothing but
-  list states. Nobody needs to find those in a search engine, so there is nothing left to
-  weigh: build the island. "It only renders server-known state", "it is just a few cards",
-  "every action is a redirect anyway" are not reasons to skip it — a page grows past that
-  premise and the decision never gets revisited.
-- **A public page may host an island** for its interactive part, as long as the content that
-  matters for indexing lives in the Blade around it. A blog post is Blade; its comment box
-  can be an island.
+- **Anything not indexable is a shell page. No judgement call** — app views, dashboards,
+  data tables, settings, onboarding, checkout, a page that does nothing but list states.
+  Nobody needs to find those in a search engine, so there is nothing left to weigh. "It
+  only renders server-known state", "it is just a few cards", "every action is a redirect
+  anyway" are not reasons to skip it — a page grows past that premise and the decision
+  never gets revisited.
 
 When a feature is public-facing, say which half is which before building it.
 
-Need a widget that neither the island helpers nor Alpine cover? Build it in the island's
-own `Components/` folder in the project's design language, or propose a package when the
+Need a widget that neither the helpers nor Alpine cover? Build it in the page's own
+`Components/` folder in the project's design language, or propose a package when the
 component is a beast on its own (calendars, WYSIWYG editors, charts, file uploaders). Do
 not install general-purpose UI libraries.
 
@@ -137,8 +146,9 @@ Files that belong to a record live in a directory of their own on the storage di
 
 Everything below is installed and ready — no setup required.
 
-- **UI:** Laravel Islands (+ Datagrid), Tailwind CSS 4, Alpine, Chart.js, Echo + Pusher.js.
-  Filament 5 carries the shell — see Frontend above.
+- **UI:** Inertia 3 + Vue 3, Cape UI (+ its Laravel backend), Tailwind CSS 4, Alpine,
+  Chart.js, Echo + Pusher.js. Our own shell carries the panel — see Frontend above.
+- **Auth:** Laravel Fortify — sign-in, registration, password reset, two-factor.
 - **Infrastructure:** Horizon, Reverb, Scout + Meilisearch, Laravel scheduler via
   supercronic.
 - **AI:** `laravel/ai` — text and image generation, agents, embeddings, structured output.

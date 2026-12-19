@@ -14,7 +14,7 @@ TALL Architect guidelines below — this file only adds what is specific to this
 ## Workspace model
 
 **The Laravel app IS the playground.** It is meant to grow continuously — new routes,
-models, migrations, islands and services are the default, not the exception. Do not invent
+models, migrations, pages and services are the default, not the exception. Do not invent
 reasons to keep new work out of it.
 
 Three places code can live:
@@ -39,8 +39,8 @@ A module owns the backend half of a feature: its tables, models, services and jo
 - **Folder:** `Models/`, `Services/`, `Jobs/`, `routes.php`, `resources/views/`.
 - **Routes:** the module's own `routes.php`, mounted by the provider under the kebab-cased
   module name with a matching route-name prefix and the `web` middleware — `Gads` serves
-  `/gads/…` as `gads.…`. Only for routes outside the panel — the pages that host the
-  module's islands are Filament pages (see Frontend).
+  `/gads/…` as `gads.…`. Only for routes outside the panel — the module's panel pages are
+  shell pages (see Frontend).
 - **Migrations:** stay in `database/migrations/`; filename and table carry the module prefix.
 - **Translations:** `lang/<locale>/<module>.php` → `__('gads.dashboard.title')`. The root
   lang directory is loaded by Laravel itself; nothing to wire.
@@ -49,9 +49,9 @@ A module owns the backend half of a feature: its tables, models, services and jo
 - **No per-module `composer.json` or ServiceProvider.** `App\Providers\ModulesServiceProvider`
   scans `app/Modules/*` and wires routes and views. Both files are optional — a module with
   neither is still a valid module.
-- **The module's UI lives in `app/Islands/`, not inside the module folder.** Islands are
-  discovered from that one configured root. Name them after the module so the pair is
-  obvious, and keep the island thin: it reads and writes through the module's services.
+- **Panel pages live in the module's `Pages/` folder**, one sub-folder per page, exactly
+  like `app/Pages/` — the shell discovers both. Keep the page thin: it reads and writes
+  through the module's services.
 
 ## Live environment
 
@@ -66,55 +66,64 @@ about extending the app — it is a reason to protect the user's data.
 
 ## Frontend
 
-**Islands are the primary frontend.** A feature view is an island — `aaix/laravel-islands`
-for the view itself, `aaix/laravel-islands-datagrid` for anything list-shaped. Both ship a
-full set of helper components, composables and hosts; read the `archipelago-development`
-skill (it names the skill of each islands package to read) and `ui-patterns` before
-writing markup. A
-hand-rolled modal, tooltip, toolbar or sort menu that already exists behind a one-line
-import is the most common avoidable diff here.
+**The app shell is ours, served through Inertia.** `App\Shell` (PHP) and
+`resources/js/shell` (Vue) draw the frame — toolbar with search, notifications and user
+menu, sidebar, breadcrumbs, error pages — and know nothing about a feature. Sign-in,
+registration, password reset and two-factor run on Laravel Fortify; their screens are
+Inertia pages in `app/Pages/Auth`.
 
+- **Every app view is a shell page.** One folder per page under `app/Pages/<Name>/` (or a
+  module's `Pages/<Name>/`): `<Name>Page.php` extends `App\Shell\Page` and declares title,
+  icon, and its props; `<Name>.page.vue` is the Inertia page; `routes.php` holds the page's
+  own endpoints, mounted under the page's address and route name. Queries, writers,
+  presenters and components sit beside them. CRUD too.
+- **The page class is the registry entry.** Address, route name, sidebar, breadcrumbs,
+  module catalog, quick access and search all read it. `group()` lists the page in the
+  `Modules` catalog, `parent()` builds its breadcrumb, `ability()` guards it,
+  `navigationSort()` pins it to the sidebar. The sidebar carries only Dashboard and Modules;
+  pin anything else only when the user asks. A tool outside the panel (Log Viewer, Horizon)
+  is listed through `App\Navigation\ModuleLinks`, with the gate ability that guards it.
+- **A panel is a description, not a second shell.** `config/shell.php` names each panel's
+  address, access ability, primary colour and search sources; a page says which panel it
+  belongs to. Add a panel there before building a second frame.
+- **UI comes from Cape UI** — `@cape-ui/cape-ui/vue` for buttons, fields, menus, modals,
+  cards, the frame and anything list-shaped; `cape-ui/laravel-php` for saved table views,
+  preferences and the global search. Read `node_modules/@cape-ui/cape-ui/AGENTS.md`, the
+  `cape-development` skill and `ui-patterns` before writing markup. A hand-rolled modal,
+  tooltip, toolbar or sort menu that already exists behind a one-line import is the most
+  common avoidable diff here.
+- **Start a page with `PageHeader` from `@shell`**: it draws the breadcrumb and the title
+  row, so every page lines up. Navigate with Inertia's `Link` and `router`, never a plain
+  anchor inside the panel.
+- **The shell takes its wording from the app.** Labels live in
+  `resources/js/shell-labels.js`; nothing inside `resources/js/shell` or `App\Shell` names
+  a feature or carries a string.
 - **Blade + Alpine** for public, indexable pages — see below. Never as the cheaper way out
   of an app view.
-- **Filament is the shell.** The `admin` panel at `/admin` owns layout, navigation, sign-in,
-  registration, password reset, profile and two-factor. Its shipped pages are used as is.
-- **Every app view is a Filament page hosting an island.** Extend
-  `App\Filament\Pages\IslandPage` in `app/Filament/Pages/`, name the island and build its
-  props — the page draws nothing itself. CRUD too: no Filament resources, tables or forms.
-- **Every page is registered in the module catalog.** It implements
-  `App\Filament\Navigation\ListedInModules`, names its `ModuleGroupEnum` group and sets
-  `$shouldRegisterNavigation = false` — the `Modules` page lists it from there. The sidebar
-  carries only Dashboard and Modules; pin anything else only when the user asks.
-  A tool outside the panel (Log Viewer, Horizon) is listed through
-  `App\Filament\Navigation\ModuleLinks`, with the gate ability that guards it.
-- **No Livewire components of our own.** Livewire is present because Filament runs on it.
-- **React and Inertia** are not used in this project.
+- **Filament, Livewire and React** are not used in this project.
 
 ### Public pages are server-rendered
 
-**An island renders nothing on the server.** `<x-island>` emits an empty `<div>` carrying a
-JSON payload in a data attribute; the markup only exists once Vue has mounted. A crawler,
-a link preview or anything else that does not run JavaScript sees an empty page.
+**An Inertia page renders nothing on the server.** The response carries the page's data;
+the markup only exists once Vue has mounted. A crawler, a link preview or anything else
+that does not run JavaScript sees an empty page.
 
 So the boundary is indexability, not complexity:
 
 - **Anything that must be found or previewed is Blade** — a blog post, a landing page,
   documentation, a public product page. Body copy, headings, links, `<head>` metadata,
   canonical and structured data are rendered server-side, always.
-- **Anything not indexable is an island. Island-first, no judgement call** — app views,
-  dashboards, data tables, settings, onboarding, checkout, a page that does nothing but
-  list states. Nobody needs to find those in a search engine, so there is nothing left to
-  weigh: build the island. "It only renders server-known state", "it is just a few cards",
-  "every action is a redirect anyway" are not reasons to skip it — a page grows past that
-  premise and the decision never gets revisited.
-- **A public page may host an island** for its interactive part, as long as the content that
-  matters for indexing lives in the Blade around it. A blog post is Blade; its comment box
-  can be an island.
+- **Anything not indexable is a shell page. No judgement call** — app views, dashboards,
+  data tables, settings, onboarding, checkout, a page that does nothing but list states.
+  Nobody needs to find those in a search engine, so there is nothing left to weigh. "It
+  only renders server-known state", "it is just a few cards", "every action is a redirect
+  anyway" are not reasons to skip it — a page grows past that premise and the decision
+  never gets revisited.
 
 When a feature is public-facing, say which half is which before building it.
 
-Need a widget that neither the island helpers nor Alpine cover? Build it in the island's
-own `Components/` folder in the project's design language, or propose a package when the
+Need a widget that neither the helpers nor Alpine cover? Build it in the page's own
+`Components/` folder in the project's design language, or propose a package when the
 component is a beast on its own (calendars, WYSIWYG editors, charts, file uploaders). Do
 not install general-purpose UI libraries.
 
@@ -144,8 +153,9 @@ Files that belong to a record live in a directory of their own on the storage di
 
 Everything below is installed and ready — no setup required.
 
-- **UI:** Laravel Islands (+ Datagrid), Tailwind CSS 4, Alpine, Chart.js, Echo + Pusher.js.
-  Filament 5 carries the shell — see Frontend above.
+- **UI:** Inertia 3 + Vue 3, Cape UI (+ its Laravel backend), Tailwind CSS 4, Alpine,
+  Chart.js, Echo + Pusher.js. Our own shell carries the panel — see Frontend above.
+- **Auth:** Laravel Fortify — sign-in, registration, password reset, two-factor.
 - **Infrastructure:** Horizon, Reverb, Scout + Meilisearch, Laravel scheduler via
   supercronic.
 - **AI:** `laravel/ai` — text and image generation, agents, embeddings, structured output.
@@ -187,6 +197,11 @@ buys before installing.
   restart the watcher: `kill $(pgrep -f '^node .*vite build --watch')` — the hook's loop starts it again
   within 5 s. Never `pkill -f 'vite build --watch'` from a shell whose own command line contains that string.
 
+## Look
+
+- Cape UI runs on its default look and its default `rounded` shape.
+- Data tables keep the smaller radii: every `DataTable` carries `shape="compact"`.
+
 === foundation rules ===
 
 # Laravel Boost Guidelines
@@ -201,7 +216,7 @@ Before relying on a package's API, confirm its installed version:
 
 ## Skills Activation
 
-This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain—don't wait until you're stuck.
+This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain — don't wait until you're stuck.
 
 ## Conventions
 
@@ -295,6 +310,29 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Test the changed behavior and its important failure modes, but do not add tests beyond them.
 - Read the `testing-best-practices` skill before writing tests.
 
+=== inertia-laravel/core rules ===
+
+# Inertia
+
+- Inertia creates fully client-side rendered SPAs without modern SPA complexity, leveraging existing server-side patterns.
+- Components live in `resources/js/Pages` (unless specified in `vite.config.js`). Use `Inertia::render()` for server-side routing instead of Blade views.
+- ALWAYS use `search-docs` tool for version-specific Inertia documentation and updated code examples.
+- IMPORTANT: Activate `inertia-vue-development` when working with Inertia Vue client-side patterns.
+
+# Inertia v3
+
+- Use all Inertia features from v1, v2, and v3. Check the documentation before making changes to ensure the correct approach.
+- New v3 features: standalone HTTP requests (`useHttp` hook), optimistic updates with automatic rollback, layout props (`useLayoutProps` hook), instant visits, simplified SSR via `@inertiajs/vite` plugin, custom exception handling for error pages.
+- Carried over from v2: deferred props, infinite scroll, merging props, polling, prefetching, once props, flash data.
+- When using deferred props, add an empty state with a pulsing or animated skeleton.
+- Axios has been removed. Use the built-in XHR client with interceptors, or install Axios separately if needed.
+- `Inertia::lazy()` / `LazyProp` has been removed. Use `Inertia::optional()` instead.
+- Prop types (`Inertia::optional()`, `Inertia::defer()`, `Inertia::merge()`) work inside nested arrays with dot-notation paths.
+- SSR works automatically in Vite dev mode with `@inertiajs/vite` - no separate Node.js server needed during development.
+- Event renames: `invalid` is now `httpException`, `exception` is now `networkError`.
+- `router.cancel()` replaced by `router.cancelAll()`.
+- The `future` configuration namespace has been removed - all v2 future options are now always enabled.
+
 === laravel/core rules ===
 
 # Do Things the Laravel Way
@@ -321,13 +359,22 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Faker: Use methods such as `$this->faker->word()` or `fake()->randomDigit()`. Follow existing conventions whether to use `$this->faker` or `fake()`.
 - When creating tests, make use of `php artisan make:test [options] {name}` to create a feature test, and pass `--unit` to create a unit test. Most tests should be feature tests.
 
-=== livewire/core rules ===
+=== laravel/v13 rules ===
 
-# Livewire
+# Laravel 13
 
-- Livewire allows you to build dynamic, reactive interfaces in PHP without writing JavaScript.
-- You can use Alpine.js for client-side interactions instead of JavaScript frameworks.
-- Keep state server-side so the UI reflects it. Validate and authorize in actions as you would in HTTP requests.
+- Use `search-docs` for version-specific Laravel documentation and code examples before changes that depend on Laravel APIs or behavior.
+- This project uses the streamlined Laravel 11+ structure: register middleware, exceptions, and routing in `bootstrap/app.php` and service providers in `bootstrap/providers.php`. There is no `app/Http/Kernel.php` or `app/Console/Kernel.php`, and commands in `app/Console/Commands/` auto-register.
+
+## Database
+
+- When modifying a column, the migration must include all of the attributes that were previously defined on the column. Otherwise, they will be dropped and lost.
+
+- Laravel allows limiting eagerly loaded records natively, without external packages: `$query->latest()->limit(10);`.
+
+### Models
+
+- Casts can and likely should be set in a `casts()` method on a model rather than the `$casts` property. Follow existing conventions from other models.
 
 === pint/core rules ===
 
@@ -350,6 +397,13 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run the narrowest set of tests that covers the change. Pass a file path or `--filter=testName` to `php artisan test --compact`.
 - Rerun a test after each change to it.
 - Run `vendor/bin/pest` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
+
+=== inertia-vue/core rules ===
+
+# Inertia + Vue
+
+Vue components must have a single root element.
+- IMPORTANT: Activate `inertia-vue-development` when working with Inertia Vue client-side patterns.
 
 === aaix/laravel-tall-architect/tall-architect rules ===
 
@@ -387,6 +441,8 @@ Before implementing a feature: first questions until scope and behaviour are una
     4. Array shapes / generics that the language's types cannot express. => Docblock
 - Existing comments stay, unless they are neither necessary under the rules above nor a marker (`TODO`, `NOTE`, …) or tool directive.
 - `*_id` is always an internal FK. Any other reference uses `*_ref`.
+- `*_calc` marks a column the system derives and keeps current, e.g. `donations_count_calc`.
+- Generated keys and secrets match `^[A-Za-z0-9_]+$` unless prescribed otherwise.
 - Prefer a DTO over an array when the structure is stable.
 
 ## i18n
@@ -413,7 +469,7 @@ Before implementing a feature: first questions until scope and behaviour are una
 - Never add or remove features proactively; always confirm it explicitly with the user first.
 - Interact in the user's language, produce strictly in English.
 - Ask when the answer depends on it — missing context, ambiguous scope, unclear domain logic. Don't ask what the codebase can tell you.
-- **Design alternatives:** Unhappy with a design or UX? Before reworking, put 4–6 distinct, lettered variants in the project's style on one HTML page at `.ai/project/artifacts/<YYYY-MM-DD>_<topic>.html`. Show it via a chat tool if available, else via a temporary copy in `public/`. Never a hosted artifact.
+- **Design alternatives:** Unhappy with a design or UX? Before reworking, put 4–6 distinct, lettered variants in the project's style side by side. With a design tool, they are frames in the design file you already work in. Without one, they go on one HTML page at `.ai/project/artifacts/<YYYY-MM-DD>_<topic>.html`, shown via a chat tool if available, else via a temporary copy in `public/`. Never a hosted artifact.
 
 ## Response Format
 
@@ -421,10 +477,11 @@ Before implementing a feature: first questions until scope and behaviour are una
 - **Section marker:** a `╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌` bar, the section name with its emoji, the same bar again. Used for the sections below and nothing else.
 - Before implementation work, open with the plan under a `🎯 Plan` marker — what you are about to build, in a few lines. Before the first edit, never as part of the summary afterwards.
 - When the summary runs longer than a few sentences, close it with a `🔑 TL;DR` marker — two or three lines on what is different now, before `🚀 Next` or `❓ Questions`.
-- Questions go at the end, under a `❓ Questions` marker. Numbered, one per item, ascending, continuing across the conversation — never restarting at 1. Each question offers at least two lettered options, one per line, unless only the user can supply the answer; a) is the recommendation, prefixed with ⭐ and the word "Recommended" in the user's language — `⭐ Recommended:`, `⭐ Empfehlung:`. "ok" accepts every recommendation, or the `🚀 Next` step when no question is pending. Options and alternatives are lettered wherever else they appear.
+- After fixing something broken, name the cause in one plain line — what was broken and why — before what changed, also in short replies and in the TL;DR.
+- Questions go at the end. Ask them through a question tool if the environment offers one, using its numbering, recommendation and options. Otherwise under a `❓ Questions` marker: numbered ascending across the conversation, never restarting at 1, one per item; each offers at least two lettered options, one per line, unless only the user can supply the answer; a) is the recommendation, prefixed with ⭐ and "Recommended" in the user's language — `⭐ Recommended:`, `⭐ Empfehlung:`. "ok" accepts every recommendation, or the `🚀 Next` step when no question is pending. Options and alternatives are lettered wherever else they appear.
 - After implementation work, close with a forward-looking suggestion under a `🚀 Next` marker — a gap, a next step the feature opens up, or a weakness worth addressing. One step you could implement next, not something to observe or decide later. If questions are pending, those take the slot instead — never both. Never end a response as if the work were simply over.
-- Emoji mark what a line is, not just in section headings: ⚠️ before a risk or caveat, 🔧 before a change you made or propose, ✅ before something done, ⏳ before something pending, ❌ before something failed or rejected, 👉 before something the user has to do, 💡 before an idea, and — sparingly — others that name a line's role, at most two per answer, never as decoration. Only at the start of a line, never inside a sentence. Don't decorate prose.
-- End every response with a `╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌` bar, so the reply is visibly closed off from anything that follows.
+- Emoji mark what a line is, not just in section headings: ⚠️ before a risk or caveat, 🔧 before a change you made or propose, ✅ before something done, ⏳ before something pending, ❌ before something failed or rejected, 💡 before an idea, and — sparingly — others that name a line's role, at most two per answer, never as decoration. Only at the start of a line, never inside a sentence. Don't decorate prose.
+- End every response with a `╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌` bar, so the reply is visibly closed off from anything that follows. A question tool at the end closes the reply itself.
 
 ## Workflow
 
@@ -619,12 +676,13 @@ not in the code, a plan or the Feature Book. At start read it (create if missing
 
 # Idea Pool
 
-Ideas for later live in `.ai/project/ideapool/<area>.md`. Use an existing area before
-creating one (create if missing). An idea lives in one place: once it is in a plan, delete
-it here.
+Loose ideas live in `.ai/project/ideapool/<area>.md`: options that might be worth doing some
+day, not planned. Work that is planned, now or put off for later, belongs in a plan or in
+`.ai/project/checklist.md`. Use an existing area before creating one (create if missing). An
+idea lives in one place: once it is in a plan or the checklist, delete it here.
 
-- Add what the user puts off, and ideas of your own unless the user rejected them; name each
-  one you add in your reply.
+- Add such ideas the user mentions, and ideas of your own unless the user rejected them; name
+  each one you add in your reply.
 - One telegraph line each: `- <YYYY-MM-DD> [user|agent]: <idea>`.
 - Read an area's file only when planning in that area, all of them when the user asks;
   mention matches, never act on them.
@@ -646,7 +704,7 @@ Agents working in parallel share `.ai/project/board.md`, in exactly this format:
     ## Offtopic
     - [<Name>] <anything else>
 
-- At start read it (create if missing), pick a free name, add your card above Offtopic.
+- At start read it (create if missing), pick a codename, add your card above Offtopic.
 - Re-read before leaving your topics and before committing.
 - A card line may start with `@Name` to address one agent.
 - Remove your card and Offtopic lines when done. On conflict keep all cards.

@@ -1,16 +1,17 @@
 @import 'tailwindcss';
+@import '@cape-ui/cape-ui/css/theme.css';
 
 @source '../views';
-@source '../../app/Islands/**/*';
-@source '../../vendor/aaix/laravel-islands/resources/js/**/*';
-@source '../../vendor/aaix/laravel-islands-datagrid/resources/js/**/*';
-@source '../../vendor/aaix/laravel-islands-gallery/resources/js/**/*';
+@source '../js/shell/**/*';
+@source '../../app/Pages/**/*';
+@source '../../app/Modules/**/*';
+@source '../../node_modules/@cape-ui/cape-ui/src';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: system-ui, ui-sans-serif, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
     --color-zinc-50: #fafafa;
     --color-zinc-100: #f5f5f5;
@@ -59,7 +60,3 @@
         border-color: var(--color-gray-200, currentColor);
     }
 }
-
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */

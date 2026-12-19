@@ -3,30 +3,25 @@ import laravel from 'laravel-vite-plugin';
 import tailwindcss from "@tailwindcss/vite";
 import vue from '@vitejs/plugin-vue';
 import { fileURLToPath, URL } from 'node:url';
-import islands from './vendor/aaix/laravel-islands/vite.js';
-import islandsDatagrid from './vendor/aaix/laravel-islands-datagrid/vite.js';
-import islandsSearch from './vendor/aaix/laravel-islands-search/vite.js';
-import islandsGallery from './vendor/aaix/laravel-islands-gallery/vite.js';
 import watchBuild from './resources/js/vite/watch-build.js';
 
 export default defineConfig(() => {
     return {
         plugins: [
             laravel({
-                input: ['resources/css/app.css', 'resources/js/app.js', 'resources/css/filament/admin/theme.css'],
+                input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/panel.js'],
                 refresh: true,
             }),
             tailwindcss(),
             vue(),
-            islands({ theme: { output: false } }),
-            islandsDatagrid(),
-            islandsSearch(),
-            islandsGallery(),
             watchBuild({
-                stylesheets: ['resources/css/app.css', 'resources/css/filament/admin/theme.css'],
-                sourceDirectories: ['resources/views', 'app/Islands', 'app/Filament', 'app/Modules'],
+                stylesheets: ['resources/css/app.css'],
+                sourceDirectories: ['resources/views', 'resources/js/shell', 'app/Pages', 'app/Modules'],
             }),
         ],
+        optimizeDeps: {
+            exclude: ['@cape-ui/cape-ui'],
+        },
         build: {
             rolldownOptions: {
                 experimental: {
@@ -36,8 +31,11 @@ export default defineConfig(() => {
         },
         resolve: {
             alias: {
+                '@shell': fileURLToPath(
+                    new URL('./resources/js/shell', import.meta.url),
+                ),
                 '@shared': fileURLToPath(
-                    new URL('./app/Islands/@Shared', import.meta.url),
+                    new URL('./app/Pages/@Shared', import.meta.url),
                 ),
             },
         },
