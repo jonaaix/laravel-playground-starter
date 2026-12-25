@@ -13,7 +13,7 @@ Real-time play between browsers for the three.js game. Requires `threejs-game`.
 - **Two kinds of message, never mixed:**
   - **Cosmetic, high-frequency** — positions, rotations, animation state. Client events
     (`whisper`) straight through Reverb; they never touch Laravel and nothing trusts them.
-  - **Authoritative** — hits, pickups, scores, round results. An HTTP call to the island's
+  - **Authoritative** — hits, pickups, scores, round results. An HTTP call to the module's
     endpoint, validated, then broadcast as an event (`ShouldBroadcastNow`). Anything that
     persists or decides a winner takes this path.
 

@@ -9,10 +9,10 @@ of them.
 
 - **The Laravel app is the development hub**, not the player-facing product. Panel pages,
   record management, server settings, level and resource pages are built with the usual
-  stack — Filament, islands, Vue, the design system. How the game ships to players is not
-  decided yet.
-- **The game client is its own frontend.** It does not use Vue, the panel's design system,
-  Tailwind recipes, Heroicons or the islands helpers — none of the app's frontend rules
+  stack — shell pages, Vue, Cape UI, the design system. How the game ships to players is
+  not decided yet.
+- **The game client is its own frontend.** It does not use Vue, Inertia, Cape UI, the
+  panel's design system, Tailwind recipes or Heroicons — none of the app's frontend rules
   bind it. Visuals, UI and interaction follow the game's art direction. Engineering rules
   (clean code, no comments, naming, file size) still apply.
 - **The game client assumes nothing about Laravel.** Every URL, setting and initial state
@@ -20,38 +20,45 @@ of them.
 
 ## Where the game lives
 
-- **Backend half is a module** — `app/Modules/<Game>/`: saves, scores, levels, rooms,
-  settings. Tables carry the module prefix like any other module.
-- **The game client sits in an island** — `app/Islands/<Game>/`, scaffolded with
-  `php artisan make:island <Game>`. The island is only the host: it mounts the canvas,
-  hands over the options and, in the panel, draws the dev tools beside it. The game itself
-  lives in `Game/`, a role the stub does not have.
-- **The same island mounts in two places:**
-  - **In the panel** — a Filament page in the module catalog, the game beside its debug
-    and tuning tools (Vue, design system). This is where development happens.
-  - **Full-viewport** — `/<game>/play` from the module's `routes.php`, a minimal Blade
-    shell that mounts the island and nothing else. Deliberate exception to "every app view
-    is a Filament page": it is the play-test view, without chrome that costs pixels and
-    swallows input.
+- **The game is one module** — `app/Modules/<Game>/`. Its backend half holds saves, scores,
+  levels, rooms, settings; tables carry the module prefix like any other module.
+- **The game client sits in the module's `Game/` folder**, a role other modules do not
+  have. It belongs to neither host.
+- **Two hosts mount the same client.** A host provides the canvas, hands over the options
+  and disposes the game — nothing more:
+  - **In the panel** — a shell page in the module's `Pages/<Game>/`, listed in the module
+    catalog, the game beside its debug and tuning tools (Vue, Cape UI). This is where
+    development happens.
+  - **Full-viewport** — `/<game>/play` from the module's `routes.php`, a minimal Blade view
+    with a canvas and its own Vite entry, `resources/js/play.js` in the module. No Inertia,
+    no Vue, no `app.css`. Deliberate exception to "every app view is a shell page": it is
+    the play-test view, without chrome that costs pixels and swallows input.
 - **The game sizes itself to its container, never to the page**, so both hosts work
   without a branch on where it runs. Which dev tools are visible is a prop, not a guess.
 - **A public landing page, once there is one, is Blade** per the indexability rule. The
   canvas never is.
 
 ```text
-app/Islands/<Game>/
-├── <Game>.island.vue      host: mounts the canvas, calls createGame / dispose
-├── Components/            panel-side dev tools around the game (Vue)
-├── Game/                  the game client, framework-free
-│   ├── createGame.js      the only entry point the host calls
-│   ├── Loop/              clock, fixed-step loop
-│   ├── Input/             devices mapped to actions
-│   ├── World/             simulation state and systems
-│   ├── Render/            scene, camera, renderer, views of the world state
-│   ├── Assets/            loading, caching, disposal
-│   ├── Media/             shipped models, textures, audio
-│   └── Ui/                HUD, menus, in-game settings, loading screen
-└── …                      Queries/, Writers/, Presenters/ as for any island
+app/Modules/<Game>/
+├── Game/                      the game client, framework-free
+│   ├── createGame.js          the only entry point the hosts call
+│   ├── Loop/                  clock, fixed-step loop
+│   ├── Input/                 devices mapped to actions
+│   ├── World/                 simulation state and systems
+│   ├── Render/                scene, camera, renderer, views of the world state
+│   ├── Assets/                loading, caching, disposal
+│   ├── Media/                 shipped models, textures, audio
+│   └── Ui/                    HUD, menus, in-game settings, loading screen
+├── Pages/<Game>/              panel host
+│   ├── <Game>Page.php         title, icon, catalog group, props
+│   ├── <Game>.page.vue        mounts the canvas, calls createGame / dispose
+│   ├── Components/            dev tools around the game (Vue)
+│   └── …                      routes.php, Queries/, Writers/ as for any page
+├── resources/
+│   ├── js/play.js             full-viewport host: calls createGame / dispose
+│   └── views/play.blade.php   canvas, options, the Vite entry
+├── routes.php                 /<game>/play and the endpoints the game itself calls
+└── …                          Models/, Services/, Jobs/ as for any module
 ```
 
 ## First start
@@ -61,15 +68,21 @@ none exists yet, the first task is a skeleton that shows the direction — genre
 nothing a specific game would have to tear out. Planning file first, as for any
 multi-step work.
 
-1. **The code name is `Game`** — module, island, routes (`/game/…`) and tables (`game_*`).
+1. **The code name is `Game`** — module, page, routes (`/game/…`) and tables (`game_*`).
    The title players see is a translation string, set whenever the user decides on it;
    never ask for a name before building, and never rename the code to match a title.
 2. **Propose installing `three`** — the only dependency the skeleton needs.
 3. **Backend:** `app/Modules/<Game>/` with its `routes.php` serving `/<game>/play`. No
    tables yet — they arrive with the first feature that stores something.
-4. **Host:** `php artisan make:island <Game>`; a Filament page extending `IslandPage`,
-   implementing `ListedInModules` under a new `<Game>` case in `ModuleGroupEnum`; the
-   full-viewport Blade shell for `/<game>/play`.
+4. **Hosts:**
+   - Panel: `<Game>Page.php` extending `App\Shell\Page`, with `group()` returning a new
+     `<Game>` case in `ModuleGroupEnum` and `parent()` returning `ModulesPage`, and its
+     `<Game>.page.vue`. `app/Pages/Users/` is the reference; there is no generator.
+   - Full-viewport: the Blade view, and `play.js` added to the `input` list in
+     `vite.config.js`. The entry accepts its own hot updates and disposes the game in
+     `import.meta.hot.dispose` — without that, once the view has been opened, every change
+     to the game reloads the whole page, in the panel too. It starts the live reload the
+     way `resources/js/app.js` does.
 5. **Game client** in `Game/`, every role folder from the tree above with its first file:
    - fixed-step loop with interpolation, pause on hidden tab;
    - input mapped to actions — move, look, jump, pause — for keyboard, mouse and gamepad;
@@ -79,7 +92,7 @@ multi-step work.
      plain simulation code without physics;
    - `dispose()` covering all of it, and the `window.__game` dev hook.
 6. **Game UI** in `Game/Ui/`: a minimal HUD and a pause menu on Escape.
-7. **Panel dev tools** in the island's `Components/`: the live snapshot (fps, draw calls,
+7. **Panel dev tools** in the page's `Components/`: the live snapshot (fps, draw calls,
    position, state) and two or three tuning values (move speed, camera distance) sent as
    commands.
 8. **Verify:** both hosts render, the console is clean, an HMR remount does not double the
@@ -149,8 +162,9 @@ not dependencies.
 - **Everything created is disposed:** geometries, materials, textures, render targets,
   controls, the renderer, DOM the UI created, event listeners, observers, and the loop
   (`setAnimationLoop(null)`). `dispose()` walks all of it.
-- **HMR remounts the island.** A missing dispose shows up as a doubled loop, doubled input
-  or a growing `renderer.info.memory`. Check those numbers after every change to the game.
+- **HMR remounts the game in both hosts.** A missing dispose shows up as a doubled loop,
+  doubled input or a growing `renderer.info.memory`. Check those numbers after every change
+  to the game.
 - **No allocation in the hot path.** Reuse scratch vectors and quaternions declared at
   module level; no `new Vector3()`, array spread or closure per frame.
 
@@ -190,7 +204,8 @@ not dependencies.
 
 ## Persistence
 
-- Saves, scores, progress and unlocks go through the island's endpoints into module tables.
+- Saves, scores, progress and unlocks go through endpoints in the module's `routes.php` into
+  module tables — not the panel page's, so both hosts reach them.
 - **The client is never trusted** with what decides a ranking or a reward — the server
   checks plausibility (time, rate, bounds) before writing.
 - Player settings (bindings, volume, quality preset) are per user on the server, cached

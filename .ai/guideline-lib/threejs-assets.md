@@ -17,9 +17,9 @@ Models, textures and audio for the three.js game. Requires `threejs-game`.
 
 ## Where files live
 
-- **Shipped assets** live with the game: `app/Islands/<Game>/Game/Media/`, referenced via
+- **Shipped assets** live with the game: `app/Modules/<Game>/Game/Media/`, referenced via
   `new URL('./…', import.meta.url)` or a `?url` import, so Vite hashes and cache-busts
-  them and they leave with the island.
+  them and they leave with the module.
 - **Decoder files** (Draco, Basis transcoder, Meshopt) come from the installed `three`
   package — their revision must match it. Never a CDN copy of a different release.
 - **Player-made content** (uploaded levels, custom skins) is a record with files on the
