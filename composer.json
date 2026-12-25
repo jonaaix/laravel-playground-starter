@@ -8,7 +8,7 @@
     "require": {
         "php": "^8.3",
         "aaix/eloquent-translatable": "^1.1",
-        "aaix/laravel-ai-costs": "^1.2",
+        "aaix/laravel-ai-costs": "^1.3",
         "aaix/laravel-countries": "*",
         "aaix/laravel-easy-backups": "^1.1",
         "aaix/laravel-patches": "^1.0",
@@ -19,7 +19,7 @@
         "inertiajs/inertia-laravel": "^3.8",
         "intervention/image": "^4.0",
         "laravel-notification-channels/webpush": "^13.0",
-        "laravel/ai": "^0.11",
+        "laravel/ai": "^1.7",
         "laravel/fortify": "^1.44",
         "laravel/framework": "^13.0",
         "laravel/horizon": "*",

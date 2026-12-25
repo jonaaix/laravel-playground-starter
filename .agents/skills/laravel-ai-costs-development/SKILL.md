@@ -37,7 +37,7 @@ AiCostCalculator::fromUsage($response->usage, 'claude-sonnet-4-6');
 AiCostCalculator::fromTokens(10_000, 500, 'deepseek-chat');
 ```
 
-- **Local pricing overrides** — pin a price in `config/ai-costs.php` under `models`. Prices are **USD per 1M tokens**. Model keys have **dots removed**: `gpt-4.1` → `gpt-41`. Local config wins over LiteLLM.
+- **Local pricing overrides** — pin a price in `config/ai-costs.php` under `models`. Prices are **USD per 1M tokens**. Model keys have **dots removed**: `gpt-4.1` → `gpt-41`. Local config wins over LiteLLM. With prompt caching, add `cache_read` and `cache_write`; both default to the `input` price.
 
 ```php
 'models' => [
