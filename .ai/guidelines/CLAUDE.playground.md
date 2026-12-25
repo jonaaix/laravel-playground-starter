@@ -93,7 +93,6 @@ Inertia pages in `app/Pages/Auth`.
   a feature or carries a string.
 - **Blade + Alpine** for public, indexable pages — see below. Never as the cheaper way out
   of an app view.
-- **Filament, Livewire and React** are not used in this project.
 
 ### Public pages are server-rendered
 

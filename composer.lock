@@ -11820,16 +11820,16 @@
     "packages-dev": [
         {
             "name": "aaix/laravel-tall-architect",
-            "version": "1.6.10",
+            "version": "1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jonaaix/laravel-tall-architect.git",
-                "reference": "3c0fb95ad161c5733256e2d64c36d3b5965aa677"
+                "reference": "18ef0345524dc0e618490b3acffab612e4a47142"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jonaaix/laravel-tall-architect/zipball/3c0fb95ad161c5733256e2d64c36d3b5965aa677",
-                "reference": "3c0fb95ad161c5733256e2d64c36d3b5965aa677",
+                "url": "https://api.github.com/repos/jonaaix/laravel-tall-architect/zipball/18ef0345524dc0e618490b3acffab612e4a47142",
+                "reference": "18ef0345524dc0e618490b3acffab612e4a47142",
                 "shasum": ""
             },
             "require": {
@@ -11880,10 +11880,10 @@
             ],
             "support": {
                 "issues": "https://github.com/jonaaix/laravel-tall-architect/issues",
-                "source": "https://github.com/jonaaix/laravel-tall-architect/tree/v1.6.10"
+                "source": "https://github.com/jonaaix/laravel-tall-architect/tree/v1.7.0"
             },
-            "time": "2026-12-04T16:34:34+00:00",
-            "published-time": "2026-12-04T16:38:47+00:00"
+            "time": "2026-12-25T12:03:01+00:00",
+            "published-time": "2026-12-25T12:03:07+00:00"
         },
         {
             "name": "brianium/paratest",
