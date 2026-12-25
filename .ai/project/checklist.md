@@ -19,7 +19,7 @@
 ## update bitte alle packages. <!-- chat:c3e7f986 -->
 
 ### Pakete
-- [ ] laravel-ai-costs v1.3.0 auf Packagist aktualisieren (Jonas)
+- [x] laravel-ai-costs v1.3.0 auf Packagist aktualisieren (Jonas)
   Auf https://packagist.org/packages/aaix/laravel-ai-costs anmelden und „Update“ klicken. Danach im Starter: `composer require laravel/ai:^1.7 aaix/laravel-ai-costs:^1.3 -W`, Tests, Commit auf feature/package-updates.
-- [ ] Packagist-Webhook von laravel-ai-costs erneuern (Jonas)
+- [x] Packagist-Webhook von laravel-ai-costs erneuern (Jonas)
   Packagist lehnt den Webhook mit „Invalid github signature“ ab. Webhook in den GitHub-Einstellungen des Repos löschen, dann in Packagist den Konto-Sync auslösen: https://packagist.org/about#how-to-update-packages
