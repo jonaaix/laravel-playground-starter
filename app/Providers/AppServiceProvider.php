@@ -47,9 +47,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Date::use(CarbonImmutable::class);
 
-        DB::prohibitDestructiveCommands(
-            app()->isProduction(),
-        );
+        // Blocked in every environment because APP_ENV=local also holds real data; Tests\TestCase lifts it for its in-memory database.
+        DB::prohibitDestructiveCommands();
 
         Password::defaults(fn (): ?Password => app()->isProduction()
             ? Password::min(12)
