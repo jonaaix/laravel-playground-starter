@@ -27,5 +27,5 @@
 ## Redis 8 Umstellung und Laravel-Go Setup <!-- chat:bf4a86c6 -->
 
 ### Go-Starter
-- [ ] Go-Starter auf laravel-go-log-viewer umstellen
-  Sobald das Paket mit Versions-Tag veröffentlicht ist: einbinden, eigene Log-Seite im Starter entfernen.
+- [ ] Neue Log-Seite im Go-Starter testen und übernehmen
+  Umstellung ist fertig auf dem Branch feature/log-viewer. Nach dem Test durch Jonas in main übernehmen und pushen.
