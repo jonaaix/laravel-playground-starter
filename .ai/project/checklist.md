@@ -23,3 +23,9 @@
   Auf https://packagist.org/packages/aaix/laravel-ai-costs anmelden und „Update“ klicken. Danach im Starter: `composer require laravel/ai:^1.7 aaix/laravel-ai-costs:^1.3 -W`, Tests, Commit auf feature/package-updates.
 - [x] Packagist-Webhook von laravel-ai-costs erneuern (Jonas)
   Packagist lehnt den Webhook mit „Invalid github signature“ ab. Webhook in den GitHub-Einstellungen des Repos löschen, dann in Packagist den Konto-Sync auslösen: https://packagist.org/about#how-to-update-packages
+
+## Redis 8 Umstellung und Laravel-Go Setup <!-- chat:bf4a86c6 -->
+
+### Go-Starter
+- [ ] Go-Starter auf laravel-go-log-viewer umstellen
+  Sobald das Paket mit Versions-Tag veröffentlicht ist: einbinden, eigene Log-Seite im Starter entfernen.
