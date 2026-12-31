@@ -1,6 +1,6 @@
 ---
 name: cape-development
-description: Build the Laravel side of an Cape UI view with cape-ui/laravel-php — a table's rows endpoint, saved views and preferences, the global search and its sources, the file manager's routes and page. Use whenever a Cape datagrid, search or file manager is added to a Laravel application, with Inertia, Laravel Islands or a separate frontend.
+description: Build the Laravel side of a Cape UI view with cape-ui/laravel-php — a table's rows endpoint, saved views and preferences, the global search and its sources, the file manager's routes and page, HTML mails from ready-made blocks. Use whenever a Cape datagrid, search or file manager is added to a Laravel application, or an HTML mail is written, with Inertia, Laravel Islands or a separate frontend.
 ---
 
 # The Laravel Side of Cape UI
@@ -10,7 +10,7 @@ components ask for. Read both halves before building:
 
 - `node_modules/@cape-ui/cape-ui/AGENTS.md` — the components, the blocks to copy, the rules of a list.
 - `node_modules/@cape-ui/cape-ui/docs/contracts/*.md` — what each component sends and expects.
-- `vendor/cape-ui/laravel-php/README.md` — every wiring snippet of this package.
+- `vendor/cape-ui/laravel-php/docs/*.md` — every wiring snippet of this package.
 
 ## Rules
 
@@ -95,7 +95,7 @@ Route::put('invoices/preferences', [InvoiceTableController::class, 'updatePrefer
 
 The schema is not optional: a saved view is opened by other people through a link, and only
 declared keys are stored. The two models named in `config/cape.php` are the application's;
-their columns are listed in the README.
+their columns are listed in `docs/datagrid.md` of this package.
 
 **3. The page — hands the view its starting state.**
 
@@ -132,6 +132,26 @@ application's own route group: the page route named as `cape.filemanager.page_ro
 and `FileManagerRoutes::register()`. `FileManagerPage::props($request)` is the complete prop
 set of `FileManager`. Access: route middleware first, then `cape.filemanager.ability` and
 the abilities per drive.
+
+## Mail
+
+An HTML mail is a `Document` from `CapeUi\Laravel\Mail` holding `Header`, `Heading`, `Columns`,
+`StatTile`, `Card`, `Badge`, `CodeBlock`, `CompactList` and plain strings. A report with many
+entries is a `Document` with `compact: true`, holding a `StatList` and a `ListGroup` of `ListEntry`
+instead of tiles and cards. No Blade view:
+
+```php
+return new Content(htmlString: (new Document('Import report', [
+    new Header('Import report', $period),
+    new Card($file->name, new Badge($attempts, Variant::Danger), [$file->error, new CodeBlock($trace)]),
+]))->toHtml());
+```
+
+Strings are escaped, blocks and `HtmlString` are not; never wrap text from outside in
+`HtmlString`. Embed pictures and address them as `cid:<name>`, not as `data:`. Sending:
+`docs/mail.md`. Every block and its parameters: `node_modules/@cape-ui/cape-ui/docs/mail.md`, or
+<https://cape-ui.github.io/cape-ui/mail>; the constructors in `src/Mail` are the reference. Never edit
+`resources/mail/templates.json`.
 
 ## The request client
 
