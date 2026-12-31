@@ -20,11 +20,12 @@ built by us, so its look and behaviour are ours to change.
 The frame is the UI package's own app frame in its default look. A header runs across the
 full width: the app's mark and name on the left, the search in the middle, the notification
 bell and the user menu on the right. Beneath it the sidebar sits on the left at a fixed
-width, the page content beside it. The page scrolls naturally; header and sidebar stay in
-view.
+width, the page content beside it. In light mode the sidebar stands on a very light grey,
+header and content on white. The page scrolls naturally; header and sidebar stay in view.
 
-The sidebar carries only Dashboard and Modules, as text entries under one "Menu" heading.
-Anything else is pinned only on request. It cannot be collapsed. Below 1024 px it becomes a
+The sidebar carries only Dashboard and Modules, each with its page's icon, under one "Menu"
+heading. The current entry stands on grey with its icon in the primary colour. Anything else
+is pinned only on request. It cannot be collapsed. Below 1024 px it becomes a
 drawer, opened from a menu button in the header and closed again when a page is chosen.
 
 Moving between pages keeps the frame in place — only the content changes.

@@ -1,13 +1,14 @@
 <script setup>
 import { Head, Link, router } from '@inertiajs/vue3';
-import { Alert, AppShell, ConfirmHost, GlobalSearch, NavTree, provideConfirm } from '@cape-ui/cape-ui/vue';
-import { computed, onBeforeUnmount, ref, watch, watchEffect } from 'vue';
+import { Alert, AppShell, ConfirmHost, GlobalSearch, NavTree, provideConfirm, provideIcons } from '@cape-ui/cape-ui/vue';
+import { computed, onBeforeUnmount, ref, shallowReactive, watch, watchEffect } from 'vue';
 import BrandMark from '../components/BrandMark.vue';
 import NotificationBell from '../components/NotificationBell.vue';
 import UserMenu from '../components/UserMenu.vue';
 import { useAppearance } from '../composables/useAppearance.js';
 import { useShell } from '../composables/useShell.js';
 import { installUnsavedChangesGuard } from '../composables/useUnsavedChanges.js';
+import { iconFromMarkup } from '../support/icon.js';
 import { applyPrimary } from '../support/primary.js';
 
 const { shell, user, app, flash, meta, url, locale, labels } = useShell();
@@ -34,8 +35,12 @@ const ALERT_ICONS = {
 
 const navigationGroups = computed(() => [{
     label: labels.menu,
-    items: shell.value.navigation.map((item) => ({ label: item.label, href: item.url })),
+    items: shell.value.navigation.map((item) => ({ label: item.label, href: item.url, icon: item.url })),
 }]);
+
+const navigationIcons = shallowReactive({});
+
+provideIcons(navigationIcons);
 
 function pathOf(address) {
     return new URL(address, window.location.origin).pathname.replace(/\/$/, '');
@@ -54,6 +59,7 @@ const alerts = computed(() => [
 
 watch(flash, () => (dismissed.value = []));
 watch(url, () => (navigationOpen.value = false));
+watchEffect(() => shell.value.navigation.forEach((item) => (navigationIcons[item.url] = iconFromMarkup(item.icon))));
 watchEffect(() => applyPrimary(shell.value.panel.primary));
 
 function openNavigationItem(item, event) {
@@ -106,7 +112,7 @@ function openNavigationItem(item, event) {
             </template>
 
             <template v-if="shell.navigation.length > 0" #sidebar>
-                <NavTree :groups="navigationGroups" :current="currentNavigation" :label="labels.navigation" @navigate="openNavigationItem" />
+                <NavTree :groups="navigationGroups" :current="currentNavigation" :label="labels.navigation" highlight-color="neutral" text-color="neutral" @navigate="openNavigationItem" />
             </template>
 
             <div id="shell-content" tabindex="-1" class="space-y-4 focus:outline-none" style="--table-float-top: 3.5rem">
