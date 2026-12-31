@@ -60,3 +60,11 @@
         border-color: var(--color-gray-200, currentColor);
     }
 }
+
+.cape-app-shell__sidebar {
+    background-color: var(--color-cape-neutral-50);
+
+    @variant dark {
+        background-color: transparent;
+    }
+}
