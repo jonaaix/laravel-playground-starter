@@ -32,9 +32,11 @@ with the collapse; appearance is the only shell preference left.
 
 - No merge of the shell branch until Jonas has tested it himself.
 - Cape's `AppShell` over our own frame: full-width header, fixed sidebar beneath it, drawer
-  below 64rem. Accepted consequences: no collapse, navigation entries without icons.
+  below 64rem. Accepted consequences: no collapse.
 - The sidebar gets Cape's lightest neutral in light mode, set in `resources/css/app.css`: Cape's
   `AppShell` gives it no surface of its own, and plain white was rejected. Dark mode is unchanged.
+- Navigation icons reach Cape's `NavTree` as definitions read from the server's icon markup, keyed
+  by page address; the current entry uses Cape's neutral highlight with a primary-coloured icon.
 - Cape's default look and radii; data tables keep the smaller radii — recorded in
   `.ai/guidelines/app.md` (Look).
 - `blade-ui-kit/blade-heroicons` is a direct dependency now: it came in through islands-search

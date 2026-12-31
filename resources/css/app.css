@@ -68,3 +68,19 @@
         background-color: transparent;
     }
 }
+
+.cape-app-shell .cape-nav-tree__item[data-state='active'] {
+    background-color: color-mix(in oklab, var(--color-cape-neutral-500) 8%, transparent);
+
+    @variant dark {
+        background-color: var(--cape-nav-soft);
+    }
+}
+
+.cape-app-shell .cape-nav-tree__item[data-state='active'] .cape-nav-tree__icon {
+    color: var(--color-cape-primary-600);
+
+    @variant dark {
+        color: var(--color-cape-primary-400);
+    }
+}
